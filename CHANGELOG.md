@@ -1,12 +1,12 @@
-## Unreleased
+## 5.2.0 (2026-12-26)
 
-### Added
+#### Added
 - LibreWolf, installed from the vendor repository.
 - Mullvad Browser, installed from the vendor repository.
 - Tor Browser, installed through `torbrowser-launcher`.
 - Zen Browser, installed from the `maltekiefer/fedora-extras` COPR.
 
-### Fixed
+#### Fixed
 - Every plugin ships an icon, so apps that are not installed no longer show a
   placeholder.
 - Removing Mullvad VPN keeps the repository while Mullvad Browser is installed.
