@@ -2,7 +2,7 @@
 #### Fixed
 - Mullvad VPN leaves no repository behind, and codecs removal works on EL point releases.
 - Remove actions that left the package or its repository installed, or reported failure after a successful removal.
-
+- Label the COPR build "Claude Desktop (COPR)" to tell it apart from the unofficial repository entry.
 
 ### [5.0.6] - 2020-02-03
 #### Added
