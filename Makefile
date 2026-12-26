@@ -42,3 +42,10 @@ uninstall:
 	rm -f $(DESTDIR)/usr/share/polkit-1/actions/org.rpmfusion.pkexec.run-as-root.policy
 
 	@-if test -z $(DESTDIR); then gtk-update-icon-cache -f -t $(DESTDIR)/usr/share/icons/hicolor; fi
+
+
+check:
+	shellcheck -S error plugins/*/*.sh bin/run-as-root fedy fedy.exec
+	for f in *.js; do node --check "$$f" || exit 1; done
+	desktop-file-validate fedy.desktop
+	python3 -I .github/check.py
