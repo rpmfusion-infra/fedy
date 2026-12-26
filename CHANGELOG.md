@@ -1,4 +1,6 @@
 ## Unreleased
+#### Removed
+- BlueJeans plugin, the service is discontinued.
 #### Fixed
 - `fedy` passes arguments containing spaces through unsplit.
 - Mullvad VPN leaves no repository behind, and codecs removal works on EL point releases.
