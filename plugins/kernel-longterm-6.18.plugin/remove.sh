@@ -6,4 +6,4 @@ if [[ $(uname -r) =~ ^6.18 ]] ; then
 fi
 
 dnf copr disable kwizart/kernel-longterm-6.18 -y
-dnf remove -y "kernel-longterm-*-6.18.*
+dnf remove -y "kernel-longterm-*-6.18.*"

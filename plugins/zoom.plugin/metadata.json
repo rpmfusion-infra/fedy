@@ -11,7 +11,7 @@
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root dnf -y erase zoom"
+			"command": "run-as-root dnf -y remove zoom"
 		},
 		"status": { "command": "rpm --quiet --query zoom" }
 	}
