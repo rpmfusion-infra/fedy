@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [[ $(uname -r) =~ ^6.1 ]] ; then
+if [[ $(uname -r) =~ ^6\.1([^0-9]|$) ]] ; then
   echo "Running kernel-longterm refusing to remove"
   exit 1
 fi

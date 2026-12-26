@@ -8,7 +8,7 @@ fi
 
 PACKAGE=$(rpm --query --all jre1.8* | head -n 1)
 
-dnf -y erase "$PACKAGE"
+dnf -y remove "$PACKAGE" || exit 1
 
 alternatives --remove java /usr/java/latest/bin/java
 alternatives --auto java

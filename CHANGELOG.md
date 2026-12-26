@@ -1,3 +1,7 @@
+## Unreleased
+#### Fixed
+- Remove actions that left the package or its repository installed, or reported failure after a successful removal.
+
 
 ### [5.0.6] - 2020-02-03
 #### Added

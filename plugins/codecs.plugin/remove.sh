@@ -16,6 +16,6 @@ if [ x$ffmpeg_libs_test == x0 ] ; then
   elif [ ${ID} != "fedora" -a "${VERSION_ID}" -ge 9 ] ; then
     dnf -y swap ffmpeg-libs libavcodec-free --allowerasing
   fi
-elif [ x$ffmpeg_freeworld_test == x0 ] ; then
+elif [ x$libavcodec_freeworld_test == x0 ] ; then
   dnf -y swap libavcodec-freeworld libavcodec-free --allowerasing
 fi
