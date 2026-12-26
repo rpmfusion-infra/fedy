@@ -3,7 +3,7 @@
 if dnf5 --version &>/dev/null; then
   dnf5 copr enable maltekiefer/fedora-extras -y
 else
-  dnf4 copr enable maltekiefer/fedora-extras -y
+  dnf copr enable maltekiefer/fedora-extras -y
 fi
 
 dnf -y install brother-mfc-l3770cdw

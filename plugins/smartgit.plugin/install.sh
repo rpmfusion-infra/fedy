@@ -15,7 +15,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/"
+tar -xzf "$FILE" -C "/opt/" || exit 1
 
 ln -sf "/opt/smartgit/bin/smartgit.sh" "/usr/bin/smartgit"
 /opt/smartgit/bin/add-menuitem.sh

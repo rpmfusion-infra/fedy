@@ -7,12 +7,12 @@
 	"scripts": {
 		"exec": {
 			"label": "Install",
-			"command": "run-as-root dnf -y install gtk-murrine-engine gtk-unico-engine"
+			"command": "run-as-root dnf -y install gtk-murrine-engine"
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root dnf -y remove gtk-murrine-engine gtk-unico-engine"
+			"command": "run-as-root dnf -y remove gtk-murrine-engine"
 		},
-		"status": { "command": "rpm --quiet --query gtk-murrine-engine gtk-unico-engine" }
+		"status": { "command": "rpm --quiet --query gtk-murrine-engine" }
 	}
 }

@@ -21,7 +21,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xf "$FILE" -C "/opt/"
+tar -xf "$FILE" -C "/opt/" || exit 1
 mv "/opt/arduino-$VERSION" "/opt/arduino"
 
 ln -sf "/opt/arduino/arduino" "/usr/bin/arduino"
