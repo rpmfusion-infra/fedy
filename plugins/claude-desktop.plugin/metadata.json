@@ -1,0 +1,18 @@
+{
+	"icon": "claude-desktop",
+	"label": "Claude Desktop",
+	"description": "Official Claude desktop application by Anthropic. Upstream .deb repackaged from maltekiefer/fedora-extras COPR.",
+	"license": "Proprietary",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s uninstall.sh"
+		},
+		"status": { "command": "rpm -q claude-desktop" }
+	}
+}

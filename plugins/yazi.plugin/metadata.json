@@ -1,0 +1,18 @@
+{
+	"icon": "yazi",
+	"label": "Yazi",
+	"description": "Fast terminal file manager written in Rust. Installed from maltekiefer/fedora-extras COPR.",
+	"license": "MIT",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s uninstall.sh"
+		},
+		"status": { "command": "rpm -q yazi" }
+	}
+}
