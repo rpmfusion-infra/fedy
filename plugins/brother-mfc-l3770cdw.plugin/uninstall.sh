@@ -1,4 +1,8 @@
 #!/bin/bash
 
-dnf -y remove brother-mfc-l3770cdw
-dnf copr remove maltekiefer/fedora-extras -y
+dnf -y remove brother-mfc-l3770cdw || exit 1
+
+# Keep the COPR enabled while other packages from it are still installed
+if ! rpm -qa --qf '%{VENDOR}\n' | grep -qxF 'Fedora Copr - user maltekiefer'; then
+  dnf copr remove maltekiefer/fedora-extras -y
+fi
