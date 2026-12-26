@@ -21,7 +21,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-mkdir -p "$DESTDIR" && tar -xf "$FILE" -C "$DESTDIR" --strip 1
+mkdir -p "$DESTDIR" && tar -xf "$FILE" -C "$DESTDIR" --strip 1 || exit 1
 ln -sf "$DESTDIR/LightTable" "/usr/bin/LightTable"
 
 xdg-icon-resource install --novendor --size 256 "/opt/LightTable/resources/app/core/img/lticon.png" "lticon"

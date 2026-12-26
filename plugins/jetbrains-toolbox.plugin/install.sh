@@ -15,7 +15,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/"
+tar -xzf "$FILE" -C "/opt/" || exit 1
 
 mv /opt/jetbrains-toolbox* "/opt/jetbrains-toolbox"
 ln -sf "/opt/jetbrains-toolbox/jetbrains-toolbox" "/usr/bin/jetbrains-toolbox"

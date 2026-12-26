@@ -28,9 +28,10 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
+tar -tf "$FILE" >/dev/null || exit 1
 rm -rf $INSTALLDIR
 mkdir -p $INSTALLDIR
-tar -zxf "$FILE" -C $INSTALLDIR --strip-components=1
+tar -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || exit 1
 
 ln -sf "$INSTALLDIR/eclipse" "/usr/bin/eclipse-$PACKAGE"
 

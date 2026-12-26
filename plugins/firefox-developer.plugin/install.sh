@@ -8,7 +8,7 @@ DIR="/opt/firefox-developer"
 [[ -d $CACHEDIR ]] || mkdir -p $CACHEDIR
 [[ -f "$CACHEDIR/$FILE" ]] || wget -c "$URL" -O "$CACHEDIR/$FILE"
 
-tar jxf "$CACHEDIR/$FILE" -C "/opt"
+tar xf "$CACHEDIR/$FILE" -C "/opt" || exit 1
 mv "/opt/firefox" $DIR
 
 user=$(logname)

@@ -6,11 +6,11 @@
 	"scripts": {
 		"exec": {
 			"label": "Install",
-			"command": "run-as-root dnf install HandBrake-gui"
+			"command": "run-as-root dnf -y install HandBrake-gui"
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root dnf remove HandBrake-gui"
+			"command": "run-as-root dnf -y remove HandBrake-gui"
 		},
 		"status": { "command": "rpm --quiet --query HandBrake-gui" }
 	}
