@@ -1,4 +1,4 @@
-## Unreleased
+## 5.1.20 (2026-12-26)
 #### Removed
 - BlueJeans plugin, the service is discontinued.
 
