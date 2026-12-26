@@ -191,7 +191,7 @@ const Application = new Lang.Class({
 
         let path = GLib.environ_getenv(envp, "PATH");
 
-        envp = GLib.environ_setenv(envp, "PATH", path + ":" + currdir + "/bin", true);
+        envp = GLib.environ_setenv(envp, "PATH", currdir + "/bin:" + path, true);
 
         let ok, pid;
 
@@ -712,6 +712,18 @@ const Application = new Lang.Class({
 
         // User plugins
         let user = this._loadPluginsFromDir(GLib.get_user_data_dir() + "/fedy/plugins");
+
+        // A user plugin must not take over a system one: its scripts would run as root under the trusted label
+        const systemNames = Object.keys(system).reduce((names, category) => names.concat(Object.keys(system[category])), []);
+
+        for (let category in user) {
+            for (let name of Object.keys(user[category])) {
+                if (systemNames.indexOf(name) > -1) {
+                    print("Ignoring user plugin " + name + ": a system plugin has that name");
+                    delete user[category][name];
+                }
+            }
+        }
 
         this._extendObject(this._plugins, system, user);
     },

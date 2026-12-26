@@ -17,6 +17,6 @@ else
 	ARCH="32"
 fi
 
-wget -c http://marketplace.yatta.de/update/profiles/yatta-eclipse-launcher-linux-$ARCH.jar -O yatta-eclipse-launcher.jar
+wget -c https://marketplace.yatta.de/update/profiles/yatta-eclipse-launcher-linux-$ARCH.jar -O yatta-eclipse-launcher.jar
 chmod a+x yatta-eclipse-launcher.jar
 cp yatta-eclipse-launcher.jar /opt/yatta-eclipse-launcher.jar
