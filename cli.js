@@ -65,26 +65,40 @@ export class FedyCli {
         });
     }
 
-    // Returns -1 to continue to GUI, 0 to exit after CLI handling
+    // Returns -1 to continue to GUI, otherwise the exit status of the CLI run
     _onOptions(options) {
         if (!ALL_OPTS.some(opt => opt.in(options))) return -1;
+
+        if (OPTS.ADD.in(options) && OPTS.REMOVE.in(options)) {
+            const removed = OPTS.REMOVE.parameters(options);
+            const both = OPTS.ADD.parameters(options).filter(name => removed.includes(name));
+            if (both.length) {
+                console.log(`\u2717 Cannot add and remove in one run: ${both.join(', ')}`);
+                return 1;
+            }
+        }
 
         this.app.loadConfig();
         this.app.loadPlugins();
         const runner = this.app.createCommandRunner();
         this._repo = new PluginRepository(this.app.plugins, runner);
 
+        let status = 0;
         const loop = GLib.MainLoop.new(null, false);
         const promises = OPTS.LIST.in(options)
             ? this._categoryReports(options)
             : this._actionReports(options);
 
         Promise.all(promises)
-            .then(reports => this._print(reports))
+            .then(reports => {
+                this._print(reports);
+                // a failed action reports with a cross or, on an exception, not at all
+                status = reports.some(report => !report || report.startsWith('\u2717')) ? 1 : 0;
+            })
             .then(() => loop.quit());
 
         loop.run();
-        return 0;
+        return status;
     }
 
     // --- List mode ---

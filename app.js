@@ -5,4 +5,4 @@ import { FedyApplication } from './application.js';
 import System from 'system';
 
 const app = new FedyApplication();
-app.run([System.programInvocationName].concat(ARGV));
+System.exit(app.run([System.programInvocationName].concat(ARGV)));

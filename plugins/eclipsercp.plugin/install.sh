@@ -10,7 +10,7 @@ INSTALLDIR="/opt/eclipse-$PACKAGE"
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-BASEURL="http://mirror.cc.vt.edu/pub/eclipse/technology/epp/downloads/release"
+BASEURL="https://ftp.fau.de/eclipse/technology/epp/downloads/release"
 PRESENTRELEASE=$(wget $BASEURL/release.xml -O - | grep present | sed -n 's:.*<present>\(.*\)</present>.*:\1:p')
 PRODUCT=$(wget --quiet $BASEURL/$PRESENTRELEASE/$PACKAGE.xml -O - | grep "<product name=" | sed 's/.*"\(.*\)"[^"]*$/\1/')
 
@@ -28,9 +28,10 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
+tar -tf "$FILE" >/dev/null || exit 1
 rm -rf $INSTALLDIR
 mkdir -p $INSTALLDIR
-tar -zxf "$FILE" -C $INSTALLDIR --strip-components=1
+tar -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || exit 1
 
 ln -sf "$INSTALLDIR/eclipse" "/usr/bin/eclipse-$PACKAGE"
 

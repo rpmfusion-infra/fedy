@@ -271,6 +271,8 @@ export class FedyWindow {
     }
 
     _onAction(button, spinner, plugin) {
+        const shownLabel = button.get_label();
+
         spinner.start();
         button.set_label('Working...');
         button.remove_css_class('suggested-action');
@@ -278,6 +280,13 @@ export class FedyWindow {
         button.set_sensitive(false);
 
         this.commandRunner.getPluginStatus(plugin, (action) => {
+            // The state changed since the button was drawn: redraw, do not run the other action
+            if (action.label !== shownLabel) {
+                spinner.stop();
+                this._refreshButtonState(button, plugin);
+                return;
+            }
+
             this._runWithSafetyCheck(plugin, action.command, (pid, status) => {
                 this._notify(plugin, action, status);
 

@@ -1,0 +1,18 @@
+{
+	"icon": "utilities-terminal",
+	"label": "Starship",
+	"description": "Minimal and fast prompt for any shell. Installed from maltekiefer/fedora-extras COPR. Enable it in your shell configuration afterwards, see starship.rs.",
+	"license": "ISC",
+	"category": "Tweaks",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s uninstall.sh"
+		},
+		"status": { "command": "rpm -q starship" }
+	}
+}

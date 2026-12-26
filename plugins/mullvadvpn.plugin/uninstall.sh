@@ -1,7 +1,5 @@
 #!/bin/bash
 
-if [ -f /etc/yum.repos.d/mullvad-vpn.repo ]; then
-  rm -f /etc/yum.repos.d/mullvad-vpn.repo
-fi
+rm -f /etc/yum.repos.d/mullvad.repo /etc/yum.repos.d/mullvad-vpn.repo
 
 dnf -y remove mullvad-vpn

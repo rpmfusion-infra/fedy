@@ -10,7 +10,7 @@ CACHEDIR="/var/cache/fedy/resilio-syn";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-URL=https://download-cdn.resilio.com/stable/linux-$ARCH/resilio-sync_$ARCH.tar.gz
+URL=https://download-cdn.resilio.com/stable/linux/$ARCH/0/resilio-sync_$ARCH.tar.gz
 FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
@@ -20,6 +20,6 @@ if [[ ! -f "$FILE" ]]; then
 fi
 
 mkdir -p /opt/rslsync
-tar -xzf "$FILE" -C "/opt/rslsync"
+tar -xzf "$FILE" -C "/opt/rslsync" || exit 1
 
 ln -sf "/opt/rslsync/rslsync" "/usr/bin/rslsync"

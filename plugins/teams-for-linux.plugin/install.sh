@@ -1,8 +1,6 @@
 #!/bin/bash
 
-curl -1sLf -o /tmp/teams-for-linux.asc https://repo.teamsforlinux.de/teams-for-linux.asc
-rpm --import /tmp/teams-for-linux.asc
-rm -f /tmp/teams-for-linux.asc
+rpm --import https://repo.teamsforlinux.de/teams-for-linux.asc || exit 1
 
 cat > /etc/yum.repos.d/teams-for-linux.repo << "EOF" 
 [teams-for-linux]

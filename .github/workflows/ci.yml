@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Scripts and plugins
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45@sha256:e8f557c53f9cf21c1d1ee7a48630a1ab719ce43e3d3685b3c09ece33954eae8e
+    permissions:
+      contents: read
+    steps:
+      - name: Install tools
+        run: dnf -y install make ShellCheck nodejs python3 desktop-file-utils gjs gtk4 libnotify
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make check
+      - name: Start the CLI
+        run: |
+          ./app.js --list --oneline > list.log 2>&1
+          cat list.log
+          ! grep -E 'JS ERROR|CRITICAL' list.log
+      - run: make install DESTDIR="$PWD/destdir"
+
+  workflows:
+    name: Workflow lint
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+      - uses: docker://ghcr.io/zizmorcore/zizmor@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 # 1.33.1
+        with:
+          args: --offline .

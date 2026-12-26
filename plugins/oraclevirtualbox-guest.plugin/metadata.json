@@ -13,6 +13,6 @@
 			"label": "Remove",
 			"command": "run-as-root dnf -y remove VirtualBox-guest-additions akmod-VirtualBox"
 		},
-		"status": { "command": "rpm --quiet --query VirtualBox-guest-additions" }
+		"status": { "command": "rpm --quiet --query --whatprovides VirtualBox-guest-additions" }
 	}
 }

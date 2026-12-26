@@ -35,7 +35,7 @@ export class FedyApplication {
     }
 
     run(args) {
-        this.application.run(args);
+        return this.application.run(args);
     }
 
     // Load system and user config, merge user overrides
@@ -50,6 +50,17 @@ export class FedyApplication {
     loadPlugins() {
         const system = this._scanPluginDir(`${APP_DIR}/plugins`);
         const user = this._scanPluginDir(`${GLib.get_user_data_dir()}/fedy/plugins`);
+        // A user plugin must not take over a system one: its scripts would run as root under the trusted label
+        const systemNames = new Set(Object.values(system).flatMap(Object.keys));
+        for (const category in user) {
+            for (const name of Object.keys(user[category])) {
+                if (systemNames.has(name)) {
+                    console.log(`Ignoring user plugin ${name}: a system plugin has that name`);
+                    delete user[category][name];
+                }
+            }
+        }
+
         this.plugins = {};
         deepMerge(this.plugins, system, user);
     }

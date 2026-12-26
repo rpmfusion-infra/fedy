@@ -1,3 +1,3 @@
 #!/bin/bash
 
-dnf -y erase numix-icon-theme numix-icon-theme-circle numix-gtk-theme
+dnf -y remove numix-icon-theme numix-icon-theme-circle numix-gtk-theme

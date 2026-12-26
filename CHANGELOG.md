@@ -1,3 +1,25 @@
+## Unreleased
+#### Changed
+- The interface uses GTK4 and ES modules, with a search across all categories.
+#### Removed
+- BlueJeans plugin, the service is discontinued.
+
+#### Fixed
+- `fedy` passes arguments containing spaces through unsplit.
+- Mullvad VPN leaves no repository behind, and codecs removal works on EL point releases.
+- Remove actions that left the package or its repository installed, or reported failure after a successful removal.
+- Label the COPR build "Claude Desktop (COPR)" to tell it apart from the unofficial repository entry.
+- CLI: exit non-zero when an action fails, and refuse `--add` and `--remove` of the same plugin in one run.
+- A button no longer runs the opposite action when the plugin state changed after it was drawn.
+- Dangerous-command scan: read root-owned and every referenced script, stop flagging ordinary `rm` of single files, and add user rules to the system rules instead of overwriting them.
+- Install state of Disable Wayland, the long-term kernels, the rawhide NVIDIA driver, Archive, Glide, Google Cloud SDK, Eclipse Reporting, VirtualBox guest and Plex Media Player.
+- Installs on EL8 (`dnf4`), Flash and Google packages on Fedora (`uname -i`), the Docker group member, codecs on EL point releases, and the Bluetooth plugin no longer replaces PipeWire.
+- Installs that always failed or reported success after a failed extraction, and the Resilio Sync download URL.
+
+#### Security
+- User plugins can no longer replace a system plugin, and the bundled `run-as-root` is found before any other in PATH.
+- Teams for Linux: import the signing key without a file in `/tmp`.
+- FileBot: check package signatures. SmartGit and Yatta: download over https.
 
 ### [5.0.6] - 2020-02-03
 #### Added

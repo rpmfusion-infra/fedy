@@ -32,7 +32,7 @@ export class CommandRunner {
         let envp = GLib.get_environ();
         const path = GLib.environ_getenv(envp, 'PATH');
         // Include app bin/ and plugin working dir so scripts like status.sh are found
-        envp = GLib.environ_setenv(envp, 'PATH', `${path}:${this.appDir}/bin:${workingDir}`, true);
+        envp = GLib.environ_setenv(envp, 'PATH', `${this.appDir}/bin:${path}:${workingDir}`, true);
 
         let pid;
         try {
@@ -98,7 +98,7 @@ export class CommandRunner {
         parts.push(command);
 
         // Also scan referenced shell scripts
-        const scriptRefs = command.match(/\S+\.(sh|bash)/);
+        const scriptRefs = command.match(/\S+\.(?:sh|bash)\b/g);
         if (Array.isArray(scriptRefs)) {
             for (const script of scriptRefs) {
                 const content = readFileContent(`${pluginPath}/${script}`);

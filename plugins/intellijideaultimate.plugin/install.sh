@@ -15,7 +15,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/"
+tar -xzf "$FILE" -C "/opt/" || exit 1
 
 mv /opt/idea-IU* "/opt/intellij-idea-ultimate"
 ln -sf "/opt/intellij-idea-ultimate/bin/idea.sh" "/usr/bin/ideaIU"

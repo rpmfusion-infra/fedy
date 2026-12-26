@@ -1,0 +1,18 @@
+{
+	"icon": "utilities-terminal",
+	"label": "Claude Code",
+	"description": "Anthropic's agentic coding tool for the terminal. Official binary repackaged from maltekiefer/fedora-extras COPR, updates come through the package manager.",
+	"license": "Proprietary",
+	"category": "Development Tools",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s uninstall.sh"
+		},
+		"status": { "command": "rpm -q claude-code" }
+	}
+}
