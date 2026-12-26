@@ -102,7 +102,9 @@ const Application = new Lang.Class({
 
             for (let o in objs[i]) {
                 if (objs[i].hasOwnProperty(o)) {
-                    if (typeof orig[o] === "object") {
+                    if (Array.isArray(orig[o]) && Array.isArray(objs[i][o])) {
+                        orig[o].push(...objs[i][o]);
+                    } else if (typeof orig[o] === "object") {
                         this._extendObject(orig[o], objs[i][o]);
                     } else {
                         orig[o] = objs[i][o];
@@ -246,7 +248,7 @@ const Application = new Lang.Class({
 
         parts.push(command);
 
-        let scripts = command.match(/\S+\.(sh|bash)/);
+        let scripts = command.match(/\S+\.(?:sh|bash)\b/g);
 
         if (Array.isArray(scripts)) {
             for (let script of scripts) {
@@ -258,7 +260,7 @@ const Application = new Lang.Class({
                                                null).get_size();
 
                     try {
-                        let stream = file.open_readwrite(null).get_input_stream();
+                        let stream = file.read(null);
                         let data = stream.read_bytes(size, null).get_data();
                         let content = (data instanceof Uint8Array) ? ByteArray.toString(data) : data.toString();
 
