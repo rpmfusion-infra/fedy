@@ -9,6 +9,7 @@
 - Label the COPR build "Claude Desktop (COPR)" to tell it apart from the unofficial repository entry.
 - CLI: exit non-zero when an action fails, and refuse `--add` and `--remove` of the same plugin in one run.
 - A button no longer runs the opposite action when the plugin state changed after it was drawn.
+- Dangerous-command scan: read root-owned and every referenced script, stop flagging ordinary `rm` of single files, and add user rules to the system rules instead of overwriting them.
 
 ### [5.0.6] - 2020-02-03
 #### Added

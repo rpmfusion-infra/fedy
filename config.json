@@ -10,7 +10,7 @@
 		},
 
 		{
-			"variations": [ "^mv .* \/dev\/null", "^rm \\-?\\S+ \\/\\w\\/?\\w?" ],
+			"variations": [ "^mv .* \/dev\/null", "^rm (\\-\\S+ )*\\/\\w*\\/?\\*?(\\s|$)" ],
 			"description": "delete important files"
 		},
 
