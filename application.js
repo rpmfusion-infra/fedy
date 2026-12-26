@@ -55,7 +55,7 @@ export class FedyApplication {
         for (const category in user) {
             for (const name of Object.keys(user[category])) {
                 if (systemNames.has(name)) {
-                    console.log(`Ignoring user plugin ${name}: a system plugin has that name`);
+                    print(`Ignoring user plugin ${name}: a system plugin has that name`);
                     delete user[category][name];
                 }
             }

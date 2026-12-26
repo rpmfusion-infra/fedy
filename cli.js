@@ -73,7 +73,7 @@ export class FedyCli {
             const removed = OPTS.REMOVE.parameters(options);
             const both = OPTS.ADD.parameters(options).filter(name => removed.includes(name));
             if (both.length) {
-                console.log(`\u2717 Cannot add and remove in one run: ${both.join(', ')}`);
+                print(`\u2717 Cannot add and remove in one run: ${both.join(', ')}`);
                 return 1;
             }
         }
@@ -181,7 +181,7 @@ export class FedyCli {
     }
 
     _print(reports) {
-        console.log('\n-------');
-        reports.forEach(r => console.log(r));
+        print('\n-------');
+        reports.forEach(r => print(r));
     }
 }
