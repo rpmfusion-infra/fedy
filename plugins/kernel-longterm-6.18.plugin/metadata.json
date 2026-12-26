@@ -1,5 +1,5 @@
 {
-	"icon": "",
+	"icon": "cpu",
 	"label": "kernel-longterm 6.18",
 	"description": "kernel longterm support 6.18",
 	"license": "GPLv2",

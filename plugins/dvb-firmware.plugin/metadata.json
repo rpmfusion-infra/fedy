@@ -1,5 +1,5 @@
 {
-	"icon": "",
+	"icon": "application-x-firmware",
 	"label": "DVB firmware",
 	"description": "DVB firmwares extracted from binary drivers",
 	"license": "Proprietary",

@@ -1,5 +1,5 @@
 {
-	"icon": "",
+	"icon": "audio-headphones",
 	"label": "pipewire-codec-aptx",
 	"description": "PipeWire Bluetooth aptX codec plugin",
 	"license": "MIT",

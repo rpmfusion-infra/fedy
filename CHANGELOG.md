@@ -1,3 +1,9 @@
+## Unreleased
+
+### Fixed
+- Every plugin ships an icon, so apps that are not installed no longer show a
+  placeholder.
+
 ## 5.1.21 (2026-12-26)
 
 #### Removed

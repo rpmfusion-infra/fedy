@@ -1,5 +1,5 @@
 {
-	"icon": "",
+	"icon": "network-wireless",
 	"label": "Broadcom 802.11 STA driver",
 	"description": "Install the legacy driver for wifi on older devices",
 	"license": "Proprietary",
