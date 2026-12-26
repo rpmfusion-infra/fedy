@@ -82,6 +82,16 @@ var FedyCli = new Lang.Class({
 
         this.pluginRepository = new PluginRepository(this.fedy);
 
+        if (FedyOption.ADD.in(options) && FedyOption.REMOVE.in(options)) {
+            const removed = FedyOption.REMOVE.parameters(options);
+            const both = FedyOption.ADD.parameters(options).filter(name => removed.indexOf(name) > -1);
+            if (both.length) {
+                print(`✗ Cannot add and remove in one run: ${both.join(", ")}`);
+                return 1;
+            }
+        }
+
+        let status = 0;
         const loop = GLib.MainLoop.new(null, false);
         let promiseOfReports = (FedyOption.LIST.in(options)) ?
             this._promiseOfCategoryReports(options) :
@@ -89,12 +99,16 @@ var FedyCli = new Lang.Class({
 
         Promise
             .all(promiseOfReports)
-            .then(reports => this._printReports(reports))
+            .then(reports => {
+                this._printReports(reports);
+                // a failed action reports with a cross or, on an exception, not at all
+                status = reports.some(report => !report || report.startsWith("✗")) ? 1 : 0;
+            })
             .then(() => loop.quit());
 
         loop.run();
 
-        return 0;
+        return status;
     },
 
     _isCliOptions(options) {
