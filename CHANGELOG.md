@@ -11,6 +11,7 @@
 - A button no longer runs the opposite action when the plugin state changed after it was drawn.
 - Dangerous-command scan: read root-owned and every referenced script, stop flagging ordinary `rm` of single files, and add user rules to the system rules instead of overwriting them.
 - Install state of Disable Wayland, the long-term kernels, the rawhide NVIDIA driver, Archive, Glide, Google Cloud SDK, Eclipse Reporting, VirtualBox guest and Plex Media Player.
+- Installs on EL8 (`dnf4`), Flash and Google packages on Fedora (`uname -i`), the Docker group member, codecs on EL point releases, and the Bluetooth plugin no longer replaces PipeWire.
 - Installs that always failed or reported success after a failed extraction, and the Resilio Sync download URL.
 
 ### [5.0.6] - 2020-02-03
