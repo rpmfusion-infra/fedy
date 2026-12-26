@@ -7,11 +7,11 @@
 	"scripts": {
 		"exec": {
 			"label": "Install",
-			"command": "run-as-root dnf -y install VirtualBox-guest-additions akmod-VirtualBox kernel-devel-uname-r"
+			"command": "run-as-root dnf -y install virtualbox-guest-additions"
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root dnf -y remove VirtualBox-guest-additions akmod-VirtualBox"
+			"command": "run-as-root dnf -y remove virtualbox-guest-additions"
 		},
 		"status": { "command": "rpm --quiet --query --whatprovides VirtualBox-guest-additions" }
 	}

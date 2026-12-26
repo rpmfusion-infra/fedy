@@ -1,12 +1,10 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel compat-libstdc++-296.i686 compat-libstdc++-33.i686 compat-libstdc++-33.x86_64 glibc.i686 ncurses-libs.i686
-
 CACHEDIR="/var/cache/fedy/pycharm-professional";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-URL=$(wget "https://data.services.jetbrains.com/products/releases?code=PCP&latest=true" -O - | grep -o "https://download.jetbrains.com/python/pycharm-professional-[0-9.]*.tar.gz" | head -n 1)
+URL=$(wget "https://data.services.jetbrains.com/products/releases?code=PCP&latest=true" -O - | grep -o "https://download.jetbrains.com/python/pycharm-[0-9.]*.tar.gz" | head -n 1)
 FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
@@ -15,9 +13,10 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/" || exit 1
+rm -rf "/opt/pycharm-professional"
+mkdir -p "/opt/pycharm-professional"
+tar -xzf "$FILE" -C "/opt/pycharm-professional" --strip-components=1 || exit 1
 
-mv /opt/pycharm* "/opt/pycharm-professional"
 ln -sf "/opt/pycharm-professional/bin/pycharm.sh" "/usr/bin/pycharm-professional"
 
 xdg-icon-resource install --novendor --size 128 "/opt/pycharm-professional/bin/pycharm.png" "pycharm"

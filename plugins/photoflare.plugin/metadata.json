@@ -13,6 +13,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query photoflare" }
+		"status": { "command": "test -x /opt/photoflare/AppRun" }
 	}
 }

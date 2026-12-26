@@ -1,7 +1,7 @@
 {
 	"icon": "protonvpn-logo",
 	"label": "Proton VPN",
-	"description": "Official ProtonVPN metapackage that installs protonvpn-gui and protonvpn-cli",
+	"description": "Official ProtonVPN metapackage that installs the Proton VPN app",
 	"license": "GPL3",
 	"category": "Apps",
 	"scripts": {
@@ -13,6 +13,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query protonvpn" }
+		"status": { "command": "rpm --quiet --query proton-vpn-gnome-desktop" }
 	}
 }

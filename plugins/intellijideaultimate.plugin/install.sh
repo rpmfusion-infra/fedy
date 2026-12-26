@@ -1,12 +1,10 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel compat-libstdc++-296.i686 compat-libstdc++-33.i686 compat-libstdc++-33.x86_64 glibc.i686 ncurses-libs.i686
-
 CACHEDIR="/var/cache/fedy/intellij-idea-ultimate";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-URL=$(wget "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true" -O -| grep -o "https://download.jetbrains.com/idea/ideaIU-[0-9.]*.tar.gz" | head -n 1)
+URL=$(wget "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true" -O -| grep -o "https://download.jetbrains.com/idea/idea-[0-9.]*.tar.gz" | head -n 1)
 FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
@@ -15,9 +13,10 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/" || exit 1
+rm -rf "/opt/intellij-idea-ultimate"
+mkdir -p "/opt/intellij-idea-ultimate"
+tar -xzf "$FILE" -C "/opt/intellij-idea-ultimate" --strip-components=1 || exit 1
 
-mv /opt/idea-IU* "/opt/intellij-idea-ultimate"
 ln -sf "/opt/intellij-idea-ultimate/bin/idea.sh" "/usr/bin/ideaIU"
 ln -sf "/etc/pki/java/cacerts" "/opt/intellij-idea-ultimate/jbr/lib/security/cacerts"
 

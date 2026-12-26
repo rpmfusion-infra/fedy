@@ -12,6 +12,7 @@
 			"label": "Revert",
 			"command": "run-as-root -s remove.sh"
 		},
-		"status": { "command": "sh status.sh" }
+		"status": { "command": "sh status.sh" },
+		"show": { "command": "sh show.sh" }
 	}
 }

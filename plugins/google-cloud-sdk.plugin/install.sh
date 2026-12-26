@@ -12,5 +12,5 @@ repo_gpgcheck=0
 gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 EOM
 
-# Install the Cloud SDK
-dnf install -y google-cloud-sdk
+# The package is google-cloud-cli; "google-cloud-sdk" is only a Provides, which dnf remove ignores
+dnf install -y google-cloud-cli

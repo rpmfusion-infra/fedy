@@ -1,7 +1,5 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel
-
 PACKAGE="standard"
 
 CACHEDIR="/var/cache/fedy/eclipse-$PACKAGE"
@@ -12,13 +10,9 @@ cd "$CACHEDIR"
 
 BASEURL="https://ftp.fau.de/eclipse/technology/epp/downloads/release"
 PRESENTRELEASE=$(wget $BASEURL/release.xml -O - | grep present | sed -n 's:.*<present>\(.*\)</present>.*:\1:p')
-PRODUCT=$(wget --quiet $BASEURL/$PRESENTRELEASE/$PACKAGE.xml -O - | grep "<product name=" | sed 's/.*"\(.*\)"[^"]*$/\1/')
+PRODUCT=$(wget --quiet $BASEURL/$PRESENTRELEASE/committers.xml -O - | grep "<product name=" | sed 's/.*"\(.*\)"[^"]*$/\1/')
 
-if [[ $(uname -m) == 'x86_64' ]]; then
-	URL=$BASEURL/$PRESENTRELEASE/$PRODUCT-linux-gtk-x86_64.tar.gz
-else
-	URL=$BASEURL/$PRESENTRELEASE/$PRODUCT-linux-gtk.tar.gz
-fi
+URL=$BASEURL/$PRESENTRELEASE/$PRODUCT-linux-gtk-$(uname -m).tar.gz
 
 FILE=${URL##*/}
 
@@ -42,7 +36,7 @@ cat <<EOF | tee /usr/share/applications/eclipse-$PACKAGE.desktop
 [Desktop Entry]
 Encoding=UTF-8
 Name=Eclipse Standard
-Comment=Eclipse IDE for Eclipse Committers 4.4.2
+Comment=Eclipse IDE for Eclipse Committers
 Exec=eclipse-$PACKAGE
 Icon=eclipse
 Terminal=false

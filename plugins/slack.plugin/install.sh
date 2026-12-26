@@ -11,7 +11,6 @@ gpgcheck=0
 enabled=1
 gpgkey=https://packagecloud.io/slacktechnologies/slack/gpgkey
 sslverify=1
-sslcacert=/etc/pki/tls/certs/ca-bundle.crt
 metadata_expire=300
 EOF
 

@@ -2,7 +2,7 @@
 	"icon": "java",
 	"label": "Oracle JDK",
 	"description": "Development environment for building applications using the Java programming language.",
-	"license": "Sun License, GPL",
+	"license": "Oracle NFTC",
 	"proprietary": true,
 	"category": "Development Tools",
 	"scripts": {

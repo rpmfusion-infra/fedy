@@ -7,4 +7,4 @@ if [ -f /etc/yum.repos.d/google-cloud-sdk.repo ] ; then
 fi
 
 # Remove the Cloud SDK
-dnf remove -y google-cloud-sdk
+dnf remove -y google-cloud-cli

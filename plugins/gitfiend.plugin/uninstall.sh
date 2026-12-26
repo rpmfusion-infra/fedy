@@ -1,3 +1,3 @@
 #!/bin/bash
 
-dnf -y remove GitFiend
+dnf -y remove gitfiend GitFiend

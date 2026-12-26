@@ -1,7 +1,5 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel compat-libstdc++-296.i686 compat-libstdc++-33.i686 compat-libstdc++-33.x86_64 glibc.i686 ncurses-libs.i686
-
 CACHEDIR="/var/cache/fedy/jetbrains-toolbox";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
@@ -15,10 +13,11 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/" || exit 1
+rm -rf "/opt/jetbrains-toolbox"
+mkdir -p "/opt/jetbrains-toolbox"
+tar -xzf "$FILE" -C "/opt/jetbrains-toolbox" --strip-components=1 || exit 1
 
-mv /opt/jetbrains-toolbox* "/opt/jetbrains-toolbox"
-ln -sf "/opt/jetbrains-toolbox/jetbrains-toolbox" "/usr/bin/jetbrains-toolbox"
+ln -sf "/opt/jetbrains-toolbox/bin/jetbrains-toolbox" "/usr/bin/jetbrains-toolbox"
 
 cp "$(dirname $0)/jetbrains-toolbox.svg" "/usr/share/icons/hicolor/scalable/apps/"
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
