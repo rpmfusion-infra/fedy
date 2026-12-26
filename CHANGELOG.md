@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Added
+- LibreWolf, installed from the vendor repository.
+
 ### Fixed
 - Every plugin ships an icon, so apps that are not installed no longer show a
   placeholder.
