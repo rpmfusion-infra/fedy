@@ -719,4 +719,4 @@ const Application = new Lang.Class({
 
 let app = new Application();
 
-app.application.run([System.programInvocationName].concat(ARGV));
+System.exit(app.application.run([System.programInvocationName].concat(ARGV)));
