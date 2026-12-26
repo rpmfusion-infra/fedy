@@ -25,8 +25,8 @@ jobs:
         run: |
           ./app.js --list --oneline > list.log 2>&1
           cat list.log
-          ! grep -E 'JS ERROR|CRITICAL' list.log
           ./app.js --status nosuch | grep -q nosuch
+          ! grep -E 'JS ERROR|CRITICAL' list.log
       - run: make install DESTDIR="$PWD/destdir"
 
   workflows:
