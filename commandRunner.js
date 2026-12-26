@@ -31,8 +31,8 @@ export class CommandRunner {
 
         let envp = GLib.get_environ();
         const path = GLib.environ_getenv(envp, 'PATH');
-        // Include app bin/ and plugin working dir so scripts like status.sh are found
-        envp = GLib.environ_setenv(envp, 'PATH', `${this.appDir}/bin:${path}:${workingDir}`, true);
+        // The bundled run-as-root comes first
+        envp = GLib.environ_setenv(envp, 'PATH', `${this.appDir}/bin:${path}`, true);
 
         let pid;
         try {
