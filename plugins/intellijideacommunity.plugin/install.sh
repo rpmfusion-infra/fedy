@@ -1,12 +1,11 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel compat-libstdc++-296.i686 compat-libstdc++-33.i686 compat-libstdc++-33.x86_64 glibc.i686 ncurses-libs.i686
-
 CACHEDIR="/var/cache/fedy/intellij-idea-community";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-URL=$(wget "https://data.services.jetbrains.com/products/releases?code=IIC&latest=true" -O -| grep -o "https://download.jetbrains.com/idea/ideaIC-[0-9.]*.tar.gz" | head -n 1)
+# latest=true returns the unified IDE; 2025.2 is the last Community line
+URL=$(wget "https://data.services.jetbrains.com/products/releases?code=IIC&type=release" -O -| grep -o "https://download.jetbrains.com/idea/ideaIC-[0-9.]*.tar.gz" | head -n 1)
 FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
@@ -15,9 +14,10 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/" || exit 1
+rm -rf "/opt/intellij-idea-community"
+mkdir -p "/opt/intellij-idea-community"
+tar -xzf "$FILE" -C "/opt/intellij-idea-community" --strip-components=1 || exit 1
 
-mv /opt/idea-IC* "/opt/intellij-idea-community"
 ln -sf "/opt/intellij-idea-community/bin/idea.sh" "/usr/bin/ideaIC"
 ln -sf "/etc/pki/java/cacerts" "/opt/intellij-idea-community/jbr/lib/security/cacerts"
 

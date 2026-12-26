@@ -13,6 +13,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query qogir-icon-theme" }
+		"status": { "command": "test -f /usr/share/icons/Qogir/index.theme" }
 	}
 }

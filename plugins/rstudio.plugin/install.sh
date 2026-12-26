@@ -1,5 +1,4 @@
 #!/bin/bash
 
-URL=$(wget "https://www.rstudio.com/products/rstudio/download/" -O - | tr ' ' '\n' | grep -o "http*.\?://.*rstudio.*.$(uname -m).rpm" | head -n 1)
-
-dnf -y install "$URL"
+# the rpm does not depend on R, which RStudio cannot start without
+dnf -y install R-core "https://rstudio.org/download/latest/stable/desktop/rhel9/rstudio-latest-$(uname -m).rpm"

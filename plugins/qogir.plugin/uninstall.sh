@@ -1,4 +1,3 @@
 #!/bin/bash
 
-dnf copr -y disable niohiani/MiscellanyMarketPlace
-dnf -y remove qogir-theme
+rm -rf /usr/share/themes/Qogir /usr/share/themes/Qogir-{hdpi,xhdpi} /usr/share/themes/Qogir-{Light,Dark}{,-hdpi,-xhdpi}

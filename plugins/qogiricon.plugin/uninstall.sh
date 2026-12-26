@@ -1,4 +1,3 @@
 #!/bin/bash
 
-dnf copr -y disable niohiani/MiscellanyMarketPlace
-dnf -y remove qogir-icon-theme
+rm -rf /usr/share/icons/Qogir{,-Manjaro,-Ubuntu}{,-Light,-Dark}

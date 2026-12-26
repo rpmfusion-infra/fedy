@@ -1,6 +1,5 @@
 #!/bin/bash
 
-dnf copr -y enable decathorpe/syncthing
-dnf -y install syncthing syncthing-gtk
+dnf -y install syncthing || exit 1
 
 systemctl --user --global disable syncthing.service

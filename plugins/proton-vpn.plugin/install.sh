@@ -16,5 +16,5 @@ repo_gpgcheck=1
 gpgkey = https://repo.protonvpn.com/fedora-$releasever-stable/public_key.asc
 EOF
 
-dnf install protonvpn -y
+dnf install -y proton-vpn-gnome-desktop
 

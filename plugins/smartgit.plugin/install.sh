@@ -1,21 +1,17 @@
 #!/bin/bash
-
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel
+set -e
 
 CACHEDIR="/var/cache/fedy/smartgit-generic";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-FILE=smartgit-linux-$(wget "https://www.syntevo.com/smartgit/changelog.txt" -O - |  sed -n '1{s/SmartGit \([0-9][0-9]*\)\.\([0-9][0-9]*\)\.\([0-9][0-9]*\) .*/\1_\2_\3/ ; p}').tar.gz
-URL=https://www.syntevo.com/downloads/smartgit/$FILE
+# the tarball bundles its own Java runtime and git
+URL=$(wget "https://www.smartgit.dev/download/" -O - | grep -o 'https://download\.smartgit\.dev/smartgit/smartgit-[0-9_]*-linux-amd64\.tar\.gz' | head -n 1)
+FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
 
-if [[ ! -f "$FILE" ]]; then
-	exit 1
-fi
-
-tar -xzf "$FILE" -C "/opt/" || exit 1
+tar -xzf "$FILE" -C "/opt/"
 
 ln -sf "/opt/smartgit/bin/smartgit.sh" "/usr/bin/smartgit"
 /opt/smartgit/bin/add-menuitem.sh

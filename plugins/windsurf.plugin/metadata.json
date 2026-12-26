@@ -1,6 +1,6 @@
 {
 	"icon": "windsurf",
-	"label": "Windsurf",
+	"label": "Devin Desktop (Windsurf)",
 	"description": "AI-powered code editor by Codeium.",
 	"license": "Proprietary",
 	"category": "Development Tools",
@@ -13,6 +13,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query windsurf" }
+		"status": { "command": "test -x /usr/bin/devin-desktop" }
 	}
 }

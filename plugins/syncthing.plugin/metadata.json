@@ -12,6 +12,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query syncthing syncthing-gtk" }
+		"status": { "command": "rpm --quiet --query syncthing" }
 	}
 }
