@@ -1,0 +1,18 @@
+{
+	"icon": "org.torproject.torbrowser-launcher",
+	"label": "Tor Browser",
+	"description": "Downloads, verifies and starts the official Tor Browser",
+	"license": "MIT",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query torbrowser-launcher" }
+	}
+}
