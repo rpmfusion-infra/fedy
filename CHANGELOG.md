@@ -1,3 +1,8 @@
+## Unreleased
+
+### Added
+- Sunshine, installed from the `lizardbyte/stable` COPR of its developer.
+
 ## 5.2.0 (2026-12-26)
 
 #### Added
