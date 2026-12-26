@@ -2,7 +2,7 @@
 	"icon": "io.element.Element",
 	"label": "Element Desktop",
 	"description": "A glossy Matrix collaboration client - desktop",
-	"license": "ASL2.0",
+	"license": "AGPL-3.0-only OR GPL-3.0-only",
 	"category": "Apps",
 	"scripts": {
 		"exec": {
@@ -13,6 +13,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s remove.sh"
 		},
-		"status": { "command": "rpm --quiet --query element-desktop" }
+		"status": { "command": "sh status.sh" }
 	}
 }
