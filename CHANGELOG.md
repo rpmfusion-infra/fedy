@@ -17,7 +17,7 @@
 #### Security
 - User plugins can no longer replace a system plugin, and the bundled `run-as-root` is found before any other in PATH.
 - Teams for Linux: import the signing key without a file in `/tmp`.
-- FileBot: check package signatures. SmartGit and Yatta: download over https.
+- FileBot: verify the signed repository metadata. SmartGit and Yatta: download over https.
 
 ### [5.0.6] - 2020-02-03
 #### Added
