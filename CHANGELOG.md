@@ -1,6 +1,6 @@
-## Unreleased
+## 5.1.21 (2026-12-26)
 
-### Removed
+#### Removed
 - Plugins whose software can no longer be installed or is discontinued: Atom,
   Blanket, Eclipse (Automotive, Parallel, Reporting, Testing), exFAT, Flash
   (NPAPI, PPAPI), Google Play Music Manager, Google Talk Plugin, Kernel Longterm
@@ -8,12 +8,12 @@
   WPS Office, wxHexEditor. Software already installed with them stays; remove it
   with `dnf`.
 
-### Changed
+#### Changed
 - Element Desktop is installed from the `maltekiefer/fedora-extras` COPR instead
   of the openSUSE repository. An existing install shows as not installed;
   installing it again replaces the package.
 
-### Fixed
+#### Fixed
 - Install, status or removal of: Eclipse Standard, GitFiend, GNOME development,
   Google Cloud SDK, Google Web Designer, IntelliJ IDEA (Community, Ultimate),
   Java JDK (now 25), Java JRE, JetBrains Toolbox, MongoDB (now 8.0), NeoMutt,
@@ -22,7 +22,7 @@
   (now Devin Desktop).
 - Hide Numix on Fedora 45 and Disable Wayland on Fedora 44 and newer.
 
-### Security
+#### Security
 - WPS Office read its download link from a domain that now redirects to an
   unrelated site and installed the linked RPM as root. The plugin is removed.
 
