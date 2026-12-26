@@ -1,15 +1,15 @@
 #!/bin/bash
 
-if [ -f /etc/os-release ]; then
- . /etc/os-release
-fi
+# The package is only built for x86_64
+[ "$(uname -m)" = x86_64 ] || exit 2
 
-if [ x${ID} == x"fedora" ] ; then
-  curl -fsSLo '/etc/yum.repos.d/home:jejb1:Element.repo' https://download.opensuse.org/repositories/home:/jejb1:/Element/Fedora_${VERSION_ID}/home:jejb1:Element.repo || exit 1
-  sed -i -e "s/${VERSION_ID}/\$releasever/g" '/etc/yum.repos.d/home:jejb1:Element.repo'
-  sed -i -e "s/^enabled=0/enabled=1/1" '/etc/yum.repos.d/home:jejb1:Element.repo'
+dnf -y copr enable maltekiefer/fedora-extras || exit 1
+
+# Drop the openSUSE repository used before and move an existing install over
+rm -f '/etc/yum.repos.d/home:jejb1:Element.repo'
+if rpm --quiet --query element-desktop; then
+	dnf -y distro-sync element-desktop || exit 1
 else
-  exit 2
+	dnf -y install element-desktop || exit 1
 fi
-
-dnf install -y element-desktop
+rpm -e gpg-pubkey-53325d7e-* &>/dev/null || true

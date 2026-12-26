@@ -1,3 +1,10 @@
+## Unreleased
+
+### Changed
+- Element Desktop is installed from the `maltekiefer/fedora-extras` COPR instead
+  of the openSUSE repository. An existing install shows as not installed;
+  installing it again replaces the package.
+
 ## 5.1.20 (2026-12-26)
 #### Removed
 - BlueJeans plugin, the service is discontinued.
