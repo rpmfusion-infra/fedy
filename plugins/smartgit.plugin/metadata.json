@@ -1,4 +1,5 @@
 {
+	"icon": "com.syntevo.SmartGit",
 	"label": "SmartGit",
 	"description": "SmartGit is a Git client with support for GitHub Pull Requests+Comments, SVN and Mercurial.",
 	"license": "Proprietary",

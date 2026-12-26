@@ -1,5 +1,5 @@
 {
-	"icon": "",
+	"icon": "cpu",
 	"label": "Surface Kernel",
 	"description": "Install kernel package for the Microsoft Surfaces devices",
 	"license": "GPLv2",

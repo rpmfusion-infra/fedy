@@ -1,5 +1,5 @@
 {
-	"icon": "",
+	"icon": "applications-development",
 	"label": "arm-linux-gnueabihf-toolchain",
 	"description": "from copr lantw44/arm-linux-gnueabihf-toolchain",
 	"license": "GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions and LGPLv2+ and BSD",
