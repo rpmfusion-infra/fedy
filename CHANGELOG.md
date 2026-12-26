@@ -10,6 +10,7 @@
 - CLI: exit non-zero when an action fails, and refuse `--add` and `--remove` of the same plugin in one run.
 - A button no longer runs the opposite action when the plugin state changed after it was drawn.
 - Dangerous-command scan: read root-owned and every referenced script, stop flagging ordinary `rm` of single files, and add user rules to the system rules instead of overwriting them.
+- Install state of Disable Wayland, the long-term kernels, the rawhide NVIDIA driver, Archive, Glide, Google Cloud SDK, Eclipse Reporting, VirtualBox guest and Plex Media Player.
 
 ### [5.0.6] - 2020-02-03
 #### Added
