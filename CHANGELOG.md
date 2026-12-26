@@ -4,6 +4,7 @@
 - LibreWolf, installed from the vendor repository.
 - Mullvad Browser, installed from the vendor repository.
 - Tor Browser, installed through `torbrowser-launcher`.
+- Zen Browser, installed from the `maltekiefer/fedora-extras` COPR.
 
 ### Fixed
 - Every plugin ships an icon, so apps that are not installed no longer show a
