@@ -12,6 +12,6 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "test -f /opt/eclipse-php/eclipse" }
+		"status": { "command": "test -f /opt/eclipse-reporting/eclipse" }
 	}
 }
