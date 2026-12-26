@@ -367,6 +367,8 @@ const Application = new Lang.Class({
     },
 
     _handleTask: function(button, spinner, plugin) {
+        const shownLabel = button.get_label();
+
         spinner.start();
 
         button.set_label("Working...");
@@ -375,6 +377,14 @@ const Application = new Lang.Class({
         button.set_sensitive(false);
 
         this._getPluginStatus(plugin, (action) => {
+            // The state changed since the button was drawn: redraw, do not run the other action
+            if (action.label !== shownLabel) {
+                spinner.stop();
+                this._setButtonState(button, plugin);
+
+                return;
+            }
+
             this._runPluginCommand(plugin, action.command, (pid, status) => {
 
                 try {

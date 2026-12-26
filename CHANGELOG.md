@@ -8,6 +8,7 @@
 - Remove actions that left the package or its repository installed, or reported failure after a successful removal.
 - Label the COPR build "Claude Desktop (COPR)" to tell it apart from the unofficial repository entry.
 - CLI: exit non-zero when an action fails, and refuse `--add` and `--remove` of the same plugin in one run.
+- A button no longer runs the opposite action when the plugin state changed after it was drawn.
 
 ### [5.0.6] - 2020-02-03
 #### Added
