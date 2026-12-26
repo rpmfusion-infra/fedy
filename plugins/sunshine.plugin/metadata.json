@@ -1,0 +1,18 @@
+{
+	"icon": "sunshine",
+	"label": "Sunshine",
+	"description": "Self-hosted game and desktop streaming host for Moonlight",
+	"license": "GPL-3.0-only",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query Sunshine" }
+	}
+}
