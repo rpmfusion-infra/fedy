@@ -14,6 +14,11 @@
 - Installs on EL8 (`dnf4`), Flash and Google packages on Fedora (`uname -i`), the Docker group member, codecs on EL point releases, and the Bluetooth plugin no longer replaces PipeWire.
 - Installs that always failed or reported success after a failed extraction, and the Resilio Sync download URL.
 
+#### Security
+- User plugins can no longer replace a system plugin, and the bundled `run-as-root` is found before any other in PATH.
+- Teams for Linux: import the signing key without a file in `/tmp`.
+- FileBot: check package signatures. SmartGit and Yatta: download over https.
+
 ### [5.0.6] - 2020-02-03
 #### Added
 - Merge pull request #39 from MalteKiefer/mongodb - Malte Kiefer
