@@ -9,14 +9,27 @@ permissions: {}
 
 jobs:
   check:
-    name: Scripts and plugins
+    name: Scripts and plugins (Fedora ${{ matrix.fedora }})
     runs-on: ubuntu-24.04
-    container: registry.fedoraproject.org/fedora:45@sha256:e8f557c53f9cf21c1d1ee7a48630a1ab719ce43e3d3685b3c09ece33954eae8e
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fedora: 43
+            digest: sha256:540a478fc25d266a6c63f13050b6dfd6232e9937c8af9025e7eb3c4e6e7d8a51
+          - fedora: 44
+            digest: sha256:7e55f997219c0827b1574a779b1a80b7bbb782fb02b82aa41f9fbdaf9e8a5324
+          - fedora: 45
+            digest: sha256:e8f557c53f9cf21c1d1ee7a48630a1ab719ce43e3d3685b3c09ece33954eae8e
+    container: registry.fedoraproject.org/fedora@${{ matrix.digest }}
     permissions:
       contents: read
     steps:
       - name: Install tools
-        run: dnf -y install make ShellCheck nodejs python3 desktop-file-utils gjs gtk4 libnotify
+        run: >-
+          dnf -y install make ShellCheck nodejs python3 desktop-file-utils gjs gtk4 libnotify
+          xorg-x11-server-Xvfb xorg-x11-xauth dbus-daemon mesa-dri-drivers mesa-libGL mesa-libEGL
+          libglvnd-egl libglvnd-gles libglvnd-glx libglvnd-opengl
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -27,6 +40,13 @@ jobs:
           cat list.log
           ./app.js --status nosuch | grep -q nosuch
           ! grep -E 'JS ERROR|CRITICAL' list.log
+      - name: Start the window
+        run: |
+          rc=0
+          dbus-run-session -- xvfb-run -a timeout 15 ./app.js > gui.log 2>&1 || rc=$?
+          cat gui.log
+          if grep -E 'JS ERROR|CRITICAL' gui.log; then exit 1; fi
+          test "$rc" = 124
       - run: make install DESTDIR="$PWD/destdir"
 
   workflows:
