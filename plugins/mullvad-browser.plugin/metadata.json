@@ -1,0 +1,18 @@
+{
+	"icon": "mullvad-browser",
+	"label": "Mullvad Browser",
+	"description": "Privacy focused browser developed with the Tor Project",
+	"license": "MPL-2.0",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query mullvad-browser" }
+	}
+}

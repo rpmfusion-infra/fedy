@@ -2,10 +2,12 @@
 
 ### Added
 - LibreWolf, installed from the vendor repository.
+- Mullvad Browser, installed from the vendor repository.
 
 ### Fixed
 - Every plugin ships an icon, so apps that are not installed no longer show a
   placeholder.
+- Removing Mullvad VPN keeps the repository while Mullvad Browser is installed.
 
 ## 5.1.21 (2026-12-26)
 
