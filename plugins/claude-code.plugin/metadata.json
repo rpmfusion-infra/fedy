@@ -1,7 +1,7 @@
 {
 	"icon": "utilities-terminal",
 	"label": "Claude Code",
-	"description": "Anthropic's agentic coding tool for the terminal. Official binary repackaged from maltekiefer/fedora-extras COPR, updates come through the package manager.",
+	"description": "Anthropic's agentic coding tool for the terminal. Official binary, updates come through the package manager.",
 	"license": "Proprietary",
 	"category": "Development Tools",
 	"scripts": {

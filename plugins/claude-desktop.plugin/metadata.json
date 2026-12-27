@@ -1,7 +1,7 @@
 {
 	"icon": "claude-desktop",
-	"label": "Claude Desktop (COPR)",
-	"description": "Official Claude desktop application by Anthropic. Upstream .deb repackaged from maltekiefer/fedora-extras COPR.",
+	"label": "Claude Desktop",
+	"description": "Official Claude desktop application by Anthropic.",
 	"license": "Proprietary",
 	"category": "Apps",
 	"scripts": {

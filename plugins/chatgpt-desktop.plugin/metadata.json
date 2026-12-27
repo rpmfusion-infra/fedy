@@ -1,7 +1,7 @@
 {
 	"icon": "chatgpt",
 	"label": "ChatGPT",
-	"description": "Official ChatGPT desktop application by OpenAI. Upstream .deb repackaged from maltekiefer/fedora-extras COPR.",
+	"description": "Official ChatGPT desktop application by OpenAI.",
 	"license": "Proprietary",
 	"category": "Apps",
 	"scripts": {

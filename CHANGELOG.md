@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Changed
+- App descriptions no longer name the COPR the package comes from.
+
 ### Fixed
 - App icons that are not in the icon theme are scaled to 48 px instead of
   showing at the size of the file.
