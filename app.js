@@ -529,7 +529,13 @@ const Application = new Lang.Class({
                         }
 
                         if (icon) {
-                            image.set_from_file(icon);
+                            // set_from_file ignores pixel_size and keeps the file's own size
+                            try {
+                                image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_size(icon, 48, 48));
+                            } catch (e2) {
+                                printerr("Failed to load " + icon + ": " + e2.message);
+                                icon = null;
+                            }
                         }
                     }
                 }

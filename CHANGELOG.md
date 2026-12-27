@@ -1,3 +1,9 @@
+## Unreleased
+
+### Fixed
+- App icons that are not in the icon theme are scaled to 48 px instead of
+  showing at the size of the file.
+
 ## 5.3.0 (2026-12-27)
 
 #### Added
