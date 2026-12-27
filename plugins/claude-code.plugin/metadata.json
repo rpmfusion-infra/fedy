@@ -1,5 +1,5 @@
 {
-	"icon": "utilities-terminal",
+	"icon": "claude-code",
 	"label": "Claude Code",
 	"description": "Anthropic's agentic coding tool for the terminal. Official binary, updates come through the package manager.",
 	"license": "Proprietary",
