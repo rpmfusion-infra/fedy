@@ -1,0 +1,18 @@
+{
+	"icon": "rustdesk",
+	"label": "RustDesk",
+	"description": "Open source remote desktop for support and unattended access",
+	"license": "AGPL-3.0-only",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query rustdesk" }
+	}
+}
