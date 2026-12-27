@@ -1,6 +1,6 @@
-## Unreleased
+## 5.4.0 (2026-12-27)
 
-### Added
+#### Added
 - Proton Pass, installed from the `maltekiefer/fedora-extras` COPR.
 - Lumo, installed from the `maltekiefer/fedora-extras` COPR.
 
