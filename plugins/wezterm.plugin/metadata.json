@@ -1,0 +1,18 @@
+{
+	"icon": "wezterm",
+	"label": "WezTerm",
+	"description": "GPU-accelerated terminal emulator and multiplexer, nightly build from its author",
+	"license": "MIT",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query wezterm" }
+	}
+}
