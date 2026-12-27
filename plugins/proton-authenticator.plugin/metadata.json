@@ -1,7 +1,7 @@
 {
 	"icon": "proton-authenticator",
 	"label": "Proton Authenticator",
-	"description": "Free and open-source 2FA app from Proton with secure sync and backup across devices. Installed from maltekiefer/fedora-extras COPR.",
+	"description": "Free and open-source 2FA app from Proton with secure sync and backup across devices.",
 	"license": "GPL-3.0+",
 	"category": "Apps",
 	"scripts": {

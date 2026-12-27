@@ -1,7 +1,7 @@
 {
 	"icon": "yazi",
 	"label": "Yazi",
-	"description": "Fast terminal file manager written in Rust. Installed from maltekiefer/fedora-extras COPR.",
+	"description": "Fast terminal file manager written in Rust.",
 	"license": "MIT",
 	"category": "Apps",
 	"scripts": {

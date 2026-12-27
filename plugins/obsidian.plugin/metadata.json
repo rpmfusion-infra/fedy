@@ -1,7 +1,7 @@
 {
 	"icon": "obsidian",
 	"label": "Obsidian",
-	"description": "A powerful knowledge base on top of a local folder of plain text Markdown files. Upstream amd64 .deb repackaged from maltekiefer/fedora-extras COPR.",
+	"description": "A powerful knowledge base on top of a local folder of plain text Markdown files.",
 	"license": "Proprietary",
 	"category": "Apps",
 	"scripts": {

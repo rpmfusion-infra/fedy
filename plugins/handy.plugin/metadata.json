@@ -1,7 +1,7 @@
 {
 	"icon": "handy",
 	"label": "Handy",
-	"description": "Free and open source speech-to-text application that works completely offline. Installed from maltekiefer/fedora-extras COPR.",
+	"description": "Free and open source speech-to-text application that works completely offline.",
 	"license": "MIT",
 	"category": "Apps",
 	"scripts": {

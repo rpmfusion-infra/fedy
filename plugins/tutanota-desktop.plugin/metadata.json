@@ -1,7 +1,7 @@
 {
 	"icon": "tutanota-desktop",
 	"label": "Tuta Mail (Tutanota) Desktop",
-	"description": "Official desktop client for the end-to-end encrypted e-mail service Tuta / Tutanota. Upstream signed AppImage, repackaged from maltekiefer/fedora-extras COPR.",
+	"description": "Official desktop client for the end-to-end encrypted e-mail service Tuta / Tutanota.",
 	"license": "GPL-3.0+",
 	"category": "Apps",
 	"scripts": {

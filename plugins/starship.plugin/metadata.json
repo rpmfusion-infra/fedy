@@ -1,7 +1,7 @@
 {
 	"icon": "utilities-terminal",
 	"label": "Starship",
-	"description": "Minimal and fast prompt for any shell. Installed from maltekiefer/fedora-extras COPR. Enable it in your shell configuration afterwards, see starship.rs.",
+	"description": "Minimal and fast prompt for any shell. Enable it in your shell configuration afterwards, see starship.rs.",
 	"license": "ISC",
 	"category": "Tweaks",
 	"scripts": {
