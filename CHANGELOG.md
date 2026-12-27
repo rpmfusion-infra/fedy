@@ -1,6 +1,6 @@
-## Unreleased
+## 5.3.0 (2026-12-27)
 
-### Added
+#### Added
 - Sunshine, installed from the `lizardbyte/stable` COPR of its developer.
 - RustDesk, installed from the `maltekiefer/fedora-extras` COPR.
 
