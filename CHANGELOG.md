@@ -2,6 +2,7 @@
 
 ### Changed
 - App descriptions no longer name the COPR the package comes from.
+- Apps that showed a substitute icon now ship the logo of the project.
 
 ### Fixed
 - App icons that are not in the icon theme are scaled to 48 px instead of

@@ -1,5 +1,5 @@
 {
-	"icon": "utilities-terminal",
+	"icon": "starship",
 	"label": "Starship",
 	"description": "Minimal and fast prompt for any shell. Enable it in your shell configuration afterwards, see starship.rs.",
 	"license": "ISC",

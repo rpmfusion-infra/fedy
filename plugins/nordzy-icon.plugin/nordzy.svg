@@ -1,19 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" version="1">
- <rect style="fill:#1e88e5" width="40" height="40" x="4" y="4" rx="2" ry="2"/>
- <path fill="#fff" style="opacity:0.1" d="m6 4c-1.108 0-2 0.892-2 2v1c0-1.108 0.892-2 2-2h36c1.108 0 2 0.892 2 2v-1c0-1.108-0.892-2-2-2h-36z"/>
- <path opacity=".2" d="m6 45c-1.108 0-2-0.892-2-2v-1c0 1.108 0.892 2 2 2h36c1.108 0 2-0.892 2-2v1c0 1.108-0.892 2-2 2h-36z"/>
- <g opacity=".2" transform="translate(0,1)">
-  <rect width="8" height="8" x="8" y="8" rx="1" ry="1"/>
-  <rect width="8" height="8" x="8" y="19" rx="1" ry="1"/>
-  <rect width="8" height="8" x="8" y="30" rx="1" ry="1"/>
-  <rect width="8" height="8" x="19" y="8" rx="1" ry="1"/>
-  <rect width="8" height="8" x="19" y="19" rx="1" ry="1"/>
- </g>
- <g fill="#ffffff">
-  <rect width="8" height="8" x="8" y="8" rx="1" ry="1"/>
-  <rect width="8" height="8" x="8" y="19" rx="1" ry="1"/>
-  <rect width="8" height="8" x="8" y="30" rx="1" ry="1"/>
-  <rect width="8" height="8" x="19" y="8" rx="1" ry="1"/>
-  <rect width="8" height="8" x="19" y="19" rx="1" ry="1"/>
+<svg width="48" height="48" id="svg36" version="1.1" viewBox="0 0 16.933 16.933" xmlns="http://www.w3.org/2000/svg">
+ <defs id="defs16">
+  <filter id="filter1178" x="-.04799993" y="-.04799993" width="1.0959999" height="1.0959999" color-interpolation-filters="sRGB">
+   <feGaussianBlur id="feGaussianBlur2" stdDeviation="0.30691955"/>
+  </filter>
+  <linearGradient id="linearGradient1340" x1="8.4769" x2="8.489" y1="15.678" y2="1.1562" gradientUnits="userSpaceOnUse">
+   <stop id="stop5" stop-color="#2e3440" offset="0"/>
+   <stop id="stop7" stop-color="#4c566a" offset="1"/>
+  </linearGradient>
+  <filter id="filter978" x="-.31953473" y="-.064978365" width="1.6390695" height="1.1299567" color-interpolation-filters="sRGB">
+   <feGaussianBlur id="feGaussianBlur10" stdDeviation="0.28826028"/>
+  </filter>
+  <filter id="filter1649" x="-.45609538" y="-.081641591" width="1.9121908" height="1.1632832" color-interpolation-filters="sRGB">
+   <feGaussianBlur id="feGaussianBlur13" stdDeviation="0.41250027"/>
+  </filter>
+ </defs>
+ <g id="g864">
+  <rect id="rect18" transform="matrix(.99138 0 0 1 .072989 .1117)" x=".79375" y=".79375" width="15.346" height="15.346" rx="3.0526" ry="3.0526" fill="#2e3440" filter="url(#filter1178)" opacity=".2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2489"/>
+  <rect id="rect20" x=".92604" y=".92604" width="15.081" height="15.081" rx="3" ry="3" fill="url(#linearGradient1340)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2274"/>
+  <rect id="rect22" x=".01215" y=".0060174" width="16.924" height="16.927" fill="none" opacity=".15" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.052"/>
+  <g id="g34" transform="matrix(1.028 0 0 1.028 -15.317 .082262)">
+   <rect id="rect24" x="24.958" y="2.8325" width="2.1651" height="10.647" fill="#8fbcbb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8413"/>
+   <path id="path26" transform="rotate(-30)" d="m14.875 13.109h2.1651l0.0055 11.591-0.29555 0.53518-1.875-1.0825z" fill="#2e3440" filter="url(#filter1649)"/>
+   <path id="path28" transform="rotate(-30)" d="m14.875 13.109h2.1651l0.0055 11.591-0.29555 0.53518-1.875-1.0825z" fill="#8fbcbb"/>
+   <rect id="rect30" x="19.147" y="2.8325" width="2.1651" height="10.647" fill="#2e3440" filter="url(#filter978)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8413"/>
+   <rect id="rect32" x="19.147" y="2.8325" width="2.1651" height="10.647" fill="#8fbcbb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8413"/>
+  </g>
  </g>
 </svg>
