@@ -1,0 +1,18 @@
+{
+	"icon": "proton-meet",
+	"label": "Proton Meet",
+	"description": "End-to-end encrypted video conferencing from Proton",
+	"license": "GPL-3.0-or-later",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query proton-meet" }
+	}
+}

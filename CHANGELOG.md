@@ -1,3 +1,8 @@
+## Unreleased
+
+### Added
+- Proton Meet, installed from the `maltekiefer/fedora-extras` COPR.
+
 ## 5.5.0 (2026-12-28)
 
 #### Added
