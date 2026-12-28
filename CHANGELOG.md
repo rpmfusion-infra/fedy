@@ -4,6 +4,7 @@
 - Rio, installed from the `maltekiefer/fedora-extras` COPR.
 - WezTerm, installed from the `wezfurlong/wezterm-nightly` COPR.
 - Wave Terminal, installed from the `maltekiefer/fedora-extras` COPR.
+- Tabby, installed from the `maltekiefer/fedora-extras` COPR.
 
 ## 5.4.0 (2026-12-27)
 
