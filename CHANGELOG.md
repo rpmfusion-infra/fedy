@@ -1,3 +1,8 @@
+## Unreleased
+
+### Added
+- WezTerm, installed from the `wezfurlong/wezterm-nightly` COPR.
+
 ## 5.4.0 (2026-12-27)
 
 #### Added
