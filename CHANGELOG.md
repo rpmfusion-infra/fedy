@@ -1,6 +1,6 @@
-## Unreleased
+## 5.6.0 (2026-12-28)
 
-### Added
+#### Added
 - Proton Meet, installed from the `maltekiefer/fedora-extras` COPR.
 - Proton Mail Bridge, installed from the `maltekiefer/fedora-extras` COPR.
 
