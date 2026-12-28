@@ -1,0 +1,18 @@
+{
+	"icon": "protonmail-bridge",
+	"label": "Proton Mail Bridge",
+	"description": "Local IMAP and SMTP access to Proton Mail for desktop mail clients",
+	"license": "GPL-3.0-or-later",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query protonmail-bridge" }
+	}
+}
