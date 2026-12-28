@@ -1,0 +1,18 @@
+{
+	"icon": "ghostty",
+	"label": "Ghostty",
+	"description": "Fast terminal emulator with native UI",
+	"license": "MIT",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query ghostty" }
+	}
+}

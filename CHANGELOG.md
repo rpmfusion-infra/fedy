@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Added
+- Ghostty, installed from the `maltekiefer/fedora-extras` COPR.
 - Rio, installed from the `maltekiefer/fedora-extras` COPR.
 - WezTerm, installed from the `wezfurlong/wezterm-nightly` COPR.
 - Wave Terminal, installed from the `maltekiefer/fedora-extras` COPR.
