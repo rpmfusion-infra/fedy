@@ -3,7 +3,7 @@
 	"label": "LibreWolf",
 	"description": "Firefox fork focused on privacy and security",
 	"license": "MPL-2.0",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",

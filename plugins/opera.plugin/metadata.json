@@ -3,7 +3,7 @@
 	"label": "Opera",
 	"description": "Fast and secure web browser",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",

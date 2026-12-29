@@ -3,7 +3,7 @@
 	"label": "Nushell",
 	"description": "A modern shell written in Rust ",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Command Line",
 	"scripts": {
 		"exec": {
 			"label": "Install",

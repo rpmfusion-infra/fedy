@@ -3,7 +3,7 @@
 	"label": "Tor Browser",
 	"description": "Downloads, verifies and starts the official Tor Browser",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -3,7 +3,7 @@
 	"label": "Yazi",
 	"description": "Fast terminal file manager written in Rust.",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Command Line",
 	"scripts": {
 		"exec": {
 			"label": "Install",

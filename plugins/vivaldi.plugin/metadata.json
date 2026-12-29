@@ -3,7 +3,7 @@
 	"label": "Vivaldi",
 	"description": "An advanced browser made with the power user in mind.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",
