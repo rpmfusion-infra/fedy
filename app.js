@@ -658,6 +658,7 @@ const Application = new Lang.Class({
 
         let menu = new Gio.Menu();
 
+        menu.append("Keyboard Shortcuts", "win.show-help-overlay");
         menu.append("About " + APP_NAME, "app.about");
 
         let menubutton = new Gtk.MenuButton({
@@ -679,6 +680,8 @@ const Application = new Lang.Class({
 
         this._headerbar.pack_end(searchbutton);
 
+        this._setShortcuts({ searchbar, searchbutton, menubutton, stack, categories });
+
         if (typeof switcher === "string") {
             this._headerbar.set_title(switcher);
         } else {
@@ -691,6 +694,62 @@ const Application = new Lang.Class({
         vbox.add(stack);
 
         this._window.add(vbox);
+    },
+
+    _setShortcuts: function({ searchbar, searchbutton, menubutton, stack, categories }) {
+        let addAction = (name, accels, activate) => {
+            let action = new Gio.SimpleAction({ name: name });
+
+            action.connect("activate", activate);
+            this.application.add_action(action);
+            this.application.set_accels_for_action("app." + name, accels);
+        };
+
+        // Closing keeps running tasks alive, see delete_event
+        addAction("quit", ["<Primary>q", "<Primary>w"], () => this._window.close());
+        addAction("search", ["<Primary>f"], () => searchbutton.set_active(!searchbutton.get_active()));
+        addAction("menu", ["F10"], () => menubutton.set_active(!menubutton.get_active()));
+
+        categories.slice(0, 9).forEach((category, i) => {
+            addAction("view" + (i + 1), ["<Alt>" + (i + 1)], () => stack.set_visible_child_name(category));
+        });
+
+        // Typing anywhere starts a search, Escape ends it
+        this._window.connect("key-press-event", (w, event) => searchbar.handle_event(event));
+        searchbar.connect("notify::search-mode-enabled",
+                          () => searchbutton.set_active(searchbar.get_search_mode()));
+
+        this._window.set_help_overlay(this._shortcutsWindow());
+        this.application.set_accels_for_action("win.show-help-overlay", ["<Primary>question"]);
+    },
+
+    _shortcutsWindow: function() {
+        let shortcuts = [
+            ["<Primary>f", "Search"],
+            ["Escape", "End the search"],
+            ["<Alt>1...8", "Switch to a category"],
+            ["F10", "Open the main menu"],
+            ["<Primary>question", "Keyboard shortcuts"],
+            ["<Primary>w <Primary>q", "Close Fedy"]
+        ];
+
+        let items = shortcuts.map(([accelerator, title]) =>
+            '<child><object class="GtkShortcutsShortcut">' +
+            '<property name="visible">1</property>' +
+            '<property name="accelerator">' + GLib.markup_escape_text(accelerator, -1) + '</property>' +
+            '<property name="title">' + title + '</property>' +
+            '</object></child>').join("");
+
+        // GTK 3 can only fill a shortcuts window reliably from a UI definition
+        let builder = Gtk.Builder.new_from_string(
+            '<interface><object class="GtkShortcutsWindow" id="shortcuts"><property name="modal">1</property>' +
+            '<child><object class="GtkShortcutsSection"><property name="visible">1</property>' +
+            '<property name="section-name">general</property>' +
+            '<child><object class="GtkShortcutsGroup"><property name="visible">1</property>' +
+            '<property name="title">General</property>' + items +
+            '</object></child></object></child></object></interface>', -1);
+
+        return builder.get_object("shortcuts");
     },
 
     // Version and changes of the newest release in the installed changelog
