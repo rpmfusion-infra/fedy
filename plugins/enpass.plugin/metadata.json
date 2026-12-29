@@ -4,6 +4,7 @@
 	"description": "Offline password manager with cloud sync support.",
 	"license": "Proprietary",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -4,6 +4,7 @@
 	"description": "Tools to install guest additions in VirtualBox",
 	"license": "GPLv2",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

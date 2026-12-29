@@ -4,6 +4,7 @@
 	"description": "Install Intel legacy driver for VAAPI",
 	"license": "MIT and EPL",
 	"category": "Drivers",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

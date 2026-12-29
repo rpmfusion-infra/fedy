@@ -4,6 +4,7 @@
 	"description": "A fast, stable browser following a rapid 6-week release cycle.",
 	"license": "MPL2",
 	"category": "Browsers",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

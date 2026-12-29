@@ -4,6 +4,7 @@
 	"description": "The essential tools for Java and DSL developers, including a Java & Xtend IDE, a DSL Framework (Xtext), a Git client, XML Editor, and Maven integration.",
 	"license": "EPL-2.0",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

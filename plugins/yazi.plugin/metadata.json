@@ -4,6 +4,7 @@
 	"description": "Fast terminal file manager written in Rust.",
 	"license": "MIT",
 	"category": "Command Line",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

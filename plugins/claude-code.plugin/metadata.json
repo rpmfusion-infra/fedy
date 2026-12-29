@@ -4,6 +4,7 @@
 	"description": "Anthropic's agentic coding tool for the terminal. Official binary, updates come through the package manager.",
 	"license": "Proprietary",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

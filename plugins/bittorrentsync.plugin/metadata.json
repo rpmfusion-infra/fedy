@@ -4,6 +4,7 @@
 	"description": "Sync easily moves anything, anywhere - all the benefits of the cloud, none of the limitations.",
 	"license": [ "Proprietary", "Freemium" ],
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

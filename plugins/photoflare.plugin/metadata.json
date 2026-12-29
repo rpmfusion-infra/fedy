@@ -4,6 +4,7 @@
 	"description": "Quick, simple but powerful Cross Platform image editor. ",
 	"license": "GPLv3",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -4,6 +4,7 @@
 	"description": "Official ChatGPT desktop application by OpenAI.",
 	"license": "Proprietary",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

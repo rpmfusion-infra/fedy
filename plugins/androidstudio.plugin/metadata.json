@@ -4,6 +4,7 @@
 	"description": "Official IDE for Android application development, based on IntelliJ IDEA.",
 	"license": "Apache 2.0",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

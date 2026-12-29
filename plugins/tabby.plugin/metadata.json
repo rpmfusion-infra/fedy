@@ -4,6 +4,7 @@
 	"description": "Terminal with SSH and serial client",
 	"license": "MIT",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

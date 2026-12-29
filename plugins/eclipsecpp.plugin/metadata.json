@@ -4,6 +4,7 @@
 	"description": "An IDE for C/C++ developers with Mylyn integration.",
 	"license": "EPL-2.0",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

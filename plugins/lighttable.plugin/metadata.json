@@ -4,6 +4,7 @@
 	"description": "The next generation code editor.",
 	"license": "MIT",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
