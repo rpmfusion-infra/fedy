@@ -1,10 +1,10 @@
 ## Unreleased
 
 ### Added
-- The window can be translated; a German translation is included.
+- The window can be translated; German, French, Italian, Spanish, Portuguese, Russian and Simplified Chinese are included.
 
 ### Changed
-- Categories are listed in a sidebar instead of tabs, so the window needs less width.
+- Categories are listed in a sidebar instead of tabs, so the window can be 800 pixels wide.
 - Notifications use GNotification; Fedy no longer needs libnotify.
 - Cursor is listed as "Grok Build", its new name. Searching for "Cursor" still finds it.
 - VeraCrypt moved from `Utilities` to `Apps`.

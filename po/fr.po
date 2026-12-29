@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Apps"
+msgstr "Applications"
+
+msgid "Browsers"
+msgstr "Navigateurs"
+
+msgid "Command Line"
+msgstr "Ligne de commande"
+
+msgid "Development Tools"
+msgstr "Outils de développement"
+
+msgid "Drivers"
+msgstr "Pilotes"
+
+msgid "Themes"
+msgstr "Thèmes"
+
+msgid "Tweaks"
+msgstr "Réglages"
+
+msgid "Utilities"
+msgstr "Utilitaires"
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Setup"
+msgstr "Configurer"
+
+msgid "Revert"
+msgstr "Rétablir"
+
+msgid "Cleanup"
+msgstr "Nettoyer"
+
+msgid "Configure"
+msgstr "Configurer"
+
+msgid "delete all files"
+msgstr "supprimer tous les fichiers"
+
+msgid "delete important files"
+msgstr "supprimer des fichiers importants"
+
+msgid "overwrite or wipe hard disk"
+msgstr "écraser ou effacer le disque dur"
+
+msgid "cause kernel panic"
+msgstr "provoquer une panique du noyau"
+
+msgid "freeze the system"
+msgstr "bloquer le système"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Run Anyway"
+msgstr "Exécuter quand même"
+
+msgid "The plugin %s is trying to run the command \n%s, \nwhich might %s. \nRun it anyway?"
+msgstr "Le greffon %s veut exécuter la commande \n%s, \nce qui pourrait %s. \nL’exécuter quand même ?"
+
+msgid "Working…"
+msgstr "En cours…"
+
+msgid "Finished!"
+msgstr "Terminé"
+
+msgid "Error!"
+msgstr "Erreur"
+
+msgid "Task Completed"
+msgstr "Tâche terminée"
+
+msgid "Task Failed"
+msgstr "Échec de la tâche"
+
+msgid "%s (%s) successfully completed."
+msgstr "%s (%s) terminé avec succès."
+
+msgid "%s (%s) failed."
+msgstr "Échec de %s (%s)."
+
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "About %s"
+msgstr "À propos de %s"
+
+msgid "Main Menu"
+msgstr "Menu principal"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "End the search"
+msgstr "Terminer la recherche"
+
+msgid "Switch to a category"
+msgstr "Changer de catégorie"
+
+msgid "Open the main menu"
+msgstr "Ouvrir le menu principal"
+
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "Close %s"
+msgstr "Fermer %s"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Full Changelog"
+msgstr "Journal complet des modifications"
+
+msgid "Report an Issue"
+msgstr "Signaler un problème"
+
+msgid "Contributors"
+msgstr "Contributeurs"

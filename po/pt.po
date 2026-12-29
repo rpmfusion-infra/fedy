@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Apps"
+msgstr "Aplicações"
+
+msgid "Browsers"
+msgstr "Navegadores"
+
+msgid "Command Line"
+msgstr "Linha de comandos"
+
+msgid "Development Tools"
+msgstr "Ferramentas de desenvolvimento"
+
+msgid "Drivers"
+msgstr "Controladores"
+
+msgid "Themes"
+msgstr "Temas"
+
+msgid "Tweaks"
+msgstr "Ajustes"
+
+msgid "Utilities"
+msgstr "Utilitários"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Setup"
+msgstr "Configurar"
+
+msgid "Revert"
+msgstr "Reverter"
+
+msgid "Cleanup"
+msgstr "Limpar"
+
+msgid "Configure"
+msgstr "Configurar"
+
+msgid "delete all files"
+msgstr "apagar todos os ficheiros"
+
+msgid "delete important files"
+msgstr "apagar ficheiros importantes"
+
+msgid "overwrite or wipe hard disk"
+msgstr "sobrescrever ou limpar o disco rígido"
+
+msgid "cause kernel panic"
+msgstr "causar um pânico do kernel"
+
+msgid "freeze the system"
+msgstr "bloquear o sistema"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Run Anyway"
+msgstr "Executar mesmo assim"
+
+msgid "The plugin %s is trying to run the command \n%s, \nwhich might %s. \nRun it anyway?"
+msgstr "O plugin %s está a tentar executar o comando \n%s, \nque pode %s. \nExecutar mesmo assim?"
+
+msgid "Working…"
+msgstr "A trabalhar…"
+
+msgid "Finished!"
+msgstr "Concluído"
+
+msgid "Error!"
+msgstr "Erro"
+
+msgid "Task Completed"
+msgstr "Tarefa concluída"
+
+msgid "Task Failed"
+msgstr "A tarefa falhou"
+
+msgid "%s (%s) successfully completed."
+msgstr "%s (%s) concluído com sucesso."
+
+msgid "%s (%s) failed."
+msgstr "%s (%s) falhou."
+
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+msgid "About %s"
+msgstr "Acerca do %s"
+
+msgid "Main Menu"
+msgstr "Menu principal"
+
+msgid "Search"
+msgstr "Pesquisar"
+
+msgid "End the search"
+msgstr "Terminar a pesquisa"
+
+msgid "Switch to a category"
+msgstr "Mudar de categoria"
+
+msgid "Open the main menu"
+msgstr "Abrir o menu principal"
+
+msgid "Keyboard shortcuts"
+msgstr "Atalhos de teclado"
+
+msgid "Close %s"
+msgstr "Fechar o %s"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Full Changelog"
+msgstr "Registo completo de alterações"
+
+msgid "Report an Issue"
+msgstr "Comunicar um problema"
+
+msgid "Contributors"
+msgstr "Contribuidores"

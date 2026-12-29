@@ -51,7 +51,7 @@ check:
 	shellcheck -S error plugins/*/*.sh bin/run-as-root fedy fedy.exec
 	for f in *.js; do node --check "$$f" || exit 1; done
 	desktop-file-validate fedy.desktop
-	for f in po/*.po; do msgfmt --check -o /dev/null $$f || exit 1; done
+	for f in po/*.po; do msgfmt --check-format --check-domain -o /dev/null $$f || exit 1; done
 	python3 -I .github/check.py
 
 # Refresh the translation template, then update a language with msgmerge

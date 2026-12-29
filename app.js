@@ -52,7 +52,8 @@ class Application {
 
         this._renderPlugins();
 
-        this._window.set_default_size(900, 640);
+        this._window.set_default_size(900, 600);
+        this._window.set_size_request(800, -1);
         this._window.set_titlebar(this._headerbar);
         this._window.show_all();
 
