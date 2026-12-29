@@ -1,5 +1,5 @@
 Name:           fedy
-Version:        5.7.1
+Version:        5.8.0
 Release:        %autorelease
 Summary:        Install codecs and additional software
 
