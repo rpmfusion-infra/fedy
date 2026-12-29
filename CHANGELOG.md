@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Added
+- Gopeed, Kelivo, LocalSend, OpenIDEA, ServerBox, TeleDrive and Throne, installed from the `maltekiefer/fedora-extras` COPR.
+
 ### Changed
 - The window works down to 360 pixels wide, as on phones: the sidebar becomes a drop-down, and names and descriptions wrap instead of being cut off.
 

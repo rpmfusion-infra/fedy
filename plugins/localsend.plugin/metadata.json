@@ -1,0 +1,20 @@
+{
+	"icon": "localsend",
+	"label": "LocalSend",
+	"description": "Send files to nearby devices over the local network",
+	"license": "Apache-2.0",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query localsend"
+		}
+	}
+}
