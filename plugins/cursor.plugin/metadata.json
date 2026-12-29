@@ -1,7 +1,7 @@
 {
 	"icon": "cursor",
-	"label": "Cursor",
-	"description": "AI-first code editor based on VS Code.",
+	"label": "Grok Build",
+	"description": "AI code editor based on VS Code, formerly Cursor.",
 	"license": "Proprietary",
 	"category": "Development Tools",
 	"scripts": {

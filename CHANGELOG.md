@@ -1,3 +1,8 @@
+## Unreleased
+
+### Changed
+- Cursor is listed as "Grok Build", its new name. Searching for "Cursor" still finds it.
+
 ## 5.7.1 (2026-12-29)
 
 #### Changed
