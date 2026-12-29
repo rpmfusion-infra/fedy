@@ -21,6 +21,8 @@ const APP_NAME = "Fedy";
 // Own names, so each one is readable whatever the current language is
 const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
                    ["es", "Español"], ["pt", "Português"], ["ru", "Русский"], ["zh_CN", "简体中文"]];
+// Below this the categories move from the sidebar to a drop-down
+const NARROW_WIDTH = 600;
 const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 
 class Application {
@@ -489,18 +491,6 @@ class Application {
             }
         };
 
-        let settooltip = plugin => {
-            return ((l, x, y, k, tip) => {
-                if (l.get_layout().is_ellipsized()) {
-                    tip.set_text(plugin.description);
-
-                    return true;
-                }
-
-                return false;
-            });
-        };
-
         let setvisible = (plugin, grid) => {
             this._runPluginCommand(plugin, plugin.scripts.show.command, (pid, status) => {
                 grid.set_visible(status === 0);
@@ -534,7 +524,10 @@ class Application {
 
                 let label = new Gtk.Label({
                     halign: Gtk.Align.START,
-                    expand: false
+                    expand: false,
+                    wrap: true,
+                    wrap_mode: Pango.WrapMode.WORD_CHAR,
+                    xalign: 0
                 });
 
                 label.set_markup("<b>" + GLib.markup_escape_text(plugin.label, -1) + "</b>");
@@ -557,13 +550,11 @@ class Application {
                 let description = new Gtk.Label({
                     label: plugin.description,
                     halign: Gtk.Align.START,
-                    expand: true
+                    expand: true,
+                    wrap: true,
+                    wrap_mode: Pango.WrapMode.WORD_CHAR,
+                    xalign: 0
                 });
-
-                description.set_ellipsize(Pango.EllipsizeMode.END);
-                description.set_has_tooltip(true);
-
-                description.connect("query_tooltip", settooltip(plugin));
 
                 grid.attach(description, 1, 2, 2, 1);
 
@@ -679,9 +670,29 @@ class Application {
 
         let content = new Gtk.Box({ orientation: Gtk.Orientation.HORIZONTAL });
 
+        // Replaces the sidebar in narrow windows
+        const chooser = new Gtk.ComboBoxText({ margin: 6, no_show_all: true });
+        const sidebar = [];
+
         if (categories.length > 1) {
-            content.add(new Gtk.StackSidebar({ stack: stack }));
-            content.add(new Gtk.Separator({ orientation: Gtk.Orientation.VERTICAL }));
+            // A scrolled window has no minimum width, so the window can get narrow enough to switch
+            const scroller = new Gtk.ScrolledWindow({
+                hscrollbar_policy: Gtk.PolicyType.EXTERNAL,
+                vscrollbar_policy: Gtk.PolicyType.NEVER,
+                propagate_natural_width: true
+            });
+
+            scroller.add(new Gtk.StackSidebar({ stack: stack }));
+            sidebar.push(scroller, new Gtk.Separator({ orientation: Gtk.Orientation.VERTICAL }));
+            sidebar.forEach(widget => content.add(widget));
+
+            categories.forEach(category => chooser.append(category, _(category)));
+            chooser.set_active_id(categories[0]);
+            chooser.connect("changed", () => stack.set_visible_child_name(chooser.get_active_id()));
+            stack.connect("notify::visible-child-name",
+                          () => chooser.set_active_id(stack.get_visible_child_name()));
+
+            this._adaptToWidth(chooser, sidebar);
         }
 
         stack.set_hexpand(true);
@@ -690,9 +701,31 @@ class Application {
         let vbox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL });
 
         vbox.add(searchbar);
+        vbox.add(chooser);
         vbox.add(content);
 
         this._window.add(vbox);
+    }
+
+    _adaptToWidth(chooser, sidebar) {
+        let narrow = false;
+
+        this._window.connect("size-allocate", () => {
+            const [width] = this._window.get_size();
+
+            if ((width < NARROW_WIDTH) === narrow) {
+                return;
+            }
+
+            narrow = !narrow;
+
+            // Widgets must not change while they are being allocated
+            GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                chooser.set_visible(narrow);
+                sidebar.forEach(widget => widget.set_visible(!narrow));
+                return false;
+            });
+        });
     }
 
     _setShortcuts({ searchbar, searchbutton, menubutton, stack, categories }) {
@@ -839,7 +872,7 @@ class Application {
             title: _("Preferences"),
             transient_for: this._window,
             modal: true,
-            default_width: 440
+            default_width: Math.min(440, this._window.get_size()[0])
         });
 
         const row = (title, key, choices) => {
@@ -944,7 +977,7 @@ class Application {
             title: fill(_("About %s"), APP_NAME),
             transient_for: this._window,
             modal: true,
-            default_width: 440,
+            default_width: Math.min(440, this._window.get_size()[0]),
             default_height: 360
         });
 
