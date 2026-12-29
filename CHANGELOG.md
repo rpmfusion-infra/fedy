@@ -9,6 +9,7 @@
 ## 5.6.0 (2026-12-28)
 
 #### Added
+- Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
 - Proton Meet, installed from the `maltekiefer/fedora-extras` COPR.
 - Proton Mail Bridge, installed from the `maltekiefer/fedora-extras` COPR.
 
