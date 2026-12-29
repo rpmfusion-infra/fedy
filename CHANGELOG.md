@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Added
+- Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
+
 ### Changed
 - Browsers and command line tools have their own categories, `Browsers` and `Command Line`, instead of `Apps`.
 
@@ -9,7 +12,6 @@
 ## 5.6.0 (2026-12-28)
 
 #### Added
-- Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
 - Proton Meet, installed from the `maltekiefer/fedora-extras` COPR.
 - Proton Mail Bridge, installed from the `maltekiefer/fedora-extras` COPR.
 
