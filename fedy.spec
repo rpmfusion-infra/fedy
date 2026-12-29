@@ -11,6 +11,8 @@ BuildArch:      noarch
 BuildRequires:  desktop-file-utils
 BuildRequires:  gettext
 BuildRequires:  libappstream-glib
+# Not used to build: keeps Enterprise Linux 8, which has no libadwaita, from getting a package
+BuildRequires:  pkgconfig(libadwaita-1) >= 1.4
 BuildRequires:  make
 
 %global obsolete_file L2V0Yy95dW0ucmVwb3MuZC9uZXR3b3JrOmltOnNpZ25hbC5yZXBvCg==
