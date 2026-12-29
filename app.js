@@ -761,49 +761,20 @@ const Application = new Lang.Class({
         return builder.get_object("shortcuts");
     },
 
-    // Version and changes of the newest release in the installed changelog
-    _latestRelease: function() {
-        let text = "";
-
+    // Version of the newest release in the installed changelog
+    _version: function() {
         try {
             let [, contents] = GLib.file_get_contents(GLib.get_current_dir() + "/CHANGELOG.md");
+            let match = ByteArray.toString(contents).match(/^## (\d\S*)/m);
 
-            text = ByteArray.toString(contents);
+            return match ? match[1] : "";
         } catch (e) {
             print("Failed to read the changelog: " + e.message);
+            return "";
         }
-
-        let match = text.match(/^## (\d\S*).*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
-        let release = { version: match ? match[1] : "", sections: [] };
-        let section;
-
-        for (let line of (match ? match[2] : "").split("\n")) {
-            line = line.replace(/`/g, "");
-
-            if (line.startsWith("#")) {
-                section = { title: line.replace(/^#+ */, ""), items: [] };
-                release.sections.push(section);
-            } else if (line.startsWith("- ") && section) {
-                section.items.push(line.slice(2));
-            } else if (line.trim() && section && section.items.length) {
-                section.items[section.items.length - 1] += " " + line.trim();
-            }
-        }
-
-        return release;
     },
 
-    // A titled boxed list, the GNOME way to group rows
-    _boxedList: function(title, rows) {
-        let group = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
-
-        if (title) {
-            let heading = new Gtk.Label({ halign: Gtk.Align.START });
-
-            heading.set_markup("<b>" + GLib.markup_escape_text(title, -1) + "</b>");
-            group.add(heading);
-        }
-
+    _boxedList: function(rows) {
         let list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE });
         let frame = new Gtk.Frame();
 
@@ -814,7 +785,7 @@ const Application = new Lang.Class({
         });
 
         for (let [child, activate] of rows) {
-            let row = new Gtk.ListBoxRow({ activatable: !!activate });
+            let row = new Gtk.ListBoxRow();
 
             child.margin = 12;
             row.add(child);
@@ -824,21 +795,18 @@ const Application = new Lang.Class({
 
         list.connect("row-activated", (box, row) => row.activate_action());
         frame.add(list);
-        group.add(frame);
 
-        return group;
+        return frame;
     },
 
     _showAbout: function() {
-        let release = this._latestRelease();
-
         let dialog = new Gtk.Dialog({
             use_header_bar: 1,
             title: "About " + APP_NAME,
             transient_for: this._window,
             modal: true,
             default_width: 440,
-            default_height: 560
+            default_height: 360
         });
 
         // The window keeps its name, the header bar stays empty as in GNOME
@@ -865,18 +833,13 @@ const Application = new Lang.Class({
         name.set_markup('<span size="xx-large" weight="bold">' + APP_NAME + "</span>");
         title.add(name);
 
-        let version = new Gtk.Label({ label: release.version, selectable: true, can_focus: false });
+        let version = new Gtk.Label({ label: this._version(), selectable: true, can_focus: false });
 
         version.get_style_context().add_class("dim-label");
         title.add(version);
         box.add(title);
 
-        for (let section of release.sections) {
-            box.add(this._boxedList(section.title, section.items.map(item =>
-                [new Gtk.Label({ label: item, wrap: true, xalign: 0, max_width_chars: 40 })])));
-        }
-
-        box.add(this._boxedList(null, [["Full Changelog", "/blob/master/CHANGELOG.md"],
+        box.add(this._boxedList([["Full Changelog", "/blob/master/CHANGELOG.md"],
                                        ["Report an Issue", "/issues"],
                                        ["Contributors", "/graphs/contributors"]].map(([label, path]) => {
             let row = new Gtk.Box({ spacing: 12 });

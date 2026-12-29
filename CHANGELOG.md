@@ -1,3 +1,8 @@
+## Unreleased
+
+### Changed
+- The About window shows the version and the links, no longer the list of changes. "Full Changelog" opens it.
+
 ## 5.7.0 (2026-12-29)
 
 #### Added
