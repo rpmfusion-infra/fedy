@@ -1,0 +1,20 @@
+{
+	"icon": "beekeeper-studio",
+	"label": "Beekeeper Studio",
+	"description": "SQL editor and database manager",
+	"license": "GPL-3.0-only, Proprietary",
+	"category": "Development Tools",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query beekeeper-studio"
+		}
+	}
+}
