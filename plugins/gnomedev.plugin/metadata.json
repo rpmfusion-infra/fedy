@@ -2,6 +2,7 @@
 	"icon": "applications-development",
 	"label": "GNOME development tools",
 	"description": "Everything you need to start developing software for GNOME.",
+	"license": "Various",
 	"category": "Development Tools",
 	"scripts": {
 		"exec": {

@@ -2,6 +2,7 @@
 	"icon": "utilities-terminal",
 	"label": "Fancy Bash prompt",
 	"description": "Add colors to bash prompt to make it stand out.",
+	"license": "GPL-3.0-or-later",
 	"category": "Tweaks",
 	"scripts": {
 		"exec": {

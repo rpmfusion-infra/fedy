@@ -2,6 +2,7 @@
 	"icon": "edit-clear-all",
 	"label": "Cleanup junk",
 	"description": "Delete junk files such as .DS_Store, desktop.ini, Thumbs.db etc.",
+	"license": "GPL-3.0-or-later",
 	"category": "Tweaks",
 	"scripts": {
 		"exec": {

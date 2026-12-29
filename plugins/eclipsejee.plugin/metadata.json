@@ -2,6 +2,7 @@
 	"icon": "eclipse",
 	"label": "Eclipse IDE for Java EE Developers",
 	"description": "Tools for Java developers creating Java EE and Web applications, including a Java IDE, tools for Java EE, JPA, JSF, Mylyn, EGit and others.",
+	"license": "EPL-2.0",
 	"category": "Development Tools",
 	"scripts": {
 		"exec": {

@@ -2,6 +2,7 @@
 	"icon": "security-medium",
 	"label": "Permissive SELinux",
 	"description": "Set SELinux to permissive mode.",
+	"license": "GPL-3.0-or-later",
 	"category": "Tweaks",
 	"scripts": {
 		"exec": {
