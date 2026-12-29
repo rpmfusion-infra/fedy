@@ -1,6 +1,8 @@
 ## Unreleased
 
-### Changed
+## 6.1.0 (2026-12-29)
+
+#### Changed
 - Narrow windows, as on phones, show icons instead of text on the Install and Remove buttons.
 
 ## 6.0.0 (2026-12-29)
