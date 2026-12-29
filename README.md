@@ -15,7 +15,7 @@
     <a href="#contributing">Contributing</a>
   </p>
 
-  <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with its categories and a list of applications">
+  <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with the categories in a sidebar and a list of applications">
 </div>
 
 ## Features
