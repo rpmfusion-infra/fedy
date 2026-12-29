@@ -650,24 +650,34 @@ const Application = new Lang.Class({
 
         searchicon.set_from_icon_name("edit-find-symbolic", Gtk.IconSize.BUTTON);
 
+        // The primary menu comes first so it sits next to the window controls
+        let about = new Gio.SimpleAction({ name: "about" });
+
+        about.connect("activate", () => this._showAbout());
+        this.application.add_action(about);
+
+        let menu = new Gio.Menu();
+
+        menu.append("About " + APP_NAME, "app.about");
+
+        let menubutton = new Gtk.MenuButton({
+            image: Gtk.Image.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.BUTTON),
+            always_show_image: true,
+            menu_model: menu,
+            tooltip_text: "Main Menu"
+        });
+
+        this._headerbar.pack_end(menubutton);
+
         let searchbutton = new Gtk.ToggleButton({
             image: searchicon,
-            always_show_image: true
+            always_show_image: true,
+            tooltip_text: "Search"
         });
 
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
 
         this._headerbar.pack_end(searchbutton);
-
-        let aboutbutton = new Gtk.Button({
-            image: Gtk.Image.new_from_icon_name("help-about-symbolic", Gtk.IconSize.BUTTON),
-            always_show_image: true,
-            tooltip_text: "About " + APP_NAME
-        });
-
-        aboutbutton.connect("clicked", () => this._showAbout());
-
-        this._headerbar.pack_end(aboutbutton);
 
         if (typeof switcher === "string") {
             this._headerbar.set_title(switcher);
@@ -756,12 +766,15 @@ const Application = new Lang.Class({
 
         let dialog = new Gtk.Dialog({
             use_header_bar: 1,
-            title: "",
+            title: "About " + APP_NAME,
             transient_for: this._window,
             modal: true,
             default_width: 440,
             default_height: 560
         });
+
+        // The window keeps its name, the header bar stays empty as in GNOME
+        dialog.get_header_bar().set_custom_title(new Gtk.Label());
 
         let box = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,

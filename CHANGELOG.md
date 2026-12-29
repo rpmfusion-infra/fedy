@@ -1,7 +1,7 @@
 ## Unreleased
 
 ### Added
-- An info button shows the version, the latest changes and links to the project.
+- "About Fedy" in a new main menu shows the version, the latest changes and links to the project.
 - Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
 
 ### Changed
