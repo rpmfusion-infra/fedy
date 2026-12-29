@@ -1,8 +1,17 @@
 ## Unreleased
 
+### Added
+- Preferences (`Ctrl+,`) to choose the language and a light or dark style; by default both follow the system.
+- The window can be translated; German, French, Italian, Spanish, Portuguese, Russian and Simplified Chinese are included.
+
 ### Changed
 - Cursor is listed as "Grok Build", its new name. Searching for "Cursor" still finds it.
 - VeraCrypt moved from `Utilities` to `Apps`.
+- Categories are listed in a sidebar instead of tabs, so the window needs far less width and fits small screens.
+- Notifications use GNotification; Fedy no longer needs libnotify.
+
+### Fixed
+- Plugin icons are sharp on high-resolution screens.
 
 ## 5.7.1 (2026-12-29)
 

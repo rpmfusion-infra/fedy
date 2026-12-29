@@ -2,7 +2,6 @@
 
 const
     GLib = imports.gi.GLib,
-    Lang = imports.lang,
     Option = imports.option.Option,
     PluginRepository = imports.repository.PluginRepository;
 
@@ -25,40 +24,36 @@ const
     ];
 
 
-var PluginAction = new Lang.Class({
-    Name: "PluginAction",
-
-    _init(option, plugin, forced) {
+var PluginAction = class PluginAction {
+    constructor(option, plugin, forced) {
         this.option = option;
         this.plugin = plugin;
         this.forced = forced;
-    },
+    }
 
     actionLabel() {
         return this.option.name.charAt(0).toUpperCase() + this.option.name.substr(1);
-    },
+    }
 
     pluginLabel() {
         return (this.isPluginUnknown()) ? this.plugin.name : this.plugin.label;
-    },
+    }
 
     isCommand() {
         return !this.isPluginUnknown() && !this.isStatus();
-    },
+    }
 
     isPluginUnknown() {
         return typeof this.plugin.label === "undefined";
-    },
+    }
 
     isStatus() {
         return FedyOption.STATUS.match(this.option.name);
     }
-});
+};
 
-var FedyCli = new Lang.Class({
-    Name: "FedyCli",
-
-    _init(fedy) {
+var FedyCli = class FedyCli {
+    constructor(fedy) {
         FedyOptions.forEach(option => option.registerIn(fedy.application));
 
         this.fedy = fedy;
@@ -72,8 +67,8 @@ var FedyCli = new Lang.Class({
             );
         }
 
-        this.fedy.application.connect("handle_local_options", Lang.bind(this, this._onOptions));
-    },
+        this.fedy.application.connect("handle_local_options", (application, options) => this._onOptions(application, options));
+    }
 
     _onOptions(application, options) {
         if (!this._isCliOptions(options)) {
@@ -109,11 +104,11 @@ var FedyCli = new Lang.Class({
         loop.run();
 
         return status;
-    },
+    }
 
     _isCliOptions(options) {
         return FedyOptions.some(option => option.in(options));
-    },
+    }
 
     _promiseOfCategoryReports(options) {
         const oneline = FedyOption.ONELINE.in(options);
@@ -130,7 +125,7 @@ var FedyCli = new Lang.Class({
                     .all(promiseOfPluginsWithStatuses)
                     .then(pluginsWithStatuses => this._buildCategoryReport(category, pluginsWithStatuses, oneline));
             });
-    },
+    }
 
     _buildCategoryReport(category, pluginsWithStatuses, oneline) {
         let report = `Category: ${category}\n`;
@@ -139,22 +134,22 @@ var FedyCli = new Lang.Class({
         });
         report += "\n";
         return report;
-    },
+    }
 
     _buildPluginReport(plugin, pluginStatus, oneline) {
         const statusCharacter = pluginStatus.isPluginEnable() ? "✓" : "✗",
             onelineReport = `${statusCharacter} [${plugin.name}] ${plugin.label}\n`,
             license = (typeof plugin.license !== "undefined") ? `  (${plugin.license})\n` : "";
         return (oneline) ? onelineReport : `${onelineReport}  ${plugin.description}\n${license}`;
-    },
+    }
 
-    _promiseOfActionReports: function (options) {
+    _promiseOfActionReports(options) {
         const forced = FedyOption.FORCE.in(options);
         return FedyOptions
             .filter(option => option.in(options) && option.isAction)
             .flatMap(option => this._pluginActions(options, option, forced))
             .map(pluginActions => this._promiseOfActionReport(pluginActions));
-    },
+    }
 
     _pluginActions(options, option, forced) {
         return option
@@ -163,7 +158,7 @@ var FedyCli = new Lang.Class({
                 let plugin = this.pluginRepository.getByName(pluginName);
                 return new PluginAction(option, plugin, forced);
             });
-    },
+    }
 
     _promiseOfActionReport(pluginAction) {
         return this.pluginRepository
@@ -178,7 +173,7 @@ var FedyCli = new Lang.Class({
                     .then(commandStatusCode => this._buildReport(pluginAction, pluginStatus, commandStatusCode));
             })
             .catch(e => logError(e));
-    },
+    }
 
     _buildReport(pluginAction, pluginStatus, commandStatusCode) {
         const actionLabel = pluginAction.actionLabel(),
@@ -202,12 +197,12 @@ var FedyCli = new Lang.Class({
         }
 
         return report;
-    },
+    }
 
     _isCommandRequired(pluginAction, pluginStatus) {
         const isAlreadyApplied = this._isAlreadyApplied(pluginAction, pluginStatus);
         return !isAlreadyApplied && pluginAction.isCommand() && (!pluginStatus.isMalicious || pluginAction.forced);
-    },
+    }
 
     _isAlreadyApplied(pluginAction, pluginStatus) {
         switch (pluginAction.option.name) {
@@ -218,7 +213,7 @@ var FedyCli = new Lang.Class({
         default:
             return false;
         }
-    },
+    }
 
     _printReports(reports) {
         print();
@@ -228,7 +223,7 @@ var FedyCli = new Lang.Class({
         });
     }
 
-});
+};
 
 const concat = (x, y) => x.concat(y),
     flatMap = (f, xs) => xs.map(f).reduce(concat, []);

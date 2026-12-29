@@ -1,0 +1,159 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Preferences"
+msgstr "Preferencias"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Follow System"
+msgstr "Seguir al sistema"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "System Language"
+msgstr "Idioma del sistema"
+
+msgid "The language can be changed when the running task has finished."
+msgstr "El idioma se puede cambiar cuando termine la tarea en curso."
+
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgid "Browsers"
+msgstr "Navegadores"
+
+msgid "Command Line"
+msgstr "Línea de órdenes"
+
+msgid "Development Tools"
+msgstr "Desarrollo"
+
+msgid "Drivers"
+msgstr "Controladores"
+
+msgid "Themes"
+msgstr "Temas"
+
+msgid "Tweaks"
+msgstr "Ajustes"
+
+msgid "Utilities"
+msgstr "Utilidades"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Setup"
+msgstr "Configurar"
+
+msgid "Revert"
+msgstr "Revertir"
+
+msgid "Cleanup"
+msgstr "Limpiar"
+
+msgid "Configure"
+msgstr "Configurar"
+
+msgid "delete all files"
+msgstr "borrar todos los archivos"
+
+msgid "delete important files"
+msgstr "borrar archivos importantes"
+
+msgid "overwrite or wipe hard disk"
+msgstr "sobrescribir o borrar el disco duro"
+
+msgid "cause kernel panic"
+msgstr "provocar un pánico del núcleo"
+
+msgid "freeze the system"
+msgstr "bloquear el sistema"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Run Anyway"
+msgstr "Ejecutar de todos modos"
+
+msgid "The plugin %s is trying to run the command \n%s, \nwhich might %s. \nRun it anyway?"
+msgstr "El complemento %s intenta ejecutar la orden \n%s, \nque podría %s. \n¿Ejecutarla de todos modos?"
+
+msgid "Working…"
+msgstr "Trabajando…"
+
+msgid "Finished!"
+msgstr "Terminado"
+
+msgid "Error!"
+msgstr "Error"
+
+msgid "Task Completed"
+msgstr "Tarea completada"
+
+msgid "Task Failed"
+msgstr "La tarea ha fallado"
+
+msgid "%s (%s) successfully completed."
+msgstr "%s (%s) se completó correctamente."
+
+msgid "%s (%s) failed."
+msgstr "%s (%s) ha fallado."
+
+msgid "Keyboard Shortcuts"
+msgstr "Atajos de teclado"
+
+msgid "About %s"
+msgstr "Acerca de %s"
+
+msgid "Main Menu"
+msgstr "Menú principal"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "End the search"
+msgstr "Terminar la búsqueda"
+
+msgid "Switch to a category"
+msgstr "Cambiar de categoría"
+
+msgid "Open the main menu"
+msgstr "Abrir el menú principal"
+
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
+
+msgid "Close %s"
+msgstr "Cerrar %s"
+
+msgid "General"
+msgstr "General"
+
+msgid "Full Changelog"
+msgstr "Registro completo de cambios"
+
+msgid "Report an Issue"
+msgstr "Informar de un problema"
+
+msgid "Contributors"
+msgstr "Colaboradores"

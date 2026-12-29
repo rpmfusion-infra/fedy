@@ -1,0 +1,231 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the fedy package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: fedy\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 07:11+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: app.js:172
+msgid "Cancel"
+msgstr ""
+
+#: app.js:173
+msgid "Continue"
+msgstr ""
+
+#: app.js:326
+#, javascript-format
+msgid ""
+"The plugin %s is trying to run the command \n"
+"%s, \n"
+"which might %s. \n"
+"Run it anyway?"
+msgstr ""
+
+#: app.js:330
+msgid "Run Anyway"
+msgstr ""
+
+#: app.js:387
+msgid "Working…"
+msgstr ""
+
+#: app.js:403
+msgid "Task Completed"
+msgstr ""
+
+#: app.js:403
+msgid "Task Failed"
+msgstr ""
+
+#: app.js:405
+#, javascript-format
+msgid "%s (%s) successfully completed."
+msgstr ""
+
+#: app.js:405
+#, javascript-format
+msgid "%s (%s) failed."
+msgstr ""
+
+#: app.js:425
+msgid "Finished!"
+msgstr ""
+
+#: app.js:427
+msgid "Error!"
+msgstr ""
+
+#: app.js:653 app.js:731 app.js:839
+msgid "Preferences"
+msgstr ""
+
+#: app.js:654
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: app.js:655 app.js:944
+#, javascript-format
+msgid "About %s"
+msgstr ""
+
+#: app.js:661
+msgid "Main Menu"
+msgstr ""
+
+#: app.js:669 app.js:727
+msgid "Search"
+msgstr ""
+
+#: app.js:728
+msgid "End the search"
+msgstr ""
+
+#: app.js:729
+msgid "Switch to a category"
+msgstr ""
+
+#: app.js:730
+msgid "Open the main menu"
+msgstr ""
+
+#: app.js:732
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: app.js:733
+#, javascript-format
+msgid "Close %s"
+msgstr ""
+
+#: app.js:749
+msgid "General"
+msgstr ""
+
+#: app.js:881
+msgid "Style"
+msgstr ""
+
+#: app.js:881
+msgid "Follow System"
+msgstr ""
+
+#: app.js:881
+msgid "Light"
+msgstr ""
+
+#: app.js:881
+msgid "Dark"
+msgstr ""
+
+#: app.js:882
+msgid "Language"
+msgstr ""
+
+#: app.js:882
+msgid "System Language"
+msgstr ""
+
+#: app.js:887
+msgid "The language can be changed when the running task has finished."
+msgstr ""
+
+#: app.js:981
+msgid "Full Changelog"
+msgstr ""
+
+#: app.js:982
+msgid "Report an Issue"
+msgstr ""
+
+#: app.js:983
+msgid "Contributors"
+msgstr ""
+
+#: po/data.js:3
+msgid "Apps"
+msgstr ""
+
+#: po/data.js:3
+msgid "Browsers"
+msgstr ""
+
+#: po/data.js:3
+msgid "Command Line"
+msgstr ""
+
+#: po/data.js:3
+msgid "Development Tools"
+msgstr ""
+
+#: po/data.js:3
+msgid "Drivers"
+msgstr ""
+
+#: po/data.js:3
+msgid "Themes"
+msgstr ""
+
+#: po/data.js:3
+msgid "Tweaks"
+msgstr ""
+
+#: po/data.js:3
+msgid "Utilities"
+msgstr ""
+
+#: po/data.js:4
+msgid "Install"
+msgstr ""
+
+#: po/data.js:4
+msgid "Remove"
+msgstr ""
+
+#: po/data.js:4
+msgid "Setup"
+msgstr ""
+
+#: po/data.js:4
+msgid "Revert"
+msgstr ""
+
+#: po/data.js:4
+msgid "Cleanup"
+msgstr ""
+
+#: po/data.js:4
+msgid "Configure"
+msgstr ""
+
+#: po/data.js:5
+msgid "delete all files"
+msgstr ""
+
+#: po/data.js:5
+msgid "delete important files"
+msgstr ""
+
+#: po/data.js:5
+msgid "overwrite or wipe hard disk"
+msgstr ""
+
+#: po/data.js:5
+msgid "cause kernel panic"
+msgstr ""
+
+#: po/data.js:5
+msgid "freeze the system"
+msgstr ""

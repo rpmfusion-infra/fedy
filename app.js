@@ -6,35 +6,37 @@ imports.gi.versions.Gtk = '3.0';
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
+const Gdk = imports.gi.Gdk;
 const GdkPixbuf = imports.gi.GdkPixbuf;
-const Notify = imports.gi.Notify;
 const Pango = imports.gi.Pango;
-const Lang = imports.lang;
 const System = imports.system;
 const FedyCli = imports.cli.FedyCli;
 const ByteArray = imports.byteArray;
 
+const _ = imports.gettext.domain("fedy").gettext;
+// Each %s is replaced by the next value
+const fill = (text, ...values) => text.replace(/%s/g, () => values.shift());
+
 const APP_NAME = "Fedy";
+// Own names, so each one is readable whatever the current language is
+const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
+                   ["es", "Español"], ["pt", "Português"], ["ru", "Русский"], ["zh_CN", "简体中文"]];
 const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 
-const Application = new Lang.Class({
-    Name: APP_NAME,
-
-    _init: function() {
+class Application {
+    constructor() {
         this.application = new Gtk.Application({
             application_id: "org.rpmfusion.fedy",
             flags: Gio.ApplicationFlags.FLAGS_NONE
         });
 
-        this.application.connect("activate", Lang.bind(this, this._onActivate));
-        this.application.connect("startup", Lang.bind(this, this._onStartup));
+        this.application.connect("activate", () => this._onActivate());
+        this.application.connect("startup", () => this._onStartup());
 
         this.cli = new FedyCli(this);
+    }
 
-        Notify.init(APP_NAME);
-    },
-
-    _buildUI: function() {
+    _buildUI() {
         this._window = new Gtk.ApplicationWindow({
                 application: this.application,
                 window_position: Gtk.WindowPosition.CENTER,
@@ -53,7 +55,11 @@ const Application = new Lang.Class({
 
         this._renderPlugins();
 
-        this._window.set_default_size(800, 600);
+        // Leave room for panels and the title bar; no fixed minimum, so the window can be tiled
+        const display = Gdk.Display.get_default();
+        const area = (display.get_primary_monitor() || display.get_monitor(0)).get_workarea();
+
+        this._window.set_default_size(Math.min(900, area.width - 40), Math.min(640, area.height - 120));
         this._window.set_titlebar(this._headerbar);
         this._window.show_all();
 
@@ -67,29 +73,20 @@ const Application = new Lang.Class({
 
             return false;
         });
-    },
+    }
 
-    _onActivate: function() {
+    _onActivate() {
         this._window.present();
-    },
+    }
 
-    _onStartup: function() {
+    _onStartup() {
+        this._loadSettings();
         this._loadConfig();
         this._loadPlugins();
         this._buildUI();
-    },
+    }
 
-    _hashString: function(str) {
-        let hash = 0;
-
-        for (let i = 0; i < str.length; i++) {
-            hash += str.charCodeAt(i);
-        }
-
-        return hash;
-    },
-
-    _extendObject: function(...objs) {
+    _extendObject(...objs) {
         let orig = objs[0];
 
         if (typeof orig !== "object" || orig === null) {
@@ -115,9 +112,9 @@ const Application = new Lang.Class({
         }
 
         return orig;
-    },
+    }
 
-    _loadJSON: function(path) {
+    _loadJSON(path) {
         let parsed;
 
         let file = Gio.File.new_for_path(path);
@@ -137,9 +134,9 @@ const Application = new Lang.Class({
         }
 
         return parsed;
-    },
+    }
 
-    _showDialog: function(modal = {}, callback = () => {}) {
+    _showDialog(modal = {}, callback = () => {}) {
         let type, buttons;
 
         switch (modal.type) {
@@ -172,8 +169,8 @@ const Application = new Lang.Class({
 
         if (modal.type === "question") {
             // Buttons name the action; the safe one is the default
-            dialog.add_button("Cancel", Gtk.ResponseType.CANCEL);
-            dialog.add_button(modal.action || "Continue", Gtk.ResponseType.ACCEPT)
+            dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL);
+            dialog.add_button(modal.action || _("Continue"), Gtk.ResponseType.ACCEPT)
                 .get_style_context().add_class("destructive-action");
             dialog.set_default_response(Gtk.ResponseType.CANCEL);
         }
@@ -185,9 +182,9 @@ const Application = new Lang.Class({
         });
 
         dialog.show_all();
-    },
+    }
 
-    _executeCommand: function(workingdir, command, callback = () => {}) {
+    _executeCommand(workingdir, command, callback = () => {}) {
         let [ status, argvp ] = GLib.shell_parse_argv(command);
 
         if (status === false) {
@@ -201,6 +198,10 @@ const Application = new Lang.Class({
         let path = GLib.environ_getenv(envp, "PATH");
 
         envp = GLib.environ_setenv(envp, "PATH", currdir + "/bin:" + path, true);
+
+        // The chosen language is for Fedy, not for what the plugins run
+        envp = this._systemLanguage ? GLib.environ_setenv(envp, "LANGUAGE", this._systemLanguage, true)
+                                    : GLib.environ_unsetenv(envp, "LANGUAGE");
 
         let ok, pid;
 
@@ -226,9 +227,9 @@ const Application = new Lang.Class({
                 callback.apply(this, args);
             });
         }
-    },
+    }
 
-    _queueCommand: function(...args) {
+    _queueCommand(...args) {
         function run(wd, cmd, cb) {
             this._executeCommand(wd, cmd, (...a) => {
                 this._queue.splice(0, 1);
@@ -248,9 +249,9 @@ const Application = new Lang.Class({
         if (this._queue.length === 1) {
             run.apply(this, args);
         }
-    },
+    }
 
-    _scanMaliciousCommand: function(plugin, command) {
+    _scanMaliciousCommand(plugin, command) {
         let mal = this._config.malicious || [];
 
         let parts = command.split(";");
@@ -314,19 +315,19 @@ const Application = new Lang.Class({
         }
 
         return [ false, null, null ];
-    },
+    }
 
-    _runPluginCommand: function(plugin, cmd, cb = () => {}, runner = () => {}) {
+    _runPluginCommand(plugin, cmd, cb = () => {}, runner = () => {}) {
         let [ malicious, command, description ] = this._scanMaliciousCommand(plugin, cmd);
 
         if (malicious) {
             this._showDialog({
                 type: "question",
-                text: "The plugin <b>" + GLib.markup_escape_text(plugin.label, -1) + "</b> is trying to run the command \n" +
-                      "<tt>" + GLib.markup_escape_text(command, -1) + "</tt>, \n" +
-                      "which might <b>" + GLib.markup_escape_text(description, -1) + "</b>. \n" +
-                      "Run it anyway?",
-                action: "Run Anyway"
+                text: fill(_("The plugin %s is trying to run the command \n%s, \nwhich might %s. \nRun it anyway?"),
+                           "<b>" + GLib.markup_escape_text(plugin.label, -1) + "</b>",
+                           "<tt>" + GLib.markup_escape_text(command, -1) + "</tt>",
+                           "<b>" + GLib.markup_escape_text(_(description), -1) + "</b>"),
+                action: _("Run Anyway")
             }, (dialog, response) => {
                 switch (response) {
                 case Gtk.ResponseType.ACCEPT:
@@ -342,9 +343,9 @@ const Application = new Lang.Class({
         }
 
         runner.call(this, plugin.path, cmd, cb);
-    },
+    }
 
-    _getPluginStatus: function(plugin, callback) {
+    _getPluginStatus(plugin, callback) {
         if (typeof callback !== "function") {
             return;
         }
@@ -362,11 +363,11 @@ const Application = new Lang.Class({
         } else {
             callback(scripts.exec, 1);
         }
-    },
+    }
 
-    _setButtonState: function(button, plugin) {
+    _setButtonState(button, plugin) {
         this._getPluginStatus(plugin, (action, status) => {
-            button.set_label(action.label);
+            button.set_label(_(action.label));
 
             if (status === 0) {
                 button.get_style_context().add_class("destructive-action");
@@ -376,21 +377,21 @@ const Application = new Lang.Class({
 
             button.set_sensitive(!!action.command);
         });
-    },
+    }
 
-    _handleTask: function(button, spinner, plugin) {
+    _handleTask(button, spinner, plugin) {
         const shownLabel = button.get_label();
 
         spinner.start();
 
-        button.set_label("Working\u2026");
+        button.set_label(_("Working…"));
         button.get_style_context().remove_class("suggested-action");
         button.get_style_context().remove_class("destructive-action");
         button.set_sensitive(false);
 
         this._getPluginStatus(plugin, (action) => {
             // The state changed since the button was drawn: redraw, do not run the other action
-            if (action.label !== shownLabel) {
+            if (_(action.label) !== shownLabel) {
                 spinner.stop();
                 this._setButtonState(button, plugin);
 
@@ -399,24 +400,18 @@ const Application = new Lang.Class({
 
             this._runPluginCommand(plugin, action.command, (pid, status) => {
 
-                try {
-                    const notification = new Notify.Notification({
-                        summary: status === 0 ? "Task Completed" : "Task Failed",
-                        body: plugin.label + " (" + action.label + ") " + (status === 0 ? "successfully completed." : "failed."),
-                        icon_name: "fedy",
-                        id: this._hashString(plugin.category + plugin.label)
-                    });
+                const notification = Gio.Notification.new(status === 0 ? _("Task Completed") : _("Task Failed"));
 
-                    if (status !== 0) {
-                        notification.set_urgency(Notify.Urgency.CRITICAL);
-                    }
+                notification.set_body(fill(status === 0 ? _("%s (%s) successfully completed.") : _("%s (%s) failed."),
+                                           plugin.label, _(action.label)));
+                notification.set_icon(new Gio.ThemedIcon({ name: "fedy" }));
 
-                    notification.set_timeout(1000);
-
-                    notification.show();
-                } catch (e) {
-                    print("Failed to show notification: " + e.message);
+                if (status !== 0) {
+                    notification.set_priority(Gio.NotificationPriority.HIGH);
                 }
+
+                // One notification per plugin, a newer result replaces the older one
+                this.application.send_notification(plugin.category + "-" + plugin.label, notification);
 
                 if (!this._window.visible && !(this._queue && this._queue.length)) {
                     this._window.close();
@@ -427,9 +422,9 @@ const Application = new Lang.Class({
                 spinner.stop();
 
                 if (status === 0) {
-                    button.set_label("Finished!");
+                    button.set_label(_("Finished!"));
                 } else {
-                    button.set_label("Error!");
+                    button.set_label(_("Error!"));
                 }
 
                 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
@@ -439,26 +434,47 @@ const Application = new Lang.Class({
                 });
             }, this._queueCommand);
         });
-    },
+    }
 
-    _renderPlugins: function() {
+    // Themed icons are scaled by GTK; files are rendered for the screen's scale factor
+    _setIcon(image, plugin) {
+        image.set_pixel_size(48);
+
+        if (plugin.icon && Gtk.IconTheme.get_default().has_icon(plugin.icon)) {
+            image.set_from_icon_name(plugin.icon, Gtk.IconSize.DIALOG);
+            return;
+        }
+
+        const path = plugin.icon && ["", ".svg", ".png"]
+            .map(ext => plugin.path + "/" + plugin.icon + ext)
+            .find(file => GLib.file_test(file, GLib.FileTest.IS_REGULAR));
+
+        if (path) {
+            try {
+                // shortcut: fixed at start, redraw on notify::scale-factor if mixed-DPI screens need it
+                const scale = this._window.get_scale_factor();
+                const pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(path, 48 * scale, 48 * scale);
+
+                image.set_from_surface(Gdk.cairo_surface_create_from_pixbuf(pixbuf, scale, null));
+                return;
+            } catch (e) {
+                printerr("Failed to load " + path + ": " + e.message);
+            }
+        }
+
+        image.set_from_icon_name("system-run", Gtk.IconSize.DIALOG);
+    }
+
+    _renderPlugins() {
         let stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE });
+
+        this._stack = stack;
 
         stack.set_vexpand(true);
 
         this._panes = {};
 
         let categories = Object.keys(this._plugins).sort();
-
-        let switcher;
-
-        if (categories.length === 0) {
-            switcher = APP_NAME;
-        } else if (categories.length === 1) {
-            switcher = categories[0];
-        } else {
-            switcher = new Gtk.StackSwitcher({ stack: stack });
-        }
 
         let sort = (row1, row2) => {
             let label1 = row1.get_children()[0].get_children()[4].get_text(),
@@ -492,7 +508,7 @@ const Application = new Lang.Class({
         };
 
         for (let category of categories) {
-            this._panes[category] = new Gtk.ScrolledWindow();
+            this._panes[category] = new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER });
 
             let list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE });
 
@@ -512,47 +528,7 @@ const Application = new Lang.Class({
 
                 let image = new Gtk.Image();
 
-                image.set_pixel_size(48);
-
-                let icon;
-
-                if (plugin.icon) {
-                    try {
-                        icon = Gtk.IconTheme.get_default().load_icon(plugin.icon, 48, 0);
-
-                        if (icon.width > 48) {
-                            icon = icon.scale_simple(48, 48, GdkPixbuf.InterpType.NEAREST);
-                        }
-
-                        image.set_from_pixbuf(icon);
-                    } catch (e) {
-                        let formats = [ "", ".svg", ".png" ];
-
-                        for (let ext of formats) {
-                            let path = plugin.path + "/" + plugin.icon + ext;
-
-                            if (Gio.File.new_for_path(path).query_exists(null)) {
-                                icon = path;
-
-                                break;
-                            }
-                        }
-
-                        if (icon) {
-                            // set_from_file ignores pixel_size and keeps the file's own size
-                            try {
-                                image.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_size(icon, 48, 48));
-                            } catch (e2) {
-                                printerr("Failed to load " + icon + ": " + e2.message);
-                                icon = null;
-                            }
-                        }
-                    }
-                }
-
-                if (!icon) {
-                    image.set_from_icon_name("system-run", Gtk.IconSize.DIALOG);
-                }
+                this._setIcon(image, plugin);
 
                 grid.attach(image, 0, 1, 1, 2);
 
@@ -567,7 +543,8 @@ const Application = new Lang.Class({
 
                 let license = new Gtk.Label({
                     halign: Gtk.Align.START,
-                    expand: true
+                    expand: true,
+                    ellipsize: Pango.EllipsizeMode.END
                 });
 
                 if (plugin.license !== null) {
@@ -602,13 +579,13 @@ const Application = new Lang.Class({
                         });
 
                         let button = new Gtk.Button({
-                            label: plugin.scripts.exec.label,
+                            label: _(plugin.scripts.exec.label),
                             sensitive: false
                         });
 
                         this._setButtonState(button, plugin);
 
-                        button.connect("clicked", Lang.bind(this, this._handleTask, spinner, plugin));
+                        button.connect("clicked", () => this._handleTask(button, spinner, plugin));
 
                         box.set_center_widget(button);
 
@@ -625,7 +602,7 @@ const Application = new Lang.Class({
 
             this._panes[category].add(list);
 
-            stack.add_titled(this._panes[category], category, category);
+            stack.add_titled(this._panes[category], category, _(category));
         }
 
         let searchentry = new Gtk.SearchEntry();
@@ -665,16 +642,23 @@ const Application = new Lang.Class({
         about.connect("activate", () => this._showAbout());
         this.application.add_action(about);
 
+        let preferences = new Gio.SimpleAction({ name: "preferences" });
+
+        preferences.connect("activate", () => this._showPreferences());
+        this.application.add_action(preferences);
+        this.application.set_accels_for_action("app.preferences", ["<Primary>comma"]);
+
         let menu = new Gio.Menu();
 
-        menu.append("Keyboard Shortcuts", "win.show-help-overlay");
-        menu.append("About " + APP_NAME, "app.about");
+        menu.append(_("Preferences"), "app.preferences");
+        menu.append(_("Keyboard Shortcuts"), "win.show-help-overlay");
+        menu.append(fill(_("About %s"), APP_NAME), "app.about");
 
         let menubutton = new Gtk.MenuButton({
             image: Gtk.Image.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.BUTTON),
             always_show_image: true,
             menu_model: menu,
-            tooltip_text: "Main Menu"
+            tooltip_text: _("Main Menu")
         });
 
         this._headerbar.pack_end(menubutton);
@@ -682,7 +666,7 @@ const Application = new Lang.Class({
         let searchbutton = new Gtk.ToggleButton({
             image: searchicon,
             always_show_image: true,
-            tooltip_text: "Search"
+            tooltip_text: _("Search")
         });
 
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
@@ -691,21 +675,27 @@ const Application = new Lang.Class({
 
         this._setShortcuts({ searchbar, searchbutton, menubutton, stack, categories });
 
-        if (typeof switcher === "string") {
-            this._headerbar.set_title(switcher);
-        } else {
-            this._headerbar.set_custom_title(switcher);
+        this._headerbar.set_title(APP_NAME);
+
+        let content = new Gtk.Box({ orientation: Gtk.Orientation.HORIZONTAL });
+
+        if (categories.length > 1) {
+            content.add(new Gtk.StackSidebar({ stack: stack }));
+            content.add(new Gtk.Separator({ orientation: Gtk.Orientation.VERTICAL }));
         }
+
+        stack.set_hexpand(true);
+        content.add(stack);
 
         let vbox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL });
 
         vbox.add(searchbar);
-        vbox.add(stack);
+        vbox.add(content);
 
         this._window.add(vbox);
-    },
+    }
 
-    _setShortcuts: function({ searchbar, searchbutton, menubutton, stack, categories }) {
+    _setShortcuts({ searchbar, searchbutton, menubutton, stack, categories }) {
         let addAction = (name, accels, activate) => {
             let action = new Gio.SimpleAction({ name: name });
 
@@ -730,23 +720,24 @@ const Application = new Lang.Class({
 
         this._window.set_help_overlay(this._shortcutsWindow());
         this.application.set_accels_for_action("win.show-help-overlay", ["<Primary>question"]);
-    },
+    }
 
-    _shortcutsWindow: function() {
+    _shortcutsWindow() {
         let shortcuts = [
-            ["<Primary>f", "Search"],
-            ["Escape", "End the search"],
-            ["<Alt>1...8", "Switch to a category"],
-            ["F10", "Open the main menu"],
-            ["<Primary>question", "Keyboard shortcuts"],
-            ["<Primary>w <Primary>q", "Close Fedy"]
+            ["<Primary>f", _("Search")],
+            ["Escape", _("End the search")],
+            ["<Alt>1...8", _("Switch to a category")],
+            ["F10", _("Open the main menu")],
+            ["<Primary>comma", _("Preferences")],
+            ["<Primary>question", _("Keyboard shortcuts")],
+            ["<Primary>w <Primary>q", fill(_("Close %s"), APP_NAME)]
         ];
 
         let items = shortcuts.map(([accelerator, title]) =>
             '<child><object class="GtkShortcutsShortcut">' +
             '<property name="visible">1</property>' +
             '<property name="accelerator">' + GLib.markup_escape_text(accelerator, -1) + '</property>' +
-            '<property name="title">' + title + '</property>' +
+            '<property name="title">' + GLib.markup_escape_text(title, -1) + '</property>' +
             '</object></child>').join("");
 
         // GTK 3 can only fill a shortcuts window reliably from a UI definition
@@ -755,14 +746,162 @@ const Application = new Lang.Class({
             '<child><object class="GtkShortcutsSection"><property name="visible">1</property>' +
             '<property name="section-name">general</property>' +
             '<child><object class="GtkShortcutsGroup"><property name="visible">1</property>' +
-            '<property name="title">General</property>' + items +
+            '<property name="title">' + GLib.markup_escape_text(_("General"), -1) + '</property>' + items +
             '</object></child></object></child></object></interface>', -1);
 
         return builder.get_object("shortcuts");
-    },
+    }
+
+    // Own file: the plugin configuration in the data directory is merged with the system one
+    _loadSettings() {
+        const saved = this._loadJSON(GLib.get_user_config_dir() + "/fedy/settings.json");
+
+        this._settings = Object.assign({ style: "system", language: "system" }, saved);
+
+        // Restored for the commands of plugins
+        this._systemLanguage = GLib.getenv("LANGUAGE");
+
+        this._applyLanguage();
+
+        const source = Gio.SettingsSchemaSource.get_default();
+        const schema = source && source.lookup("org.gnome.desktop.interface", true);
+
+        if (schema && schema.has_key("color-scheme")) {
+            this._desktop = new Gio.Settings({ schema_id: "org.gnome.desktop.interface" });
+            this._desktop.connect("changed::color-scheme", () => this._applyStyle());
+        }
+
+        this._applyStyle();
+    }
+
+    _applyLanguage() {
+        if (LANGUAGES.some(([code]) => code === this._settings.language)) {
+            GLib.setenv("LANGUAGE", this._settings.language, true);
+        } else if (this._systemLanguage) {
+            GLib.setenv("LANGUAGE", this._systemLanguage, true);
+        } else {
+            GLib.unsetenv("LANGUAGE");
+        }
+
+        // Makes gettext read LANGUAGE again
+        imports.gettext.textdomain("fedy");
+    }
+
+    // Build a new window in the new language, keeping size, category and the open Preferences
+    _reloadUI() {
+        const old = this._window;
+        const [width, height] = old.get_size();
+        const category = this._stack.get_visible_child_name();
+
+        this._applyLanguage();
+        this._buildUI();
+
+        this._window.resize(width, height);
+
+        if (old.is_maximized) {
+            this._window.maximize();
+        }
+
+        this._stack.set_visible_child_name(category);
+        old.destroy();
+        this._showPreferences();
+    }
+
+    _saveSetting(key, value) {
+        const dir = GLib.get_user_config_dir() + "/fedy";
+
+        this._settings[key] = value;
+
+        try {
+            GLib.mkdir_with_parents(dir, 0o700);
+            GLib.file_set_contents(dir + "/settings.json", JSON.stringify(this._settings));
+        } catch (e) {
+            print("Failed to save the settings: " + e.message);
+        }
+    }
+
+    // GTK 3 does not follow the desktop's dark style on its own
+    _applyStyle() {
+        const settings = Gtk.Settings.get_default();
+        const style = this._settings.style;
+        const systemDark = this._desktop && this._desktop.get_string("color-scheme") === "prefer-dark";
+
+        if (style === "system" && !systemDark) {
+            settings.reset_property("gtk-application-prefer-dark-theme");
+        } else {
+            settings.gtk_application_prefer_dark_theme = style !== "light";
+        }
+    }
+
+    _showPreferences() {
+        const dialog = new Gtk.Dialog({
+            use_header_bar: 1,
+            title: _("Preferences"),
+            transient_for: this._window,
+            modal: true,
+            default_width: 440
+        });
+
+        const row = (title, key, choices) => {
+            const box = new Gtk.Box({ spacing: 12 });
+            const combo = new Gtk.ComboBoxText();
+
+            choices.forEach(([id, text]) => combo.append(id, text));
+            combo.set_active_id(this._settings[key]);
+            combo.connect("changed", () => {
+                this._saveSetting(key, combo.get_active_id());
+
+                if (key === "style") {
+                    this._applyStyle();
+                    return;
+                }
+
+                // Not from inside the signal of a widget that goes away
+                GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                    dialog.destroy();
+                    this._reloadUI();
+                    return false;
+                });
+            });
+
+            // A new window would lose the state of a running task
+            if (key === "language" && this._queue && this._queue.length) {
+                combo.set_sensitive(false);
+            }
+
+            box.add(new Gtk.Label({ label: title, xalign: 0, hexpand: true }));
+            box.add(combo);
+
+            return [box];
+        };
+
+        const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 12, margin: 18 });
+
+        box.add(this._boxedList([
+            row(_("Style"), "style", [["system", _("Follow System")], ["light", _("Light")], ["dark", _("Dark")]]),
+            row(_("Language"), "language", [["system", _("System Language")]].concat(LANGUAGES))
+        ]));
+
+        if (this._queue && this._queue.length) {
+            const note = new Gtk.Label({
+                label: _("The language can be changed when the running task has finished."),
+                xalign: 0,
+                wrap: true,
+                max_width_chars: 40
+            });
+
+            note.get_style_context().add_class("dim-label");
+            box.add(note);
+        }
+
+        dialog.get_content_area().set_border_width(0);
+        dialog.get_content_area().add(box);
+        dialog.connect("response", d => d.destroy());
+        dialog.show_all();
+    }
 
     // Version of the newest release in the installed changelog
-    _version: function() {
+    _version() {
         try {
             let [, contents] = GLib.file_get_contents(GLib.get_current_dir() + "/CHANGELOG.md");
             let match = ByteArray.toString(contents).match(/^## (\d\S*)/m);
@@ -772,9 +911,9 @@ const Application = new Lang.Class({
             print("Failed to read the changelog: " + e.message);
             return "";
         }
-    },
+    }
 
-    _boxedList: function(rows) {
+    _boxedList(rows) {
         let list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE });
         let frame = new Gtk.Frame();
 
@@ -785,7 +924,7 @@ const Application = new Lang.Class({
         });
 
         for (let [child, activate] of rows) {
-            let row = new Gtk.ListBoxRow();
+            let row = new Gtk.ListBoxRow({ activatable: !!activate });
 
             child.margin = 12;
             row.add(child);
@@ -793,16 +932,16 @@ const Application = new Lang.Class({
             list.add(row);
         }
 
-        list.connect("row-activated", (box, row) => row.activate_action());
+        list.connect("row-activated", (box, row) => row.activate_action && row.activate_action());
         frame.add(list);
 
         return frame;
-    },
+    }
 
-    _showAbout: function() {
+    _showAbout() {
         let dialog = new Gtk.Dialog({
             use_header_bar: 1,
-            title: "About " + APP_NAME,
+            title: fill(_("About %s"), APP_NAME),
             transient_for: this._window,
             modal: true,
             default_width: 440,
@@ -839,9 +978,9 @@ const Application = new Lang.Class({
         title.add(version);
         box.add(title);
 
-        box.add(this._boxedList([["Full Changelog", "/blob/master/CHANGELOG.md"],
-                                       ["Report an Issue", "/issues"],
-                                       ["Contributors", "/graphs/contributors"]].map(([label, path]) => {
+        box.add(this._boxedList([[_("Full Changelog"), "/blob/master/CHANGELOG.md"],
+                                       [_("Report an Issue"), "/issues"],
+                                       [_("Contributors"), "/graphs/contributors"]].map(([label, path]) => {
             let row = new Gtk.Box({ spacing: 12 });
 
             row.add(new Gtk.Label({ label: label, xalign: 0, hexpand: true }));
@@ -857,9 +996,9 @@ const Application = new Lang.Class({
         dialog.get_content_area().add(scroll);
         dialog.connect("response", d => d.destroy());
         dialog.show_all();
-    },
+    }
 
-    _loadPluginsFromDir: function(plugindir) {
+    _loadPluginsFromDir(plugindir) {
         let plugins = {};
 
         let dir = Gio.File.new_for_path(plugindir);
@@ -895,9 +1034,9 @@ const Application = new Lang.Class({
         }
 
         return plugins;
-    },
+    }
 
-    _loadPlugins: function() {
+    _loadPlugins() {
         this._plugins = {};
 
         // System plugins
@@ -919,9 +1058,9 @@ const Application = new Lang.Class({
         }
 
         this._extendObject(this._plugins, system, user);
-    },
+    }
 
-    _loadConfig: function() {
+    _loadConfig() {
         this._config = {};
 
         // System config
@@ -932,7 +1071,7 @@ const Application = new Lang.Class({
 
         this._extendObject(this._config, system, user);
     }
-});
+}
 
 let app = new Application();
 

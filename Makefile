@@ -4,7 +4,10 @@ install-core:
 	install -dm755 $(DESTDIR)/usr/bin/
 	install -dm755 $(DESTDIR)/usr/share/fedy/
 
-	for f in *; do [[ $$f != "plugins" ]] && cp -pr $$f $(DESTDIR)/usr/share/fedy/; done
+	for f in *; do [[ $$f != "plugins" && $$f != "po" ]] && cp -pr $$f $(DESTDIR)/usr/share/fedy/; done
+
+	for f in po/*.po; do dir=$(DESTDIR)/usr/share/locale/$$(basename $$f .po)/LC_MESSAGES; \
+		install -dm755 $$dir && msgfmt -o $$dir/fedy.mo $$f || exit 1; done
 
 	install -Dpm 0755 fedy.exec $(DESTDIR)/usr/bin/fedy
 
@@ -33,6 +36,8 @@ uninstall:
 
 	rm -f $(DESTDIR)/usr/bin/fedy
 
+	rm -f $(DESTDIR)/usr/share/locale/*/LC_MESSAGES/fedy.mo
+
 	rm -f $(DESTDIR)/usr/share/applications/org.rpmfusion.fedy.desktop
 	rm -f $(DESTDIR)/usr/share/metainfo/fedy.appdata.xml
 
@@ -48,4 +53,9 @@ check:
 	shellcheck -S error plugins/*/*.sh bin/run-as-root fedy fedy.exec
 	for f in *.js; do node --check "$$f" || exit 1; done
 	desktop-file-validate fedy.desktop
+	for f in po/*.po; do msgfmt --check-format --check-domain -o /dev/null $$f || exit 1; done
 	python3 -I .github/check.py
+
+# Refresh the translation template, then update a language with msgmerge
+pot:
+	xgettext --language=JavaScript --from-code=UTF-8 --package-name=fedy -o po/fedy.pot app.js po/data.js

@@ -1,0 +1,159 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Preferences"
+msgstr "Параметры"
+
+msgid "Style"
+msgstr "Оформление"
+
+msgid "Follow System"
+msgstr "Как в системе"
+
+msgid "Light"
+msgstr "Светлое"
+
+msgid "Dark"
+msgstr "Тёмное"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "System Language"
+msgstr "Язык системы"
+
+msgid "The language can be changed when the running task has finished."
+msgstr "Язык можно сменить после завершения текущей задачи."
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "Browsers"
+msgstr "Браузеры"
+
+msgid "Command Line"
+msgstr "Командная строка"
+
+msgid "Development Tools"
+msgstr "Разработка"
+
+msgid "Drivers"
+msgstr "Драйверы"
+
+msgid "Themes"
+msgstr "Темы"
+
+msgid "Tweaks"
+msgstr "Настройки"
+
+msgid "Utilities"
+msgstr "Утилиты"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Setup"
+msgstr "Настроить"
+
+msgid "Revert"
+msgstr "Вернуть"
+
+msgid "Cleanup"
+msgstr "Очистить"
+
+msgid "Configure"
+msgstr "Настроить"
+
+msgid "delete all files"
+msgstr "удалить все файлы"
+
+msgid "delete important files"
+msgstr "удалить важные файлы"
+
+msgid "overwrite or wipe hard disk"
+msgstr "перезаписать или стереть жёсткий диск"
+
+msgid "cause kernel panic"
+msgstr "вызвать панику ядра"
+
+msgid "freeze the system"
+msgstr "подвесить систему"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Run Anyway"
+msgstr "Всё равно выполнить"
+
+msgid "The plugin %s is trying to run the command \n%s, \nwhich might %s. \nRun it anyway?"
+msgstr "Модуль %s пытается выполнить команду \n%s, \nкоторая может %s. \nВсё равно выполнить?"
+
+msgid "Working…"
+msgstr "Выполняется…"
+
+msgid "Finished!"
+msgstr "Готово"
+
+msgid "Error!"
+msgstr "Ошибка"
+
+msgid "Task Completed"
+msgstr "Задача выполнена"
+
+msgid "Task Failed"
+msgstr "Задача не выполнена"
+
+msgid "%s (%s) successfully completed."
+msgstr "%s (%s): успешно выполнено."
+
+msgid "%s (%s) failed."
+msgstr "%s (%s): ошибка."
+
+msgid "Keyboard Shortcuts"
+msgstr "Комбинации клавиш"
+
+msgid "About %s"
+msgstr "О приложении %s"
+
+msgid "Main Menu"
+msgstr "Главное меню"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "End the search"
+msgstr "Закончить поиск"
+
+msgid "Switch to a category"
+msgstr "Перейти к категории"
+
+msgid "Open the main menu"
+msgstr "Открыть главное меню"
+
+msgid "Keyboard shortcuts"
+msgstr "Комбинации клавиш"
+
+msgid "Close %s"
+msgstr "Закрыть %s"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Full Changelog"
+msgstr "Полный список изменений"
+
+msgid "Report an Issue"
+msgstr "Сообщить о проблеме"
+
+msgid "Contributors"
+msgstr "Участники"
