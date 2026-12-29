@@ -1,20 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2015 Satyajit Sahoo <satyajit.happy@gmail.com> -->
-<application>
-    <id type="desktop">org.rpmfusion.fedy.desktop</id>
-    <licence>GFDL</licence>
+<component type="desktop-application">
+    <id>org.rpmfusion.fedy</id>
+    <metadata_license>GFDL-1.3-or-later</metadata_license>
+    <project_license>GPL-3.0-or-later</project_license>
     <name>Fedy</name>
-    <summary>Install codecs, software, and more...</summary>
+    <summary>Install codecs and additional software</summary>
     <description>
         <p>
-        Fedy lets you install multimedia codecs and additional software that
-        Fedora doesn't want to ship, like h264 support, Adobe Flash, Oracle Java
-        etc., and much more with just a few clicks.
+            Fedy lets you install multimedia codecs and additional software that
+            Fedora does not ship, such as browsers, drivers and developer tools,
+            with a few clicks.
         </p>
     </description>
+    <developer id="org.rpmfusion">
+        <name>RPM Fusion</name>
+    </developer>
+    <launchable type="desktop-id">org.rpmfusion.fedy.desktop</launchable>
+    <replaces>
+        <id>org.rpmfusion.fedy.desktop</id>
+    </replaces>
     <screenshots>
-        <screenshot type="default" width="800" height="647">https://github.com/rpmfusion-infra/fedy/raw/master/fedy-screenshot-0.png</screenshot>
+        <screenshot type="default">
+            <image type="source">https://github.com/rpmfusion-infra/fedy/raw/master/fedy-screenshot-0.png</image>
+        </screenshot>
     </screenshots>
     <url type="homepage">https://github.com/rpmfusion-infra/fedy</url>
-    <updatecontact>satyajit.happy@gmail.com</updatecontact>
-</application>
+    <url type="bugtracker">https://github.com/rpmfusion-infra/fedy/issues</url>
+    <content_rating type="oars-1.1"/>
+</component>
