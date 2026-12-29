@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Changed
+- The window uses GTK4 and libadwaita. **Breaking:** EPEL 8 is no longer supported.
+- In narrow windows the categories and the list are shown one at a time.
+
 ## 5.9.0 (2026-12-29)
 
 #### Added

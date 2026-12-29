@@ -36,7 +36,8 @@ Requires: dnf-plugins-core
 %endif
 Requires: hicolor-icon-theme
 Requires: gjs
-Requires: gtk3
+Requires: gtk4
+Requires: libadwaita >= 1.4
 Requires: sed
 Requires: tar
 Requires: wget

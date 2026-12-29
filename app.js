@@ -1,14 +1,13 @@
 #!/usr/bin/gjs
 
 imports.searchPath.unshift('.');
-// force GTK 3
-imports.gi.versions.Gtk = '3.0';
+imports.gi.versions.Gtk = '4.0';
+imports.gi.versions.Adw = '1';
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
+const Adw = imports.gi.Adw;
 const Gdk = imports.gi.Gdk;
-const GdkPixbuf = imports.gi.GdkPixbuf;
-const Pango = imports.gi.Pango;
 const System = imports.system;
 const FedyCli = imports.cli.FedyCli;
 const ByteArray = imports.byteArray;
@@ -21,13 +20,11 @@ const APP_NAME = "Fedy";
 // Own names, so each one is readable whatever the current language is
 const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
                    ["es", "Español"], ["pt", "Português"], ["ru", "Русский"], ["zh_CN", "简体中文"]];
-// Below this the categories move from the sidebar to a drop-down
-const NARROW_WIDTH = 600;
 const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 
 class Application {
     constructor() {
-        this.application = new Gtk.Application({
+        this.application = new Adw.Application({
             application_id: "org.rpmfusion.fedy",
             flags: Gio.ApplicationFlags.FLAGS_NONE
         });
@@ -39,36 +36,27 @@ class Application {
     }
 
     _buildUI() {
-        this._window = new Gtk.ApplicationWindow({
-                application: this.application,
-                window_position: Gtk.WindowPosition.CENTER,
-                title: APP_NAME
-            });
-
-        try {
-            let icon = Gtk.IconTheme.get_default().load_icon("fedy", 48, 0);
-
-            this._window.set_icon(icon);
-        } catch (e) {
-            print("Failed to load application icon: " + e.message);
-        }
-
-        this._headerbar = new Gtk.HeaderBar({ show_close_button: true });
+        this._window = new Adw.ApplicationWindow({
+            application: this.application,
+            title: APP_NAME,
+            icon_name: "fedy",
+            // The smallest size of a phone screen
+            width_request: 360,
+            height_request: 294
+        });
 
         this._renderPlugins();
 
-        // Leave room for panels and the title bar; no fixed minimum, so the window can be tiled
-        const display = Gdk.Display.get_default();
-        const area = (display.get_primary_monitor() || display.get_monitor(0)).get_workarea();
+        const monitor = Gdk.Display.get_default().get_monitors().get_item(0);
+        const area = monitor.get_geometry();
 
         this._window.set_default_size(Math.min(900, area.width - 40), Math.min(640, area.height - 120));
-        this._window.set_titlebar(this._headerbar);
-        this._window.show_all();
+        this._window.present();
 
         // Hide the window if any task is running
-        this._window.connect("delete_event", w => {
+        this._window.connect("close-request", w => {
             if (this._queue && this._queue.length) {
-                w.hide();
+                w.set_visible(false);
 
                 return true;
             }
@@ -139,51 +127,30 @@ class Application {
     }
 
     _showDialog(modal = {}, callback = () => {}) {
-        let type, buttons;
-
-        switch (modal.type) {
-        case "info":
-            type = Gtk.MessageType.INFO;
-            buttons = Gtk.ButtonsType.OK;
-            break;
-        case "warning":
-            type = Gtk.MessageType.WARNING;
-            buttons = Gtk.ButtonsType.OK_CANCEL;
-            break;
-        case "question":
-            type = Gtk.MessageType.QUESTION;
-            buttons = Gtk.ButtonsType.NONE;
-            break;
-        default:
-            type = Gtk.MessageType.OTHER;
-            buttons = Gtk.ButtonsType.NONE;
-            break;
-        }
-
-        let dialog = new Gtk.MessageDialog({
+        const question = modal.type === "question";
+        const dialog = new Adw.MessageDialog({
             modal: true,
-            message_type: type,
-            buttons: buttons,
-            text: modal.text || "",
-            use_markup: true,
+            body: modal.text || "",
+            body_use_markup: true,
             transient_for: this._window
         });
 
-        if (modal.type === "question") {
+        if (question) {
             // Buttons name the action; the safe one is the default
-            dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL);
-            dialog.add_button(modal.action || _("Continue"), Gtk.ResponseType.ACCEPT)
-                .get_style_context().add_class("destructive-action");
-            dialog.set_default_response(Gtk.ResponseType.CANCEL);
+            dialog.add_response("cancel", _("Cancel"));
+            dialog.add_response("accept", modal.action || _("Continue"));
+            dialog.set_response_appearance("accept", Adw.ResponseAppearance.DESTRUCTIVE);
+            dialog.set_default_response("cancel");
+        } else {
+            dialog.add_response("cancel", _("Cancel"));
         }
 
-        dialog.connect("response", (...args) => {
-            callback.apply(this, args);
-
-            dialog.destroy();
+        dialog.set_close_response("cancel");
+        dialog.connect("response", (source, response) => {
+            callback.call(this, source, response === "accept" ? Gtk.ResponseType.ACCEPT : Gtk.ResponseType.CANCEL);
         });
 
-        dialog.show_all();
+        dialog.present();
     }
 
     _executeCommand(workingdir, command, callback = () => {}) {
@@ -372,9 +339,9 @@ class Application {
             button.set_label(_(action.label));
 
             if (status === 0) {
-                button.get_style_context().add_class("destructive-action");
+                button.add_css_class("destructive-action");
             } else {
-                button.get_style_context().add_class("suggested-action");
+                button.add_css_class("suggested-action");
             }
 
             button.set_sensitive(!!action.command);
@@ -387,8 +354,8 @@ class Application {
         spinner.start();
 
         button.set_label(_("Working…"));
-        button.get_style_context().remove_class("suggested-action");
-        button.get_style_context().remove_class("destructive-action");
+        button.remove_css_class("suggested-action");
+        button.remove_css_class("destructive-action");
         button.set_sensitive(false);
 
         this._getPluginStatus(plugin, (action) => {
@@ -438,12 +405,12 @@ class Application {
         });
     }
 
-    // Themed icons are scaled by GTK; files are rendered for the screen's scale factor
+    // GTK renders themed icons and files at the screen's scale factor
     _setIcon(image, plugin) {
         image.set_pixel_size(48);
 
-        if (plugin.icon && Gtk.IconTheme.get_default().has_icon(plugin.icon)) {
-            image.set_from_icon_name(plugin.icon, Gtk.IconSize.DIALOG);
+        if (plugin.icon && Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).has_icon(plugin.icon)) {
+            image.set_from_icon_name(plugin.icon);
             return;
         }
 
@@ -452,283 +419,183 @@ class Application {
             .find(file => GLib.file_test(file, GLib.FileTest.IS_REGULAR));
 
         if (path) {
-            try {
-                // shortcut: fixed at start, redraw on notify::scale-factor if mixed-DPI screens need it
-                const scale = this._window.get_scale_factor();
-                const pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(path, 48 * scale, 48 * scale);
-
-                image.set_from_surface(Gdk.cairo_surface_create_from_pixbuf(pixbuf, scale, null));
-                return;
-            } catch (e) {
-                printerr("Failed to load " + path + ": " + e.message);
-            }
+            image.set_from_gicon(new Gio.FileIcon({ file: Gio.File.new_for_path(path) }));
+        } else {
+            image.set_from_icon_name("system-run");
         }
-
-        image.set_from_icon_name("system-run", Gtk.IconSize.DIALOG);
     }
 
     _renderPlugins() {
-        let stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE });
+        const stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE, vexpand: true });
+        const categories = Object.keys(this._plugins).sort();
+        const lists = [];
+        const searchentry = new Gtk.SearchEntry({ hexpand: true });
+        const matches = row => (row.plugin.label + row.plugin.description).toLowerCase()
+                                   .indexOf(searchentry.get_text().toLowerCase()) > -1;
 
         this._stack = stack;
 
-        stack.set_vexpand(true);
-
-        this._panes = {};
-
-        let categories = Object.keys(this._plugins).sort();
-
-        let sort = (row1, row2) => {
-            let label1 = row1.get_children()[0].get_children()[4].get_text(),
-                label2 = row2.get_children()[0].get_children()[4].get_text();
-
-            if (label1 > label2) {
-                return 1;
-            } else if (label1 < label2) {
-                return -1;
-            } else {
-                return 0;
-            }
-        };
-
-        let setvisible = (plugin, grid) => {
+        const setvisible = (plugin, row) => {
             this._runPluginCommand(plugin, plugin.scripts.show.command, (pid, status) => {
-                grid.set_visible(status === 0);
+                row.set_visible(status === 0);
             }, this._executeCommand);
         };
 
         for (let category of categories) {
-            this._panes[category] = new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER });
+            const list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE, valign: Gtk.Align.START });
 
-            let list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE });
+            list.add_css_class("boxed-list");
 
-            list.get_style_context().add_class("view");
+            const plugins = Object.values(this._plugins[category])
+                .sort((a, b) => a.label > b.label ? 1 : a.label < b.label ? -1 : 0);
 
-            list.set_sort_func(sort);
-
-            for (let item in this._plugins[category]) {
-                let plugin = this._plugins[category][item];
+            for (let plugin of plugins) {
                 print('fedy: loading plugin ' + plugin.category + '::' + plugin.label);
 
-                let grid = new Gtk.Grid({
-                    row_spacing: 5,
-                    column_spacing: 10,
-                    margin: 5
+                const license = (Array.isArray(plugin.license) ? plugin.license.join(", ") : plugin.license) || "";
+                const row = new Adw.ActionRow({
+                    title: GLib.markup_escape_text(plugin.label, -1),
+                    subtitle: GLib.markup_escape_text(plugin.description + (license ? "\n" + license : ""), -1)
                 });
+                const image = new Gtk.Image();
 
-                let image = new Gtk.Image();
-
+                row.plugin = plugin;
                 this._setIcon(image, plugin);
-
-                grid.attach(image, 0, 1, 1, 2);
-
-                let label = new Gtk.Label({
-                    halign: Gtk.Align.START,
-                    expand: false,
-                    wrap: true,
-                    wrap_mode: Pango.WrapMode.WORD_CHAR,
-                    xalign: 0
-                });
-
-                label.set_markup("<b>" + GLib.markup_escape_text(plugin.label, -1) + "</b>");
-
-                grid.attach(label, 1, 1, 1, 1);
-
-                let license = new Gtk.Label({
-                    halign: Gtk.Align.START,
-                    expand: true,
-                    ellipsize: Pango.EllipsizeMode.END
-                });
-
-                if (plugin.license !== null) {
-                    license.set_text((Array.isArray(plugin.license) ? plugin.license.join(", ") : plugin.license) || "");
-                    license.set_opacity(0.7);
-                }
-
-                grid.attach_next_to(license, label, Gtk.PositionType.RIGHT, 1, 1);
-
-                let description = new Gtk.Label({
-                    label: plugin.description,
-                    halign: Gtk.Align.START,
-                    expand: true,
-                    wrap: true,
-                    wrap_mode: Pango.WrapMode.WORD_CHAR,
-                    xalign: 0
-                });
-
-                grid.attach(description, 1, 2, 2, 1);
+                row.add_prefix(image);
 
                 if (plugin.scripts) {
                     if (plugin.scripts.exec) {
-                        let spinner = new Gtk.Spinner({ active: false });
-
-                        grid.attach(spinner, 2, 1, 1, 2);
-
-                        let box = new Gtk.Box({
-                            orientation: Gtk.Orientation.VERTICAL,
-                            halign: Gtk.Align.END
-                        });
-
-                        let button = new Gtk.Button({
+                        const spinner = new Gtk.Spinner();
+                        const button = new Gtk.Button({
                             label: _(plugin.scripts.exec.label),
-                            sensitive: false
+                            sensitive: false,
+                            valign: Gtk.Align.CENTER
                         });
 
                         this._setButtonState(button, plugin);
-
                         button.connect("clicked", () => this._handleTask(button, spinner, plugin));
 
-                        box.set_center_widget(button);
-
-                        grid.attach(box, 3, 1, 1, 2);
+                        row.add_suffix(spinner);
+                        row.add_suffix(button);
                     }
 
                     if (plugin.scripts.show && plugin.scripts.show.command) {
-                        setvisible(plugin, grid);
+                        setvisible(plugin, row);
                     }
                 }
 
-                list.add(grid);
+                list.append(row);
             }
 
-            this._panes[category].add(list);
+            list.set_filter_func(matches);
+            lists.push(list);
 
-            stack.add_titled(this._panes[category], category, _(category));
+            const clamp = new Adw.Clamp({
+                maximum_size: 800,
+                margin_top: 12,
+                margin_bottom: 12,
+                margin_start: 12,
+                margin_end: 12,
+                child: list
+            });
+
+            stack.add_titled(new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER, child: clamp }),
+                             category, _(category));
         }
 
-        let searchentry = new Gtk.SearchEntry();
+        searchentry.connect("search-changed", () => lists.forEach(list => list.invalidate_filter()));
 
-        searchentry.connect("search_changed", (entry) => {
-            let searchtext = entry.get_text().toLowerCase();
+        const searchbar = new Gtk.SearchBar({ child: searchentry, key_capture_widget: this._window });
 
-            let filter = (row) => {
-                let items = row.get_children()[0].get_children(),
-                    title = items[4].get_text(),
-                    description = items[2].get_label();
-
-                return (title + description).toLowerCase().indexOf(searchtext) > -1;
-            };
-
-            let children = stack.get_children();
-
-            for (let child of children) {
-                let listbox = child.get_children()[0].get_children()[0];
-
-                listbox.set_filter_func(filter);
-            }
-        });
-
-        let searchbar = new Gtk.SearchBar();
-
-        searchbar.add(searchentry);
         searchbar.connect_entry(searchentry);
 
-        let searchicon = new Gtk.Image();
-
-        searchicon.set_from_icon_name("edit-find-symbolic", Gtk.IconSize.BUTTON);
-
-        // The primary menu comes first so it sits next to the window controls
-        let about = new Gio.SimpleAction({ name: "about" });
+        // The primary menu comes first so it sits at the end of the sidebar's header bar
+        const about = new Gio.SimpleAction({ name: "about" });
 
         about.connect("activate", () => this._showAbout());
         this.application.add_action(about);
 
-        let preferences = new Gio.SimpleAction({ name: "preferences" });
+        const preferences = new Gio.SimpleAction({ name: "preferences" });
 
         preferences.connect("activate", () => this._showPreferences());
         this.application.add_action(preferences);
         this.application.set_accels_for_action("app.preferences", ["<Primary>comma"]);
 
-        let menu = new Gio.Menu();
+        const menu = new Gio.Menu();
 
         menu.append(_("Preferences"), "app.preferences");
         menu.append(_("Keyboard Shortcuts"), "win.show-help-overlay");
         menu.append(fill(_("About %s"), APP_NAME), "app.about");
 
-        let menubutton = new Gtk.MenuButton({
-            image: Gtk.Image.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.BUTTON),
-            always_show_image: true,
+        const menubutton = new Gtk.MenuButton({
+            icon_name: "open-menu-symbolic",
             menu_model: menu,
-            tooltip_text: _("Main Menu")
+            tooltip_text: _("Main Menu"),
+            primary: true
         });
 
-        this._headerbar.pack_end(menubutton);
-
-        let searchbutton = new Gtk.ToggleButton({
-            image: searchicon,
-            always_show_image: true,
-            tooltip_text: _("Search")
-        });
+        const searchbutton = new Gtk.ToggleButton({ icon_name: "system-search-symbolic", tooltip_text: _("Search") });
 
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
 
-        this._headerbar.pack_end(searchbutton);
+        const sidebar = new Gtk.ListBox();
 
-        this._setShortcuts({ searchbar, searchbutton, menubutton, stack, categories });
+        sidebar.add_css_class("navigation-sidebar");
+        categories.forEach(category => sidebar.append(
+            new Gtk.Label({ label: _(category), xalign: 0, margin_top: 8, margin_bottom: 8 })));
 
-        this._headerbar.set_title(APP_NAME);
+        const contentTitle = new Adw.WindowTitle({ title: categories.length ? _(categories[0]) : APP_NAME });
 
-        let content = new Gtk.Box({ orientation: Gtk.Orientation.HORIZONTAL });
+        const sidebarHeader = new Adw.HeaderBar({ title_widget: new Adw.WindowTitle({ title: APP_NAME }) });
 
-        // Replaces the sidebar in narrow windows
-        const chooser = new Gtk.ComboBoxText({ margin: 6, no_show_all: true });
-        const sidebar = [];
+        sidebarHeader.pack_end(menubutton);
 
-        if (categories.length > 1) {
-            // A scrolled window has no minimum width, so the window can get narrow enough to switch
-            const scroller = new Gtk.ScrolledWindow({
-                hscrollbar_policy: Gtk.PolicyType.EXTERNAL,
-                vscrollbar_policy: Gtk.PolicyType.NEVER,
-                propagate_natural_width: true
-            });
-
-            scroller.add(new Gtk.StackSidebar({ stack: stack }));
-            sidebar.push(scroller, new Gtk.Separator({ orientation: Gtk.Orientation.VERTICAL }));
-            sidebar.forEach(widget => content.add(widget));
-
-            categories.forEach(category => chooser.append(category, _(category)));
-            chooser.set_active_id(categories[0]);
-            chooser.connect("changed", () => stack.set_visible_child_name(chooser.get_active_id()));
-            stack.connect("notify::visible-child-name",
-                          () => chooser.set_active_id(stack.get_visible_child_name()));
-
-            this._adaptToWidth(chooser, sidebar);
-        }
-
-        stack.set_hexpand(true);
-        content.add(stack);
-
-        let vbox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL });
-
-        vbox.add(searchbar);
-        vbox.add(chooser);
-        vbox.add(content);
-
-        this._window.add(vbox);
-    }
-
-    _adaptToWidth(chooser, sidebar) {
-        let narrow = false;
-
-        this._window.connect("size-allocate", () => {
-            const [width] = this._window.get_size();
-
-            if ((width < NARROW_WIDTH) === narrow) {
-                return;
-            }
-
-            narrow = !narrow;
-
-            // Widgets must not change while they are being allocated
-            GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-                chooser.set_visible(narrow);
-                sidebar.forEach(widget => widget.set_visible(!narrow));
-                return false;
-            });
+        const sidebarView = new Adw.ToolbarView({
+            content: new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER, child: sidebar })
         });
+
+        sidebarView.add_top_bar(sidebarHeader);
+
+        const contentHeader = new Adw.HeaderBar({ title_widget: contentTitle });
+
+        contentHeader.pack_end(searchbutton);
+
+        const contentView = new Adw.ToolbarView({ content: stack });
+
+        contentView.add_top_bar(contentHeader);
+        contentView.add_top_bar(searchbar);
+
+        const split = new Adw.NavigationSplitView({
+            sidebar: new Adw.NavigationPage({ child: sidebarView, title: APP_NAME }),
+            content: new Adw.NavigationPage({ child: contentView, title: APP_NAME }),
+            min_sidebar_width: 200
+        });
+
+        sidebar.connect("row-activated", () => split.set_show_content(true));
+        sidebar.connect("row-selected", (box, row) => {
+            if (row) {
+                stack.set_visible_child_name(categories[row.get_index()]);
+                contentTitle.set_title(_(categories[row.get_index()]));
+            }
+        });
+        sidebar.select_row(sidebar.get_row_at_index(0));
+
+        // Narrow windows show the categories and the list one at a time
+        const breakpoint = new Adw.Breakpoint({ condition: Adw.BreakpointCondition.parse("max-width: 600px") });
+
+        breakpoint.add_setter(split, "collapsed", true);
+        this._window.add_breakpoint(breakpoint);
+        this._window.set_content(split);
+
+        this._selectCategory = name => {
+            sidebar.select_row(sidebar.get_row_at_index(categories.indexOf(name)));
+            split.set_show_content(true);
+        };
+
+        this._setShortcuts({ searchbar, searchentry, searchbutton, menubutton, categories });
     }
 
-    _setShortcuts({ searchbar, searchbutton, menubutton, stack, categories }) {
+    _setShortcuts({ searchbar, searchentry, searchbutton, menubutton, categories }) {
         let addAction = (name, accels, activate) => {
             let action = new Gio.SimpleAction({ name: name });
 
@@ -737,19 +604,23 @@ class Application {
             this.application.set_accels_for_action("app." + name, accels);
         };
 
-        // Closing keeps running tasks alive, see delete_event
+        // Closing keeps running tasks alive, see close-request
         addAction("quit", ["<Primary>q", "<Primary>w"], () => this._window.close());
         addAction("search", ["<Primary>f"], () => searchbutton.set_active(!searchbutton.get_active()));
-        addAction("menu", ["F10"], () => menubutton.set_active(!menubutton.get_active()));
+        addAction("menu", ["F10"], () => menubutton.popup());
 
         categories.slice(0, 9).forEach((category, i) => {
-            addAction("view" + (i + 1), ["<Alt>" + (i + 1)], () => stack.set_visible_child_name(category));
+            addAction("view" + (i + 1), ["<Alt>" + (i + 1)], () => this._selectCategory(category));
         });
 
-        // Typing anywhere starts a search, Escape ends it
-        this._window.connect("key-press-event", (w, event) => searchbar.handle_event(event));
         searchbar.connect("notify::search-mode-enabled",
-                          () => searchbutton.set_active(searchbar.get_search_mode()));
+                          () => {
+                              searchbutton.set_active(searchbar.get_search_mode());
+
+                              if (searchbar.get_search_mode()) {
+                                  searchentry.grab_focus();
+                              }
+                          });
 
         this._window.set_help_overlay(this._shortcutsWindow());
         this.application.set_accels_for_action("win.show-help-overlay", ["<Primary>question"]);
@@ -773,7 +644,7 @@ class Application {
             '<property name="title">' + GLib.markup_escape_text(title, -1) + '</property>' +
             '</object></child>').join("");
 
-        // GTK 3 can only fill a shortcuts window reliably from a UI definition
+        // GTK can only fill a shortcuts window reliably from a UI definition
         let builder = Gtk.Builder.new_from_string(
             '<interface><object class="GtkShortcutsWindow" id="shortcuts"><property name="modal">1</property>' +
             '<child><object class="GtkShortcutsSection"><property name="visible">1</property>' +
@@ -796,14 +667,6 @@ class Application {
 
         this._applyLanguage();
 
-        const source = Gio.SettingsSchemaSource.get_default();
-        const schema = source && source.lookup("org.gnome.desktop.interface", true);
-
-        if (schema && schema.has_key("color-scheme")) {
-            this._desktop = new Gio.Settings({ schema_id: "org.gnome.desktop.interface" });
-            this._desktop.connect("changed::color-scheme", () => this._applyStyle());
-        }
-
         this._applyStyle();
     }
 
@@ -823,19 +686,19 @@ class Application {
     // Build a new window in the new language, keeping size, category and the open Preferences
     _reloadUI() {
         const old = this._window;
-        const [width, height] = old.get_size();
+        const [width, height] = [old.get_width(), old.get_height()];
         const category = this._stack.get_visible_child_name();
 
         this._applyLanguage();
         this._buildUI();
 
-        this._window.resize(width, height);
+        this._window.set_default_size(width, height);
 
-        if (old.is_maximized) {
+        if (old.is_maximized()) {
             this._window.maximize();
         }
 
-        this._stack.set_visible_child_name(category);
+        this._selectCategory(category);
         old.destroy();
         this._showPreferences();
     }
@@ -853,36 +716,31 @@ class Application {
         }
     }
 
-    // GTK 3 does not follow the desktop's dark style on its own
     _applyStyle() {
-        const settings = Gtk.Settings.get_default();
-        const style = this._settings.style;
-        const systemDark = this._desktop && this._desktop.get_string("color-scheme") === "prefer-dark";
+        const schemes = { light: Adw.ColorScheme.FORCE_LIGHT, dark: Adw.ColorScheme.FORCE_DARK };
 
-        if (style === "system" && !systemDark) {
-            settings.reset_property("gtk-application-prefer-dark-theme");
-        } else {
-            settings.gtk_application_prefer_dark_theme = style !== "light";
-        }
+        Adw.StyleManager.get_default().set_color_scheme(schemes[this._settings.style] || Adw.ColorScheme.DEFAULT);
     }
 
     _showPreferences() {
-        const dialog = new Gtk.Dialog({
-            use_header_bar: 1,
+        const dialog = new Adw.PreferencesWindow({
             title: _("Preferences"),
             transient_for: this._window,
             modal: true,
-            default_width: Math.min(440, this._window.get_size()[0])
+            search_enabled: false,
+            default_width: 440,
+            default_height: 320
         });
 
         const row = (title, key, choices) => {
-            const box = new Gtk.Box({ spacing: 12 });
-            const combo = new Gtk.ComboBoxText();
+            const combo = new Adw.ComboRow({
+                title: title,
+                model: Gtk.StringList.new(choices.map(([, text]) => text)),
+                selected: Math.max(0, choices.findIndex(([id]) => id === this._settings[key]))
+            });
 
-            choices.forEach(([id, text]) => combo.append(id, text));
-            combo.set_active_id(this._settings[key]);
-            combo.connect("changed", () => {
-                this._saveSetting(key, combo.get_active_id());
+            combo.connect("notify::selected", () => {
+                this._saveSetting(key, choices[combo.get_selected()][0]);
 
                 if (key === "style") {
                     this._applyStyle();
@@ -897,40 +755,27 @@ class Application {
                 });
             });
 
-            // A new window would lose the state of a running task
-            if (key === "language" && this._queue && this._queue.length) {
-                combo.set_sensitive(false);
-            }
-
-            box.add(new Gtk.Label({ label: title, xalign: 0, hexpand: true }));
-            box.add(combo);
-
-            return [box];
+            return combo;
         };
 
-        const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 12, margin: 18 });
+        const group = new Adw.PreferencesGroup();
+        const style = row(_("Style"), "style", [["system", _("Follow System")], ["light", _("Light")], ["dark", _("Dark")]]);
+        const language = row(_("Language"), "language", [["system", _("System Language")]].concat(LANGUAGES));
 
-        box.add(this._boxedList([
-            row(_("Style"), "style", [["system", _("Follow System")], ["light", _("Light")], ["dark", _("Dark")]]),
-            row(_("Language"), "language", [["system", _("System Language")]].concat(LANGUAGES))
-        ]));
-
+        // A new window would lose the state of a running task
         if (this._queue && this._queue.length) {
-            const note = new Gtk.Label({
-                label: _("The language can be changed when the running task has finished."),
-                xalign: 0,
-                wrap: true,
-                max_width_chars: 40
-            });
-
-            note.get_style_context().add_class("dim-label");
-            box.add(note);
+            language.set_sensitive(false);
+            group.set_description(_("The language can be changed when the running task has finished."));
         }
 
-        dialog.get_content_area().set_border_width(0);
-        dialog.get_content_area().add(box);
-        dialog.connect("response", d => d.destroy());
-        dialog.show_all();
+        group.add(style);
+        group.add(language);
+
+        const page = new Adw.PreferencesPage();
+
+        page.add(group);
+        dialog.add(page);
+        dialog.present();
     }
 
     // Version of the newest release in the installed changelog
@@ -946,89 +791,21 @@ class Application {
         }
     }
 
-    _boxedList(rows) {
-        let list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE });
-        let frame = new Gtk.Frame();
-
-        list.set_header_func((row, before) => {
-            if (before && !row.get_header()) {
-                row.set_header(new Gtk.Separator());
-            }
-        });
-
-        for (let [child, activate] of rows) {
-            let row = new Gtk.ListBoxRow({ activatable: !!activate });
-
-            child.margin = 12;
-            row.add(child);
-            row.activate_action = activate;
-            list.add(row);
-        }
-
-        list.connect("row-activated", (box, row) => row.activate_action && row.activate_action());
-        frame.add(list);
-
-        return frame;
-    }
-
     _showAbout() {
-        let dialog = new Gtk.Dialog({
-            use_header_bar: 1,
-            title: fill(_("About %s"), APP_NAME),
+        const dialog = new Adw.AboutWindow({
             transient_for: this._window,
             modal: true,
-            default_width: Math.min(440, this._window.get_size()[0]),
-            default_height: 360
+            application_name: APP_NAME,
+            application_icon: "fedy",
+            version: this._version(),
+            website: PROJECT_URL,
+            issue_url: PROJECT_URL + "/issues",
+            license_type: Gtk.License.GPL_3_0
         });
 
-        // The window keeps its name, the header bar stays empty as in GNOME
-        dialog.get_header_bar().set_custom_title(new Gtk.Label());
-
-        let box = new Gtk.Box({
-            orientation: Gtk.Orientation.VERTICAL,
-            spacing: 18,
-            margin: 18
-        });
-
-        let title = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
-        try {
-            // From Fedy's own directory, so it also shows when not installed
-            let logo = GdkPixbuf.Pixbuf.new_from_file_at_size(GLib.get_current_dir() + "/fedy.svg", 96, 96);
-
-            title.add(Gtk.Image.new_from_pixbuf(logo));
-        } catch (e) {
-            print("Failed to load the logo: " + e.message);
-        }
-
-        let name = new Gtk.Label();
-
-        name.set_markup('<span size="xx-large" weight="bold">' + APP_NAME + "</span>");
-        title.add(name);
-
-        let version = new Gtk.Label({ label: this._version(), selectable: true, can_focus: false });
-
-        version.get_style_context().add_class("dim-label");
-        title.add(version);
-        box.add(title);
-
-        box.add(this._boxedList([[_("Full Changelog"), "/blob/master/CHANGELOG.md"],
-                                       [_("Report an Issue"), "/issues"],
-                                       [_("Contributors"), "/graphs/contributors"]].map(([label, path]) => {
-            let row = new Gtk.Box({ spacing: 12 });
-
-            row.add(new Gtk.Label({ label: label, xalign: 0, hexpand: true }));
-            row.add(Gtk.Image.new_from_icon_name("go-next-symbolic", Gtk.IconSize.BUTTON));
-
-            return [row, () => Gtk.show_uri_on_window(dialog, PROJECT_URL + path, Gtk.get_current_event_time())];
-        })));
-
-        let scroll = new Gtk.ScrolledWindow({ expand: true, hscrollbar_policy: Gtk.PolicyType.NEVER });
-
-        scroll.add(box);
-        dialog.get_content_area().set_border_width(0);
-        dialog.get_content_area().add(scroll);
-        dialog.connect("response", d => d.destroy());
-        dialog.show_all();
+        dialog.add_link(_("Full Changelog"), PROJECT_URL + "/blob/master/CHANGELOG.md");
+        dialog.add_link(_("Contributors"), PROJECT_URL + "/graphs/contributors");
+        dialog.present();
     }
 
     _loadPluginsFromDir(plugindir) {
