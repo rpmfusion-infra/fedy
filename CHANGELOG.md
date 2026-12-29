@@ -1,20 +1,19 @@
-## Unreleased
+## 5.7.0 (2026-12-29)
 
-### Added
-- Keyboard shortcuts as usual in GNOME (search, type to search, category switching, menu, close) and a window listing them.
-- "About Fedy" in a new main menu shows the version, the latest changes and links to the project.
-- Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
-- VeraCrypt, installed from the `maltekiefer/fedora-extras` COPR.
+#### Added
+- VeraCrypt and Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
+- A main menu with "About Fedy": the version, what is new and links to the project.
+- Keyboard shortcuts: type or `Ctrl+F` to search, `Alt+1` to `Alt+8` for categories, `Ctrl+?` lists them all.
 
-### Changed
-- Browsers and command line tools have their own categories, `Browsers` and `Command Line`, instead of `Apps`.
-
-### Fixed
+#### Changed
+- Browsers and command line tools moved from `Apps` to their own categories, `Browsers` and `Command Line`.
 - The warning before a suspicious command offers "Cancel" and "Run Anyway" instead of "Yes" and "No".
-- Plugin names with `&` or `<` are shown correctly, and searching no longer matches the formatting of names.
 - Status and notification texts follow the GNOME writing style.
-- Show a license for the Eclipse, PyCharm, GNOME development and tweak plugins.
-- Software centers can read the description of Fedy again: the AppStream file uses the current format and no longer mentions Adobe Flash or Oracle Java.
+
+#### Fixed
+- Plugin names with `&` or `<` are shown correctly, and searching no longer matches the formatting of names.
+- The Eclipse, PyCharm, GNOME development and tweak plugins show their license.
+- Software centers can read the description of Fedy again, and it no longer mentions Adobe Flash or Oracle Java.
 
 ## 5.6.0 (2026-12-28)
 
