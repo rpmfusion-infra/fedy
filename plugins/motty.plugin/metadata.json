@@ -1,0 +1,20 @@
+{
+	"icon": "motty",
+	"label": "Motty",
+	"description": "SSH, SFTP, VNC and RDP client",
+	"license": "Apache-2.0",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query motty"
+		}
+	}
+}
