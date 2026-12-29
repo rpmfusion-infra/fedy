@@ -13,6 +13,7 @@
 - Plugin names with `&` or `<` are shown correctly, and searching no longer matches the formatting of names.
 - Status and notification texts follow the GNOME writing style.
 - Show a license for the Eclipse, PyCharm, GNOME development and tweak plugins.
+- Software centers can read the description of Fedy again: the AppStream file uses the current format and no longer mentions Adobe Flash or Oracle Java.
 
 ## 5.6.0 (2026-12-28)
 
