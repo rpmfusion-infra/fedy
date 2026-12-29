@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Added
+- Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
+
 ### Changed
 - Browsers and command line tools have their own categories, `Browsers` and `Command Line`, instead of `Apps`.
 
