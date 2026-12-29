@@ -3,7 +3,7 @@
 	"label": "pamixer",
 	"description": "Pulseaudio command line mixer",
 	"license": "GPLv3",
-	"category": "Apps",
+	"category": "Command Line",
 	"scripts": {
 		"exec": {
 			"label": "Install",

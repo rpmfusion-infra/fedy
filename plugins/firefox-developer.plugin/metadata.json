@@ -3,7 +3,7 @@
 	"label": "Firefox Developer Edition",
 	"description": "A fast, stable browser following a rapid 6-week release cycle.",
 	"license": "MPL2",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",

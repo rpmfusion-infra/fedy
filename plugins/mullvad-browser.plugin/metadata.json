@@ -3,7 +3,7 @@
 	"label": "Mullvad Browser",
 	"description": "Privacy focused browser developed with the Tor Project",
 	"license": "MPL-2.0",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",

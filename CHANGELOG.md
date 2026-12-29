@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Changed
+- Browsers and command line tools have their own categories, `Browsers` and `Command Line`, instead of `Apps`.
+
 ### Fixed
 - Show a license for the Eclipse, PyCharm, GNOME development and tweak plugins.
 

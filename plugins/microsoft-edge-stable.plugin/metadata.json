@@ -3,7 +3,7 @@
 	"label": "Microsoft Edge stable",
 	"description": "The web browser from Microsoft",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",

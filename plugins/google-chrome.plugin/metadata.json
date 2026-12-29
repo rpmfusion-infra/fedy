@@ -3,7 +3,7 @@
 	"label": "Google Chrome",
 	"description": "A fast, simple and secure web browser, built for the modern web.",
 	"license": "Freeware",
-	"category": "Apps",
+	"category": "Browsers",
 	"scripts": {
 		"exec": {
 			"label": "Install",
