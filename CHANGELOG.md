@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Added
+- VSCodium and Beekeeper Studio, installed from their own package repositories.
+
 ## 6.1.0 (2026-12-29)
 
 #### Changed
