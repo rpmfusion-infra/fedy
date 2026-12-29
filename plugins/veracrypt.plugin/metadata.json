@@ -3,7 +3,7 @@
 	"label": "VeraCrypt",
 	"description": "Create and mount encrypted volumes",
 	"license": "Apache-2.0 AND TrueCrypt-3.0",
-	"category": "Utilities",
+	"category": "Apps",
 	"scripts": {
 		"exec": {
 			"label": "Install",
