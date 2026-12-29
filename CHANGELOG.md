@@ -9,6 +9,9 @@
 - Browsers and command line tools have their own categories, `Browsers` and `Command Line`, instead of `Apps`.
 
 ### Fixed
+- The warning before a suspicious command offers "Cancel" and "Run Anyway" instead of "Yes" and "No".
+- Plugin names with `&` or `<` are shown correctly, and searching no longer matches the formatting of names.
+- Status and notification texts follow the GNOME writing style.
 - Show a license for the Eclipse, PyCharm, GNOME development and tweak plugins.
 
 ## 5.6.0 (2026-12-28)

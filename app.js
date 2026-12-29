@@ -153,7 +153,7 @@ const Application = new Lang.Class({
             break;
         case "question":
             type = Gtk.MessageType.QUESTION;
-            buttons = Gtk.ButtonsType.YES_NO;
+            buttons = Gtk.ButtonsType.NONE;
             break;
         default:
             type = Gtk.MessageType.OTHER;
@@ -169,6 +169,14 @@ const Application = new Lang.Class({
             use_markup: true,
             transient_for: this._window
         });
+
+        if (modal.type === "question") {
+            // Buttons name the action; the safe one is the default
+            dialog.add_button("Cancel", Gtk.ResponseType.CANCEL);
+            dialog.add_button(modal.action || "Continue", Gtk.ResponseType.ACCEPT)
+                .get_style_context().add_class("destructive-action");
+            dialog.set_default_response(Gtk.ResponseType.CANCEL);
+        }
 
         dialog.connect("response", (...args) => {
             callback.apply(this, args);
@@ -317,10 +325,11 @@ const Application = new Lang.Class({
                 text: "The plugin <b>" + GLib.markup_escape_text(plugin.label, -1) + "</b> is trying to run the command \n" +
                       "<tt>" + GLib.markup_escape_text(command, -1) + "</tt>, \n" +
                       "which might <b>" + GLib.markup_escape_text(description, -1) + "</b>. \n" +
-                      "Continue anyways?"
+                      "Run it anyway?",
+                action: "Run Anyway"
             }, (dialog, response) => {
                 switch (response) {
-                case Gtk.ResponseType.YES:
+                case Gtk.ResponseType.ACCEPT:
                     runner.call(this, plugin.path, cmd, cb);
                     break;
                 default:
@@ -374,7 +383,7 @@ const Application = new Lang.Class({
 
         spinner.start();
 
-        button.set_label("Working...");
+        button.set_label("Working\u2026");
         button.get_style_context().remove_class("suggested-action");
         button.get_style_context().remove_class("destructive-action");
         button.set_sensitive(false);
@@ -392,7 +401,7 @@ const Application = new Lang.Class({
 
                 try {
                     const notification = new Notify.Notification({
-                        summary: "Task " + (status === 0 ? "completed!" : "failed!"),
+                        summary: status === 0 ? "Task Completed" : "Task Failed",
                         body: plugin.label + " (" + action.label + ") " + (status === 0 ? "successfully completed." : "failed."),
                         icon_name: "fedy",
                         id: this._hashString(plugin.category + plugin.label)
@@ -452,8 +461,8 @@ const Application = new Lang.Class({
         }
 
         let sort = (row1, row2) => {
-            let label1 = row1.get_children()[0].get_children()[4].get_label(),
-                label2 = row2.get_children()[0].get_children()[4].get_label();
+            let label1 = row1.get_children()[0].get_children()[4].get_text(),
+                label2 = row2.get_children()[0].get_children()[4].get_text();
 
             if (label1 > label2) {
                 return 1;
@@ -552,7 +561,7 @@ const Application = new Lang.Class({
                     expand: false
                 });
 
-                label.set_markup("<b>" + plugin.label + "</b>");
+                label.set_markup("<b>" + GLib.markup_escape_text(plugin.label, -1) + "</b>");
 
                 grid.attach(label, 1, 1, 1, 1);
 
@@ -626,7 +635,7 @@ const Application = new Lang.Class({
 
             let filter = (row) => {
                 let items = row.get_children()[0].get_children(),
-                    title = items[4].get_label(),
+                    title = items[4].get_text(),
                     description = items[2].get_label();
 
                 return (title + description).toLowerCase().indexOf(searchtext) > -1;
