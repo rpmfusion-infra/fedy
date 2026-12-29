@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Changed
+- The window works down to 360 pixels wide, as on phones: the sidebar becomes a drop-down, and names and descriptions wrap instead of being cut off.
+
 ## 5.8.0 (2026-12-29)
 
 #### Added
