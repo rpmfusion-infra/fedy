@@ -2,6 +2,7 @@
 	"icon": "input-touchpad",
 	"label": "Touchpad tap",
 	"description": "Enable systemwide touchpad tap-to-click.",
+	"license": "GPL-3.0-or-later",
 	"category": "Tweaks",
 	"scripts": {
 		"exec": {

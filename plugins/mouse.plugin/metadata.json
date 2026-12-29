@@ -2,6 +2,7 @@
 	"icon": "input-mouse",
 	"label": "Disable mouse acceleration",
 	"description": "Disabling mouse acceleration will make the speed of your mouse cursor always the same.",
+	"license": "GPL-3.0-or-later",
 	"category": "Tweaks",
 	"scripts": {
 		"exec": {

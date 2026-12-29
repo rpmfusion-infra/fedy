@@ -2,6 +2,7 @@
 	"icon": "eclipse",
 	"label": "Eclipse IDE for Eclipse Committers",
 	"description": "Package suited for development of Eclipse itself at Eclipse.org; based on the Eclipse Platform adding PDE, Git, Marketplace Client, source code and developer documentation.",
+	"license": "EPL-2.0",
 	"category": "Development Tools",
 	"scripts": {
 		"exec": {

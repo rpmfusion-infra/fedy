@@ -2,6 +2,7 @@
 	"icon": "wayland",
 	"label": "Disable Wayland",
 	"description": "Default to X11 for display managers",
+	"license": "GPL-3.0-or-later",
 	"category": "Tweaks",
 	"scripts": {
 		"exec": {
