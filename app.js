@@ -4,6 +4,7 @@ imports.searchPath.unshift('.');
 imports.gi.versions.Gtk = '4.0';
 imports.gi.versions.Adw = '1';
 const Gio = imports.gi.Gio;
+const GObject = imports.gi.GObject;
 const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
 const Adw = imports.gi.Adw;
@@ -334,9 +335,34 @@ class Application {
         }
     }
 
+    // The text stays as tooltip and accessible name where only the icon is shown
+    _setButtonLabel(button, text, icon) {
+        button.fedyLabel.set_label(text);
+        button.fedyImage.set_from_icon_name(icon);
+        button.set_tooltip_text(text);
+        button.update_property([Gtk.AccessibleProperty.LABEL], [text]);
+    }
+
+    _createButton(plugin) {
+        const button = new Gtk.Button({ sensitive: false, valign: Gtk.Align.CENTER });
+        const box = new Gtk.Box({ halign: Gtk.Align.CENTER });
+
+        button.fedyImage = new Gtk.Image();
+        button.fedyLabel = new Gtk.Label();
+        box.append(button.fedyImage);
+        box.append(button.fedyLabel);
+        button.set_child(box);
+        this._setButtonLabel(button, _(plugin.scripts.exec.label), "folder-download-symbolic");
+
+        return button;
+    }
+
     _setButtonState(button, plugin) {
         this._getPluginStatus(plugin, (action, status) => {
-            button.set_label(_(action.label));
+            const icons = { Install: "folder-download-symbolic", Remove: "user-trash-symbolic",
+                            Revert: "edit-undo-symbolic", Cleanup: "edit-clear-symbolic" };
+
+            this._setButtonLabel(button, _(action.label), icons[action.label] || "emblem-system-symbolic");
 
             if (status === 0) {
                 button.add_css_class("destructive-action");
@@ -349,19 +375,28 @@ class Application {
     }
 
     _handleTask(button, spinner, plugin) {
-        const shownLabel = button.get_label();
+        const shownLabel = button.fedyLabel.get_label();
 
         spinner.start();
 
-        button.set_label(_("Working…"));
+        this._setButtonLabel(button, _("Working…"), "content-loading-symbolic");
         button.remove_css_class("suggested-action");
         button.remove_css_class("destructive-action");
         button.set_sensitive(false);
+
+        // Where only icons are shown, the spinner alone marks a running task
+        const hidden = this._split.bind_property("collapsed", button, "visible",
+            GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN);
+        const showButton = () => {
+            hidden.unbind();
+            button.set_visible(true);
+        };
 
         this._getPluginStatus(plugin, (action) => {
             // The state changed since the button was drawn: redraw, do not run the other action
             if (_(action.label) !== shownLabel) {
                 spinner.stop();
+                showButton();
                 this._setButtonState(button, plugin);
 
                 return;
@@ -389,11 +424,12 @@ class Application {
                 }
 
                 spinner.stop();
+                showButton();
 
                 if (status === 0) {
-                    button.set_label(_("Finished!"));
+                    this._setButtonLabel(button, _("Finished!"), "emblem-ok-symbolic");
                 } else {
-                    button.set_label(_("Error!"));
+                    this._setButtonLabel(button, _("Error!"), "dialog-error-symbolic");
                 }
 
                 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
@@ -429,6 +465,7 @@ class Application {
         const stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE, vexpand: true });
         const categories = Object.keys(this._plugins).sort();
         const lists = [];
+        const buttons = [];
         const searchentry = new Gtk.SearchEntry({ hexpand: true });
         const matches = row => (row.plugin.label + row.plugin.description).toLowerCase()
                                    .indexOf(searchentry.get_text().toLowerCase()) > -1;
@@ -466,12 +503,9 @@ class Application {
                 if (plugin.scripts) {
                     if (plugin.scripts.exec) {
                         const spinner = new Gtk.Spinner();
-                        const button = new Gtk.Button({
-                            label: _(plugin.scripts.exec.label),
-                            sensitive: false,
-                            valign: Gtk.Align.CENTER
-                        });
+                        const button = this._createButton(plugin);
 
+                        buttons.push(button);
                         this._setButtonState(button, plugin);
                         button.connect("clicked", () => this._handleTask(button, spinner, plugin));
 
@@ -569,6 +603,14 @@ class Application {
             sidebar: new Adw.NavigationPage({ child: sidebarView, title: APP_NAME }),
             content: new Adw.NavigationPage({ child: contentView, title: APP_NAME }),
             min_sidebar_width: 200
+        });
+
+        // Narrow windows show icons instead of button texts
+        this._split = split;
+        buttons.forEach(button => {
+            split.bind_property("collapsed", button.fedyImage, "visible", GObject.BindingFlags.SYNC_CREATE);
+            split.bind_property("collapsed", button.fedyLabel, "visible",
+                GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN);
         });
 
         sidebar.connect("row-activated", () => split.set_show_content(true));

@@ -16,6 +16,10 @@
   </p>
 
   <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with the categories in a sidebar and a list of applications">
+
+  <p>In narrow windows, as on phones:</p>
+
+  <img src="fedy-screenshot-mobile.png" width="270" alt="The narrow Fedy window with a list of applications and icon buttons">
 </div>
 
 ## Features
