@@ -1,84 +1,81 @@
-# fedy
+# Fedy
 
-[![Copr build status](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/) | [![License](https://img.shields.io/badge/License-GPLv3-green)](LICENSE)
+Install the codecs, drivers and applications Fedora does not ship, with a few clicks.
 
-![Screen](https://raw.githubusercontent.com/rpmfusion-infra/fedy/master/fedy-screenshot-0.png)
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/)
+[![CI](https://github.com/rpmfusion-infra/fedy/actions/workflows/ci.yml/badge.svg)](https://github.com/rpmfusion-infra/fedy/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-GPLv3-green)](LICENSE)
 
-### Introduction
+![The Fedy window with its categories and a list of applications](fedy-screenshot-0.png)
 
-Fedy lets you install multimedia codecs and additional software that Fedora [doesn't want to ship](https://docs.fedoraproject.org/en-US/legal/), like H264 support, google-chrome, pre-built applications from third party vendors and much more with just a few clicks.
-
-Software is grouped into Apps, Browsers, Command Line, Development Tools, Drivers, Themes, Tweaks and Utilities. Many plugins enable a third party repository, for example a vendor repository or a COPR such as `maltekiefer/fedora-extras`.
-
-### Installation
-
-Installation instructions can be found on https://github.com/rpmfusion-infra/fedy.
-
-_Do not follow instructions from any other source!_
+## Installation
 
 ```sh
 # RPM Fusion
 sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
-# Install fedy copr repository
+# Fedy COPR
 sudo dnf copr enable kwizart/fedy
 
-# Install fedy
-sudo dnf install fedy -y
+sudo dnf install fedy
 ```
 
-<!--
+This page is the only source of installation instructions. Do not follow others.
 
-```sh
-# For Enterprise Linux (RHEL, CentOS and derivates), the support is still experimental (please report issues)
+## Usage
 
+Start Fedy from the application overview, or run `fedy` in a terminal. Each entry has a button to install or remove it. Start typing to search; `Ctrl+?` lists the keyboard shortcuts.
+
+| Category | For example |
+|----------|-------------|
+| Apps | password managers, chat, VPN and media |
+| Browsers | Brave, LibreWolf, Tor Browser, Vivaldi |
+| Command Line | Nushell, Yazi, Neomutt and cloud tools |
+| Development Tools | editors, IDEs, SDKs and toolchains |
+| Drivers | printers, Wi-Fi and other hardware |
+| Themes | GTK and icon themes |
+| Tweaks | system settings |
+| Utilities | codecs, fonts, archive formats and encryption |
+
+## Third party software
+
+Many plugins add a third party repository, such as a vendor repository or a COPR, or download from the vendor. RPM Fusion does not build or review that software. Check its license and source before you install it.
+
+## Writing a plugin
+
+A plugin is a directory ending in `.plugin` with a `metadata.json`, its scripts and an icon. Fedy reads plugins from its own `plugins/` directory and from `~/.local/share/fedy/plugins/`.
+
+```json
+{
+	"icon": "example",
+	"label": "Example",
+	"description": "What the software does",
+	"license": "MIT",
+	"category": "Apps",
+	"scripts": {
+		"exec": { "label": "Install", "command": "run-as-root -s install.sh" },
+		"undo": { "label": "Remove", "command": "run-as-root -s remove.sh" },
+		"status": { "command": "rpm --quiet --query example" }
+	}
+}
 ```
 
--->
+- `status` exits with 0 when the software is installed.
+- Commands run without a shell, so pipes and `&&` belong in a script.
+- `run-as-root` runs a command, or with `-s` a script, as root.
 
-### Usage
+The directories under [`plugins/`](plugins/) are working examples.
 
-After installation, search for `Fedy` in the menu/overview or type `fedy` in the terminal.
+## Contributing
 
-Start typing to search. `Ctrl+?` lists all keyboard shortcuts.
-
-### Plugin structure
-
-Plugins can be placed under `~/.local/share/fedy/plugins/`, or the system plugins directory.
-
-Each plugin is a directory with the suffix `.plugin`, which consist of a JSON formatted metadata file. The metadata file contains information about the plugin and describes how `Fedy` should run the tasks.
-
-The plugins can run any command or scripts (`bash`, `python` etc.). In addition to the system commands, `Fedy` provides an additional command, `run-as-root` to allow running commands (e.g. `run-as-root touch /some/file/somewhere`) or scripts (e.g. `run-as-root -s do-stuff.sh`) as root.
-
-Have a look at the existing plugins to know more about how to write plugins for `Fedy`.
-
-Run `make check` before opening a pull request. It validates the plugins, scripts and desktop file.
-
-### Source code
-
-Source code is publicly available on GitHub, and automatically cloned to GitLab:
+Report bugs and request software in the [issue tracker](https://github.com/rpmfusion-infra/fedy/issues). Pull requests are welcome; run `make check` first.
 
 ```sh
 git clone https://github.com/rpmfusion-infra/fedy
 ```
 
-### Bugs and feature requests
+The source is also mirrored to GitLab. Contributors are listed in [CREDITS](CREDITS) and the changes of each release in [CHANGELOG.md](CHANGELOG.md).
 
-Please submit bugs and feature requests [here][fedy/issues]. Pull requests are
-always welcome.
+## License
 
-[fedy/issues]: https://github.com/rpmfusion-infra/fedy/issues
-
-### License
-
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
-version.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with
-this program.  If not, see [gnu.org/licenses](http://www.gnu.org/licenses/).
+Fedy is free software under the [GNU General Public License](LICENSE), version 3 or later. It comes without any warranty.
