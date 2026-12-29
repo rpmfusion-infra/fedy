@@ -15,6 +15,7 @@ const FedyCli = imports.cli.FedyCli;
 const ByteArray = imports.byteArray;
 
 const APP_NAME = "Fedy";
+const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 
 const Application = new Lang.Class({
     Name: APP_NAME,
@@ -649,9 +650,29 @@ const Application = new Lang.Class({
 
         searchicon.set_from_icon_name("edit-find-symbolic", Gtk.IconSize.BUTTON);
 
+        // The primary menu comes first so it sits next to the window controls
+        let about = new Gio.SimpleAction({ name: "about" });
+
+        about.connect("activate", () => this._showAbout());
+        this.application.add_action(about);
+
+        let menu = new Gio.Menu();
+
+        menu.append("About " + APP_NAME, "app.about");
+
+        let menubutton = new Gtk.MenuButton({
+            image: Gtk.Image.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.BUTTON),
+            always_show_image: true,
+            menu_model: menu,
+            tooltip_text: "Main Menu"
+        });
+
+        this._headerbar.pack_end(menubutton);
+
         let searchbutton = new Gtk.ToggleButton({
             image: searchicon,
-            always_show_image: true
+            always_show_image: true,
+            tooltip_text: "Search"
         });
 
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
@@ -670,6 +691,141 @@ const Application = new Lang.Class({
         vbox.add(stack);
 
         this._window.add(vbox);
+    },
+
+    // Version and changes of the newest release in the installed changelog
+    _latestRelease: function() {
+        let text = "";
+
+        try {
+            let [, contents] = GLib.file_get_contents(GLib.get_current_dir() + "/CHANGELOG.md");
+
+            text = ByteArray.toString(contents);
+        } catch (e) {
+            print("Failed to read the changelog: " + e.message);
+        }
+
+        let match = text.match(/^## (\d\S*).*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+        let release = { version: match ? match[1] : "", sections: [] };
+        let section;
+
+        for (let line of (match ? match[2] : "").split("\n")) {
+            line = line.replace(/`/g, "");
+
+            if (line.startsWith("#")) {
+                section = { title: line.replace(/^#+ */, ""), items: [] };
+                release.sections.push(section);
+            } else if (line.startsWith("- ") && section) {
+                section.items.push(line.slice(2));
+            } else if (line.trim() && section && section.items.length) {
+                section.items[section.items.length - 1] += " " + line.trim();
+            }
+        }
+
+        return release;
+    },
+
+    // A titled boxed list, the GNOME way to group rows
+    _boxedList: function(title, rows) {
+        let group = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
+
+        if (title) {
+            let heading = new Gtk.Label({ halign: Gtk.Align.START });
+
+            heading.set_markup("<b>" + GLib.markup_escape_text(title, -1) + "</b>");
+            group.add(heading);
+        }
+
+        let list = new Gtk.ListBox({ selection_mode: Gtk.SelectionMode.NONE });
+        let frame = new Gtk.Frame();
+
+        list.set_header_func((row, before) => {
+            if (before && !row.get_header()) {
+                row.set_header(new Gtk.Separator());
+            }
+        });
+
+        for (let [child, activate] of rows) {
+            let row = new Gtk.ListBoxRow({ activatable: !!activate });
+
+            child.margin = 12;
+            row.add(child);
+            row.activate_action = activate;
+            list.add(row);
+        }
+
+        list.connect("row-activated", (box, row) => row.activate_action());
+        frame.add(list);
+        group.add(frame);
+
+        return group;
+    },
+
+    _showAbout: function() {
+        let release = this._latestRelease();
+
+        let dialog = new Gtk.Dialog({
+            use_header_bar: 1,
+            title: "About " + APP_NAME,
+            transient_for: this._window,
+            modal: true,
+            default_width: 440,
+            default_height: 560
+        });
+
+        // The window keeps its name, the header bar stays empty as in GNOME
+        dialog.get_header_bar().set_custom_title(new Gtk.Label());
+
+        let box = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            spacing: 18,
+            margin: 18
+        });
+
+        let title = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
+        try {
+            // From Fedy's own directory, so it also shows when not installed
+            let logo = GdkPixbuf.Pixbuf.new_from_file_at_size(GLib.get_current_dir() + "/fedy.svg", 96, 96);
+
+            title.add(Gtk.Image.new_from_pixbuf(logo));
+        } catch (e) {
+            print("Failed to load the logo: " + e.message);
+        }
+
+        let name = new Gtk.Label();
+
+        name.set_markup('<span size="xx-large" weight="bold">' + APP_NAME + "</span>");
+        title.add(name);
+
+        let version = new Gtk.Label({ label: release.version, selectable: true, can_focus: false });
+
+        version.get_style_context().add_class("dim-label");
+        title.add(version);
+        box.add(title);
+
+        for (let section of release.sections) {
+            box.add(this._boxedList(section.title, section.items.map(item =>
+                [new Gtk.Label({ label: item, wrap: true, xalign: 0, max_width_chars: 40 })])));
+        }
+
+        box.add(this._boxedList(null, [["Full Changelog", "/blob/master/CHANGELOG.md"],
+                                       ["Report an Issue", "/issues"],
+                                       ["Contributors", "/graphs/contributors"]].map(([label, path]) => {
+            let row = new Gtk.Box({ spacing: 12 });
+
+            row.add(new Gtk.Label({ label: label, xalign: 0, hexpand: true }));
+            row.add(Gtk.Image.new_from_icon_name("go-next-symbolic", Gtk.IconSize.BUTTON));
+
+            return [row, () => Gtk.show_uri_on_window(dialog, PROJECT_URL + path, Gtk.get_current_event_time())];
+        })));
+
+        let scroll = new Gtk.ScrolledWindow({ expand: true, hscrollbar_policy: Gtk.PolicyType.NEVER });
+
+        scroll.add(box);
+        dialog.get_content_area().set_border_width(0);
+        dialog.get_content_area().add(scroll);
+        dialog.connect("response", d => d.destroy());
+        dialog.show_all();
     },
 
     _loadPluginsFromDir: function(plugindir) {
