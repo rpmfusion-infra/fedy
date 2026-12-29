@@ -1,12 +1,14 @@
 # fedy
 
-[![Copr build status](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/) | [![License](https://img.shields.io/badge/License-GPLv3-green)](https://img.shields.io/badge/License-GPLv3-green)
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/) | [![License](https://img.shields.io/badge/License-GPLv3-green)](LICENSE)
 
 ![Screen](https://raw.githubusercontent.com/rpmfusion-infra/fedy/master/fedy-screenshot-0.png)
 
 ### Introduction
 
-Fedy lets you install multimedia codecs and additional software that Fedora [doesn't want to ship](https://docs.fedoraproject.org/en-US/legal/), like H264 support, google-chrome, pre-built applications from 3rd part vendors and much more with just a few clicks.
+Fedy lets you install multimedia codecs and additional software that Fedora [doesn't want to ship](https://docs.fedoraproject.org/en-US/legal/), like H264 support, google-chrome, pre-built applications from third party vendors and much more with just a few clicks.
+
+Software is grouped into Apps, Browsers, Command Line, Development Tools, Drivers, Themes, Tweaks and Utilities. Many plugins enable a third party repository, for example a vendor repository or a COPR such as `maltekiefer/fedora-extras`.
 
 ### Installation
 
@@ -38,15 +40,19 @@ sudo dnf install fedy -y
 
 After installation, search for `Fedy` in the menu/overview or type `fedy` in the terminal.
 
+Start typing to search. `Ctrl+?` lists all keyboard shortcuts.
+
 ### Plugin structure
 
 Plugins can be placed under `~/.local/share/fedy/plugins/`, or the system plugins directory.
 
 Each plugin is a directory with the suffix `.plugin`, which consist of a JSON formatted metadata file. The metadata file contains information about the plugin and describes how `Fedy` should run the tasks.
 
-The plugins can run any command or scripts (`bash`, `python` etc.). In addtion to the system commands, `Fedy` provides an additional command, `run-as-root` to allow running commands (e.g.- `run-as-root touch /some/file/somewhere`) or scripts (e.g.- `run-as-root -s do-stuff.sh`) as root.
+The plugins can run any command or scripts (`bash`, `python` etc.). In addition to the system commands, `Fedy` provides an additional command, `run-as-root` to allow running commands (e.g. `run-as-root touch /some/file/somewhere`) or scripts (e.g. `run-as-root -s do-stuff.sh`) as root.
 
 Have a look at the existing plugins to know more about how to write plugins for `Fedy`.
+
+Run `make check` before opening a pull request. It validates the plugins, scripts and desktop file.
 
 ### Source code
 
