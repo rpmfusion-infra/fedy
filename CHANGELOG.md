@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Added
+- Aeri, Motty, Orca IDE and Grok Build CLI, installed from the `maltekiefer/fedora-extras` COPR.
 - Preferences (`Ctrl+,`) to choose the language and a light or dark style; by default both follow the system.
 - The window can be translated; German, French, Italian, Spanish, Portuguese, Russian and Simplified Chinese are included.
 
