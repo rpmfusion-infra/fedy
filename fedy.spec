@@ -9,6 +9,7 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  desktop-file-utils
+BuildRequires:  gettext
 BuildRequires:  libappstream-glib
 BuildRequires:  make
 
@@ -36,7 +37,6 @@ Requires: dnf-plugins-core
 Requires: hicolor-icon-theme
 Requires: gjs
 Requires: gtk3
-Requires: libnotify
 Requires: sed
 Requires: tar
 Requires: wget
@@ -68,6 +68,8 @@ desktop-file-validate \
 appstream-util validate-relax --nonet \
   %{buildroot}%{_datadir}/metainfo/%{name}.appdata.xml
 
+%find_lang %{name}
+
 %pre
 obsolete=/tmp/no-exists
 obsolete=$(echo %{obsolete_file} | base64 -d)
@@ -76,7 +78,7 @@ if [ -f ${obsolete} ] ; then
 fi || :
 
 
-%files
+%files -f %{name}.lang
 %license LICENSE
 %doc CREDITS README.md
 %{_bindir}/%{name}

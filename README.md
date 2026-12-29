@@ -84,6 +84,10 @@ A plugin is a directory ending in `.plugin` with a `metadata.json`, its scripts 
 
 The directories under [`plugins/`](plugins/) are working examples.
 
+## Translating
+
+The strings of the window live in [`po/`](po/). Copy `po/fedy.pot` to `po/<language>.po`, translate it and open a pull request. Plugin descriptions are not translated.
+
 ## Contributing
 
 Report bugs and request software in the [issue tracker](https://github.com/rpmfusion-infra/fedy/issues). Pull requests are welcome; run `make check` first.
