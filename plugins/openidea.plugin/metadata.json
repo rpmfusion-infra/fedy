@@ -1,0 +1,20 @@
+{
+	"icon": "openidea",
+	"label": "OpenIDEA",
+	"description": "IDE for running several coding agents in parallel",
+	"license": "Apache-2.0",
+	"category": "Development Tools",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query openidea"
+		}
+	}
+}

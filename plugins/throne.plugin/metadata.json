@@ -1,0 +1,20 @@
+{
+	"icon": "throne",
+	"label": "Throne",
+	"description": "Proxy configuration manager based on sing-box",
+	"license": "GPL-3.0-or-later",
+	"category": "Apps",
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query throne"
+		}
+	}
+}
