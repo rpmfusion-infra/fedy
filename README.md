@@ -39,6 +39,10 @@
 
 ## Installation
 
+Fedy runs on Fedora 43 and newer and on Enterprise Linux 9 and 10. It needs GTK4 and libadwaita 1.4 or newer.
+
+**No longer supported:** Enterprise Linux 8 (RHEL, AlmaLinux, Rocky Linux), which has neither. 5.9.0 is the last release for it.
+
 ```sh
 # RPM Fusion
 sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
