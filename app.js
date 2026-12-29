@@ -468,6 +468,8 @@ class Application {
     _renderPlugins() {
         let stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE });
 
+        this._stack = stack;
+
         stack.set_vexpand(true);
 
         this._panes = {};
@@ -759,9 +761,7 @@ class Application {
         // Restored for the commands of plugins
         this._systemLanguage = GLib.getenv("LANGUAGE");
 
-        if (LANGUAGES.some(([code]) => code === this._settings.language)) {
-            GLib.setenv("LANGUAGE", this._settings.language, true);
-        }
+        this._applyLanguage();
 
         const source = Gio.SettingsSchemaSource.get_default();
         const schema = source && source.lookup("org.gnome.desktop.interface", true);
@@ -772,6 +772,39 @@ class Application {
         }
 
         this._applyStyle();
+    }
+
+    _applyLanguage() {
+        if (LANGUAGES.some(([code]) => code === this._settings.language)) {
+            GLib.setenv("LANGUAGE", this._settings.language, true);
+        } else if (this._systemLanguage) {
+            GLib.setenv("LANGUAGE", this._systemLanguage, true);
+        } else {
+            GLib.unsetenv("LANGUAGE");
+        }
+
+        // Makes gettext read LANGUAGE again
+        imports.gettext.textdomain("fedy");
+    }
+
+    // Build a new window in the new language, keeping size, category and the open Preferences
+    _reloadUI() {
+        const old = this._window;
+        const [width, height] = old.get_size();
+        const category = this._stack.get_visible_child_name();
+
+        this._applyLanguage();
+        this._buildUI();
+
+        this._window.resize(width, height);
+
+        if (old.is_maximized) {
+            this._window.maximize();
+        }
+
+        this._stack.set_visible_child_name(category);
+        old.destroy();
+        this._showPreferences();
     }
 
     _saveSetting(key, value) {
@@ -817,8 +850,24 @@ class Application {
             combo.set_active_id(this._settings[key]);
             combo.connect("changed", () => {
                 this._saveSetting(key, combo.get_active_id());
-                this._applyStyle();
+
+                if (key === "style") {
+                    this._applyStyle();
+                    return;
+                }
+
+                // Not from inside the signal of a widget that goes away
+                GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                    dialog.destroy();
+                    this._reloadUI();
+                    return false;
+                });
             });
+
+            // A new window would lose the state of a running task
+            if (key === "language" && this._queue && this._queue.length) {
+                combo.set_sensitive(false);
+            }
 
             box.add(new Gtk.Label({ label: title, xalign: 0, hexpand: true }));
             box.add(combo);
@@ -833,10 +882,17 @@ class Application {
             row(_("Language"), "language", [["system", _("System Language")]].concat(LANGUAGES))
         ]));
 
-        const note = new Gtk.Label({ label: _("Restart Fedy to apply the language."), xalign: 0, wrap: true });
+        if (this._queue && this._queue.length) {
+            const note = new Gtk.Label({
+                label: _("The language can be changed when the running task has finished."),
+                xalign: 0,
+                wrap: true,
+                max_width_chars: 40
+            });
 
-        note.get_style_context().add_class("dim-label");
-        box.add(note);
+            note.get_style_context().add_class("dim-label");
+            box.add(note);
+        }
 
         dialog.get_content_area().set_border_width(0);
         dialog.get_content_area().add(box);

@@ -26,8 +26,8 @@ msgstr "Язык"
 msgid "System Language"
 msgstr "Язык системы"
 
-msgid "Restart Fedy to apply the language."
-msgstr "Перезапустите Fedy, чтобы сменить язык."
+msgid "The language can be changed when the running task has finished."
+msgstr "Язык можно сменить после завершения текущей задачи."
 
 msgid "Apps"
 msgstr "Приложения"
