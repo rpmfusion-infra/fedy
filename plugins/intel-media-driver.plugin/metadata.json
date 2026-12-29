@@ -4,6 +4,7 @@
 	"description": "Install Intel media driver for VAAPI",
 	"license": "Proprietary and MIT",
 	"category": "Drivers",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

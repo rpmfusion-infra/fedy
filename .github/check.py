@@ -25,6 +25,9 @@ for path in sorted(glob.glob('plugins/*.plugin/metadata.json')):
         for key in ('label', 'category', 'description', 'scripts'):
             if not data.get(key):
                 errors.append(f'{path}: "{key}" is missing')
+        arch = data.get('arch', ['x86_64'])
+        if not isinstance(arch, list) or not arch or set(arch) - {'x86_64', 'aarch64'}:
+            errors.append(f'{path}: "arch" must list x86_64 or aarch64')
         name = (data.get('category'), data.get('label'))
         if name in labels:
             errors.append(f'{path}: same label as {labels[name]}')

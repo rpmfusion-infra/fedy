@@ -5,6 +5,7 @@
 	"license": "Commercial with free 30 day trial",
 	"proprietary": true,
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

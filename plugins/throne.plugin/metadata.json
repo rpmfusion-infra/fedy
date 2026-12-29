@@ -4,6 +4,7 @@
 	"description": "Proxy configuration manager based on sing-box",
 	"license": "GPL-3.0-or-later",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

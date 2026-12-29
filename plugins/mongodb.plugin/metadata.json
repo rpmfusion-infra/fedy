@@ -4,6 +4,7 @@
 	"description": "MongoDB is a cross-platform document-oriented database program.",
 	"license": "SSPL v1.0",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

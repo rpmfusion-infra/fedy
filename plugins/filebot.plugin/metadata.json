@@ -5,6 +5,7 @@
 	"license": "Commercial",
 	"proprietary": true,
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

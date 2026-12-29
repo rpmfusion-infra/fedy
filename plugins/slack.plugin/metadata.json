@@ -4,6 +4,7 @@
 	"description": "Slack is a cloud-based set of team collaboration tools and services",
 	"license": "Proprietary",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

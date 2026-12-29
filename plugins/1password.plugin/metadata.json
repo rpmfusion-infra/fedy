@@ -4,6 +4,7 @@
 	"description": "Password manager and secure wallet",
 	"license": "Proprietary",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

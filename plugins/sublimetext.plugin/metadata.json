@@ -4,6 +4,7 @@
 	"description": "Sophisticated text editor for code, markup and prose.",
 	"license": "Proprietary",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

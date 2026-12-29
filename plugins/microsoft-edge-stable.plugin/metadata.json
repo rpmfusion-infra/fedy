@@ -4,6 +4,7 @@
 	"description": "The web browser from Microsoft",
 	"license": "Proprietary",
 	"category": "Browsers",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

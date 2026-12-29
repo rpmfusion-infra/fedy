@@ -4,6 +4,7 @@
 	"description": "A powerful knowledge base on top of a local folder of plain text Markdown files.",
 	"license": "Proprietary",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

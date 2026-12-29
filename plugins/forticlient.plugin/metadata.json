@@ -4,6 +4,7 @@
 	"description": "Endpoint Protection Suite from Fortinet",
 	"license": "Proprietary",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

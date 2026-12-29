@@ -4,6 +4,7 @@
 	"description": "Free multi-platform database tool for developers, SQL programmers, database administrators and analysts.",
 	"license": "Apache License 2.0",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

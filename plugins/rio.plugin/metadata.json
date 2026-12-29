@@ -4,6 +4,7 @@
 	"description": "Hardware-accelerated terminal emulator for Wayland",
 	"license": "MIT",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

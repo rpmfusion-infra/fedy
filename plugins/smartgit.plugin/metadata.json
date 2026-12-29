@@ -4,6 +4,7 @@
 	"description": "SmartGit is a Git client with support for GitHub Pull Requests+Comments, SVN and Mercurial.",
 	"license": "Proprietary",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

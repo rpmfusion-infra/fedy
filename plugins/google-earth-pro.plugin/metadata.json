@@ -4,6 +4,7 @@
 	"description": "Explore, search and discover the planet",
 	"license": "Multiple, see http://www.google.com/earth",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

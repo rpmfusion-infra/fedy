@@ -4,6 +4,7 @@
 - Gopeed, Kelivo, LocalSend, OpenIDEA, ServerBox, TeleDrive and Throne, installed from the `maltekiefer/fedora-extras` COPR.
 
 ### Changed
+- Programs that only run on x86 are no longer listed on ARM computers.
 - The window works down to 360 pixels wide, as on phones: the sidebar becomes a drop-down, and names and descriptions wrap instead of being cut off.
 
 ## 5.8.0 (2026-12-29)

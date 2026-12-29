@@ -4,6 +4,7 @@
 	"description": "xAI's coding agent for the terminal (grok)",
 	"license": "Apache-2.0",
 	"category": "Development Tools",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

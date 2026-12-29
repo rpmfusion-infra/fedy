@@ -4,6 +4,7 @@
 	"description": "Desktop client for Mattermost team chat",
 	"license": "Apache-2.0",
 	"category": "Apps",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
