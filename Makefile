@@ -36,6 +36,8 @@ uninstall:
 
 	rm -f $(DESTDIR)/usr/bin/fedy
 
+	rm -f $(DESTDIR)/usr/share/locale/*/LC_MESSAGES/fedy.mo
+
 	rm -f $(DESTDIR)/usr/share/applications/org.rpmfusion.fedy.desktop
 	rm -f $(DESTDIR)/usr/share/metainfo/fedy.appdata.xml
 

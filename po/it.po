@@ -5,6 +5,30 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "Preferences"
+msgstr "Preferenze"
+
+msgid "Style"
+msgstr "Stile"
+
+msgid "Follow System"
+msgstr "Come il sistema"
+
+msgid "Light"
+msgstr "Chiaro"
+
+msgid "Dark"
+msgstr "Scuro"
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "System Language"
+msgstr "Lingua del sistema"
+
+msgid "Restart Fedy to apply the language."
+msgstr "Riavvia Fedy per applicare la lingua."
+
 msgid "Apps"
 msgstr "Applicazioni"
 
@@ -15,7 +39,7 @@ msgid "Command Line"
 msgstr "Riga di comando"
 
 msgid "Development Tools"
-msgstr "Strumenti di sviluppo"
+msgstr "Sviluppo"
 
 msgid "Drivers"
 msgstr "Driver"

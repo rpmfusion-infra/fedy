@@ -18,6 +18,9 @@ const _ = imports.gettext.domain("fedy").gettext;
 const fill = (text, ...values) => text.replace(/%s/g, () => values.shift());
 
 const APP_NAME = "Fedy";
+// Own names, so each one is readable whatever the current language is
+const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
+                   ["es", "Español"], ["pt", "Português"], ["ru", "Русский"], ["zh_CN", "简体中文"]];
 const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 
 class Application {
@@ -52,8 +55,11 @@ class Application {
 
         this._renderPlugins();
 
-        this._window.set_default_size(900, 600);
-        this._window.set_size_request(800, -1);
+        // Leave room for panels and the title bar; no fixed minimum, so the window can be tiled
+        const display = Gdk.Display.get_default();
+        const area = (display.get_primary_monitor() || display.get_monitor(0)).get_workarea();
+
+        this._window.set_default_size(Math.min(900, area.width - 40), Math.min(640, area.height - 120));
         this._window.set_titlebar(this._headerbar);
         this._window.show_all();
 
@@ -74,6 +80,7 @@ class Application {
     }
 
     _onStartup() {
+        this._loadSettings();
         this._loadConfig();
         this._loadPlugins();
         this._buildUI();
@@ -191,6 +198,10 @@ class Application {
         let path = GLib.environ_getenv(envp, "PATH");
 
         envp = GLib.environ_setenv(envp, "PATH", currdir + "/bin:" + path, true);
+
+        // The chosen language is for Fedy, not for what the plugins run
+        envp = this._systemLanguage ? GLib.environ_setenv(envp, "LANGUAGE", this._systemLanguage, true)
+                                    : GLib.environ_unsetenv(envp, "LANGUAGE");
 
         let ok, pid;
 
@@ -629,8 +640,15 @@ class Application {
         about.connect("activate", () => this._showAbout());
         this.application.add_action(about);
 
+        let preferences = new Gio.SimpleAction({ name: "preferences" });
+
+        preferences.connect("activate", () => this._showPreferences());
+        this.application.add_action(preferences);
+        this.application.set_accels_for_action("app.preferences", ["<Primary>comma"]);
+
         let menu = new Gio.Menu();
 
+        menu.append(_("Preferences"), "app.preferences");
         menu.append(_("Keyboard Shortcuts"), "win.show-help-overlay");
         menu.append(fill(_("About %s"), APP_NAME), "app.about");
 
@@ -708,6 +726,7 @@ class Application {
             ["Escape", _("End the search")],
             ["<Alt>1...8", _("Switch to a category")],
             ["F10", _("Open the main menu")],
+            ["<Primary>comma", _("Preferences")],
             ["<Primary>question", _("Keyboard shortcuts")],
             ["<Primary>w <Primary>q", fill(_("Close %s"), APP_NAME)]
         ];
@@ -729,6 +748,100 @@ class Application {
             '</object></child></object></child></object></interface>', -1);
 
         return builder.get_object("shortcuts");
+    }
+
+    // Own file: the plugin configuration in the data directory is merged with the system one
+    _loadSettings() {
+        const saved = this._loadJSON(GLib.get_user_config_dir() + "/fedy/settings.json");
+
+        this._settings = Object.assign({ style: "system", language: "system" }, saved);
+
+        // Restored for the commands of plugins
+        this._systemLanguage = GLib.getenv("LANGUAGE");
+
+        if (LANGUAGES.some(([code]) => code === this._settings.language)) {
+            GLib.setenv("LANGUAGE", this._settings.language, true);
+        }
+
+        const source = Gio.SettingsSchemaSource.get_default();
+        const schema = source && source.lookup("org.gnome.desktop.interface", true);
+
+        if (schema && schema.has_key("color-scheme")) {
+            this._desktop = new Gio.Settings({ schema_id: "org.gnome.desktop.interface" });
+            this._desktop.connect("changed::color-scheme", () => this._applyStyle());
+        }
+
+        this._applyStyle();
+    }
+
+    _saveSetting(key, value) {
+        const dir = GLib.get_user_config_dir() + "/fedy";
+
+        this._settings[key] = value;
+
+        try {
+            GLib.mkdir_with_parents(dir, 0o700);
+            GLib.file_set_contents(dir + "/settings.json", JSON.stringify(this._settings));
+        } catch (e) {
+            print("Failed to save the settings: " + e.message);
+        }
+    }
+
+    // GTK 3 does not follow the desktop's dark style on its own
+    _applyStyle() {
+        const settings = Gtk.Settings.get_default();
+        const style = this._settings.style;
+        const systemDark = this._desktop && this._desktop.get_string("color-scheme") === "prefer-dark";
+
+        if (style === "system" && !systemDark) {
+            settings.reset_property("gtk-application-prefer-dark-theme");
+        } else {
+            settings.gtk_application_prefer_dark_theme = style !== "light";
+        }
+    }
+
+    _showPreferences() {
+        const dialog = new Gtk.Dialog({
+            use_header_bar: 1,
+            title: _("Preferences"),
+            transient_for: this._window,
+            modal: true,
+            default_width: 440
+        });
+
+        const row = (title, key, choices) => {
+            const box = new Gtk.Box({ spacing: 12 });
+            const combo = new Gtk.ComboBoxText();
+
+            choices.forEach(([id, text]) => combo.append(id, text));
+            combo.set_active_id(this._settings[key]);
+            combo.connect("changed", () => {
+                this._saveSetting(key, combo.get_active_id());
+                this._applyStyle();
+            });
+
+            box.add(new Gtk.Label({ label: title, xalign: 0, hexpand: true }));
+            box.add(combo);
+
+            return [box];
+        };
+
+        const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 12, margin: 18 });
+
+        box.add(this._boxedList([
+            row(_("Style"), "style", [["system", _("Follow System")], ["light", _("Light")], ["dark", _("Dark")]]),
+            row(_("Language"), "language", [["system", _("System Language")]].concat(LANGUAGES))
+        ]));
+
+        const note = new Gtk.Label({ label: _("Restart Fedy to apply the language."), xalign: 0, wrap: true });
+
+        note.get_style_context().add_class("dim-label");
+        box.add(note);
+
+        dialog.get_content_area().set_border_width(0);
+        dialog.get_content_area().add(box);
+        dialog.connect("response", d => d.destroy());
+        dialog.show_all();
     }
 
     // Version of the newest release in the installed changelog
@@ -755,7 +868,7 @@ class Application {
         });
 
         for (let [child, activate] of rows) {
-            let row = new Gtk.ListBoxRow();
+            let row = new Gtk.ListBoxRow({ activatable: !!activate });
 
             child.margin = 12;
             row.add(child);
@@ -763,7 +876,7 @@ class Application {
             list.add(row);
         }
 
-        list.connect("row-activated", (box, row) => row.activate_action());
+        list.connect("row-activated", (box, row) => row.activate_action && row.activate_action());
         frame.add(list);
 
         return frame;

@@ -5,6 +5,30 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "Preferences"
+msgstr "Einstellungen"
+
+msgid "Style"
+msgstr "Darstellung"
+
+msgid "Follow System"
+msgstr "Wie das System"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "System Language"
+msgstr "Systemsprache"
+
+msgid "Restart Fedy to apply the language."
+msgstr "Fedy neu starten, um die Sprache zu übernehmen."
+
 msgid "Apps"
 msgstr "Anwendungen"
 

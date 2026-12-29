@@ -5,6 +5,30 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "Preferences"
+msgstr "Параметры"
+
+msgid "Style"
+msgstr "Оформление"
+
+msgid "Follow System"
+msgstr "Как в системе"
+
+msgid "Light"
+msgstr "Светлое"
+
+msgid "Dark"
+msgstr "Тёмное"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "System Language"
+msgstr "Язык системы"
+
+msgid "Restart Fedy to apply the language."
+msgstr "Перезапустите Fedy, чтобы сменить язык."
+
 msgid "Apps"
 msgstr "Приложения"
 

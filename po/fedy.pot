@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fedy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:10+0100\n"
+"POT-Creation-Date: 2026-12-29 06:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app.js:164
+#: app.js:172
 msgid "Cancel"
 msgstr ""
 
-#: app.js:165
+#: app.js:173
 msgid "Continue"
 msgstr ""
 
-#: app.js:314
+#: app.js:326
 #, javascript-format
 msgid ""
 "The plugin %s is trying to run the command \n"
@@ -34,91 +34,123 @@ msgid ""
 "Run it anyway?"
 msgstr ""
 
-#: app.js:318
+#: app.js:330
 msgid "Run Anyway"
 msgstr ""
 
-#: app.js:375
+#: app.js:387
 msgid "Working…"
 msgstr ""
 
-#: app.js:391
+#: app.js:403
 msgid "Task Completed"
 msgstr ""
 
-#: app.js:391
+#: app.js:403
 msgid "Task Failed"
 msgstr ""
 
-#: app.js:393
+#: app.js:405
 #, javascript-format
 msgid "%s (%s) successfully completed."
 msgstr ""
 
-#: app.js:393
+#: app.js:405
 #, javascript-format
 msgid "%s (%s) failed."
 msgstr ""
 
-#: app.js:413
+#: app.js:425
 msgid "Finished!"
 msgstr ""
 
-#: app.js:415
+#: app.js:427
 msgid "Error!"
 msgstr ""
 
-#: app.js:632
+#: app.js:651 app.js:729 app.js:806
+msgid "Preferences"
+msgstr ""
+
+#: app.js:652
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: app.js:633 app.js:773
+#: app.js:653 app.js:888
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#: app.js:639
+#: app.js:659
 msgid "Main Menu"
 msgstr ""
 
-#: app.js:647 app.js:705
+#: app.js:667 app.js:725
 msgid "Search"
 msgstr ""
 
-#: app.js:706
+#: app.js:726
 msgid "End the search"
 msgstr ""
 
-#: app.js:707
+#: app.js:727
 msgid "Switch to a category"
 msgstr ""
 
-#: app.js:708
+#: app.js:728
 msgid "Open the main menu"
 msgstr ""
 
-#: app.js:709
+#: app.js:730
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: app.js:710
+#: app.js:731
 #, javascript-format
 msgid "Close %s"
 msgstr ""
 
-#: app.js:726
+#: app.js:747
 msgid "General"
 msgstr ""
 
-#: app.js:810
+#: app.js:832
+msgid "Style"
+msgstr ""
+
+#: app.js:832
+msgid "Follow System"
+msgstr ""
+
+#: app.js:832
+msgid "Light"
+msgstr ""
+
+#: app.js:832
+msgid "Dark"
+msgstr ""
+
+#: app.js:833
+msgid "Language"
+msgstr ""
+
+#: app.js:833
+msgid "System Language"
+msgstr ""
+
+#: app.js:836
+msgid "Restart Fedy to apply the language."
+msgstr ""
+
+#: app.js:925
 msgid "Full Changelog"
 msgstr ""
 
-#: app.js:811
+#: app.js:926
 msgid "Report an Issue"
 msgstr ""
 
-#: app.js:812
+#: app.js:927
 msgid "Contributors"
 msgstr ""
 

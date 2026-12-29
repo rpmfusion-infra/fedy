@@ -5,6 +5,30 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "Preferences"
+msgstr "首选项"
+
+msgid "Style"
+msgstr "外观"
+
+msgid "Follow System"
+msgstr "跟随系统"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "System Language"
+msgstr "系统语言"
+
+msgid "Restart Fedy to apply the language."
+msgstr "重新启动 Fedy 以应用语言。"
+
 msgid "Apps"
 msgstr "应用"
 
