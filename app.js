@@ -1091,6 +1091,27 @@ class Application {
         }
 
         this._extendObject(this._plugins, system, user);
+        this._dropForeignPlugins();
+    }
+
+    // Plugins without "arch" are offered on every processor
+    _dropForeignPlugins() {
+        const [, output] = GLib.spawn_command_line_sync("uname -m");
+        const machine = ByteArray.toString(output).trim();
+
+        for (let category in this._plugins) {
+            for (let name of Object.keys(this._plugins[category])) {
+                const arch = this._plugins[category][name].arch;
+
+                if (Array.isArray(arch) && arch.indexOf(machine) < 0) {
+                    delete this._plugins[category][name];
+                }
+            }
+
+            if (!Object.keys(this._plugins[category]).length) {
+                delete this._plugins[category];
+            }
+        }
     }
 
     _loadConfig() {

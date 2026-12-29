@@ -79,6 +79,7 @@ A plugin is a directory ending in `.plugin` with a `metadata.json`, its scripts 
 ```
 
 - `status` exits with 0 when the software is installed.
+- `arch` is optional, for example `["x86_64"]`. Without it the plugin is offered on every processor.
 - Commands run without a shell, so pipes and `&&` belong in a script.
 - `run-as-root` runs a command, or with `-s` a script, as root.
 
