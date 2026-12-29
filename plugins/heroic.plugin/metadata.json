@@ -1,0 +1,21 @@
+{
+	"icon": "heroic",
+	"label": "Heroic Games Launcher",
+	"description": "Launcher for Epic, GOG and Amazon games",
+	"license": "GPL-3.0-only",
+	"category": "Apps",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query heroic"
+		}
+	}
+}

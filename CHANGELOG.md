@@ -2,6 +2,7 @@
 
 ### Added
 - VSCodium and Beekeeper Studio, installed from their own package repositories.
+- Anytype, Bruno, Cherry Studio, Clash Verge, draw.io, Ferdium, Heroic Games Launcher, Pear Desktop and Super Productivity, installed from the `maltekiefer/fedora-extras` COPR.
 
 ## 6.1.0 (2026-12-29)
 

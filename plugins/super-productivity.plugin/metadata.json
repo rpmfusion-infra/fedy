@@ -1,0 +1,21 @@
+{
+	"icon": "super-productivity",
+	"label": "Super Productivity",
+	"description": "To-do list and time tracker",
+	"license": "MIT",
+	"category": "Apps",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query super-productivity"
+		}
+	}
+}
