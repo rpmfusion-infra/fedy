@@ -15,6 +15,7 @@ const FedyCli = imports.cli.FedyCli;
 const ByteArray = imports.byteArray;
 
 const APP_NAME = "Fedy";
+const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 
 const Application = new Lang.Class({
     Name: APP_NAME,
@@ -658,6 +659,16 @@ const Application = new Lang.Class({
 
         this._headerbar.pack_end(searchbutton);
 
+        let aboutbutton = new Gtk.Button({
+            image: Gtk.Image.new_from_icon_name("help-about-symbolic", Gtk.IconSize.BUTTON),
+            always_show_image: true,
+            tooltip_text: "About " + APP_NAME
+        });
+
+        aboutbutton.connect("clicked", () => this._showAbout());
+
+        this._headerbar.pack_end(aboutbutton);
+
         if (typeof switcher === "string") {
             this._headerbar.set_title(switcher);
         } else {
@@ -670,6 +681,80 @@ const Application = new Lang.Class({
         vbox.add(stack);
 
         this._window.add(vbox);
+    },
+
+    // Version and changes of the newest release in the installed changelog
+    _latestRelease: function() {
+        let text = "";
+
+        try {
+            let [, contents] = GLib.file_get_contents(GLib.get_current_dir() + "/CHANGELOG.md");
+
+            text = ByteArray.toString(contents);
+        } catch (e) {
+            print("Failed to read the changelog: " + e.message);
+        }
+
+        let match = text.match(/^## (\d\S*).*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+
+        if (match === null) {
+            return { version: "", changes: "" };
+        }
+
+        let changes = match[2].trim()
+            .replace(/^#+ /gm, "")
+            .replace(/^- /gm, "\u2022 ")
+            .replace(/`/g, "");
+
+        return { version: match[1], changes: changes };
+    },
+
+    _showAbout: function() {
+        let release = this._latestRelease();
+
+        let dialog = new Gtk.Dialog({
+            title: "About " + APP_NAME,
+            transient_for: this._window,
+            modal: true,
+            default_width: 500,
+            default_height: 400
+        });
+
+        let box = dialog.get_content_area();
+
+        box.set_border_width(12);
+        box.set_spacing(12);
+
+        let name = new Gtk.Label({ halign: Gtk.Align.START });
+
+        name.set_markup("<b>" + APP_NAME + " " + GLib.markup_escape_text(release.version, -1) + "</b>");
+        box.add(name);
+
+        if (release.changes) {
+            box.add(new Gtk.Label({ label: "What's new", halign: Gtk.Align.START }));
+
+            let changes = new Gtk.Label({ label: release.changes, wrap: true, xalign: 0, yalign: 0 });
+            let scroll = new Gtk.ScrolledWindow({ expand: true, shadow_type: Gtk.ShadowType.IN });
+
+            changes.set_margin_start(6);
+            changes.set_margin_top(6);
+            scroll.add(changes);
+            box.add(scroll);
+        }
+
+        let links = new Gtk.Box({ spacing: 6 });
+
+        for (let [label, path] of [["Full changelog", "/blob/master/CHANGELOG.md"],
+                                   ["Report a problem", "/issues"],
+                                   ["Contributors", "/graphs/contributors"]]) {
+            links.add(new Gtk.LinkButton({ label: label, uri: PROJECT_URL + path }));
+        }
+
+        box.add(links);
+
+        dialog.add_button("Close", Gtk.ResponseType.CLOSE);
+        dialog.connect("response", d => d.destroy());
+        dialog.show_all();
     },
 
     _loadPluginsFromDir: function(plugindir) {
