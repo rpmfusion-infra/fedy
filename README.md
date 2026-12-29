@@ -1,12 +1,41 @@
-# Fedy
+<div align="center">
+  <img src="fedy.svg" width="96" alt="">
+  <h1>Fedy</h1>
+  <p>Install the codecs, drivers and applications Fedora does not ship, with a few clicks.</p>
 
-Install the codecs, drivers and applications Fedora does not ship, with a few clicks.
+  <a href="https://github.com/rpmfusion-infra/fedy/releases/latest"><img src="https://img.shields.io/github/v/release/rpmfusion-infra/fedy" alt="Latest release"></a>
+  <a href="https://github.com/rpmfusion-infra/fedy/actions/workflows/ci.yml"><img src="https://github.com/rpmfusion-infra/fedy/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/"><img src="https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/status_image/last_build.png" alt="COPR build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-green" alt="License: GPL 3"></a>
 
-[![Copr build status](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/kwizart/fedy/package/fedy/)
-[![CI](https://github.com/rpmfusion-infra/fedy/actions/workflows/ci.yml/badge.svg)](https://github.com/rpmfusion-infra/fedy/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-GPLv3-green)](LICENSE)
+  <p>
+    <a href="#installation">Installation</a> ·
+    <a href="#usage">Usage</a> ·
+    <a href="#writing-a-plugin">Writing a plugin</a> ·
+    <a href="#contributing">Contributing</a>
+  </p>
 
-![The Fedy window with its categories and a list of applications](fedy-screenshot-0.png)
+  <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with its categories and a list of applications">
+</div>
+
+## Features
+
+- One list of software, each entry with a button to install or remove it.
+- Search by name and description, keyboard shortcuts for the whole window.
+- Asks before a plugin runs a command that looks destructive.
+- Steps that need root ask for your password through polkit.
+- Your own plugins work next to the included ones.
+
+| Category | For example |
+|----------|-------------|
+| Apps | password managers, chat, VPN and media |
+| Browsers | Brave, LibreWolf, Tor Browser, Vivaldi |
+| Command Line | Nushell, Yazi, Neomutt and cloud tools |
+| Development Tools | editors, IDEs, SDKs and toolchains |
+| Drivers | printers, Wi-Fi and other hardware |
+| Themes | GTK and icon themes |
+| Tweaks | system settings |
+| Utilities | codecs, fonts, archive formats and encryption |
 
 ## Installation
 
@@ -24,18 +53,7 @@ This page is the only source of installation instructions. Do not follow others.
 
 ## Usage
 
-Start Fedy from the application overview, or run `fedy` in a terminal. Each entry has a button to install or remove it. Start typing to search; `Ctrl+?` lists the keyboard shortcuts.
-
-| Category | For example |
-|----------|-------------|
-| Apps | password managers, chat, VPN and media |
-| Browsers | Brave, LibreWolf, Tor Browser, Vivaldi |
-| Command Line | Nushell, Yazi, Neomutt and cloud tools |
-| Development Tools | editors, IDEs, SDKs and toolchains |
-| Drivers | printers, Wi-Fi and other hardware |
-| Themes | GTK and icon themes |
-| Tweaks | system settings |
-| Utilities | codecs, fonts, archive formats and encryption |
+Start Fedy from the application overview, or run `fedy` in a terminal. Start typing to search; `Ctrl+?` lists the keyboard shortcuts.
 
 ## Third party software
 
