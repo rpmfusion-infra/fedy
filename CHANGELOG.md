@@ -4,6 +4,7 @@
 - Keyboard shortcuts as usual in GNOME (search, type to search, category switching, menu, close) and a window listing them.
 - "About Fedy" in a new main menu shows the version, the latest changes and links to the project.
 - Mattermost, installed from the `maltekiefer/fedora-extras` COPR.
+- VeraCrypt, installed from the `maltekiefer/fedora-extras` COPR.
 
 ### Changed
 - Browsers and command line tools have their own categories, `Browsers` and `Command Line`, instead of `Apps`.
