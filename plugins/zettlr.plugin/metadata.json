@@ -1,0 +1,22 @@
+{
+	"icon": "zettlr",
+	"label": "Zettlr",
+	"description": "Markdown editor for academic writing",
+	"license": "GPL-3.0-only",
+	"category": "Office",
+	"distro": ["fedora"],
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query zettlr"
+		}
+	}
+}

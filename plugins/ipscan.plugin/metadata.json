@@ -1,0 +1,22 @@
+{
+	"icon": "ipscan",
+	"label": "Angry IP Scanner",
+	"description": "Fast network scanner for addresses and ports",
+	"license": "GPL-2.0-or-later",
+	"category": "Utilities",
+	"distro": ["fedora"],
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query ipscan"
+		}
+	}
+}

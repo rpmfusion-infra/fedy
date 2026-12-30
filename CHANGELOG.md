@@ -1,5 +1,8 @@
 ## Unreleased
 
+#### Added
+- AppFlowy, Delta Chat, FlClash, Goose, Angry IP Scanner, Nuclear, Sniffnet and Zettlr, from the fedora-extras COPR.
+
 #### Changed
 - The code is split into ES modules under `src/`, with desktop files and icons under `data/`.
 - The window, Preferences and the shortcuts are Blueprint files. Building needs `blueprint-compiler`; to run from a checkout, run `make` first.

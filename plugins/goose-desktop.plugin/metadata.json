@@ -1,0 +1,22 @@
+{
+	"icon": "goose-desktop",
+	"label": "Goose",
+	"description": "Desktop app of the goose AI agent",
+	"license": "Apache-2.0",
+	"category": "AI",
+	"distro": ["fedora"],
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query goose-desktop"
+		}
+	}
+}

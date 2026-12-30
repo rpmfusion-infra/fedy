@@ -1,0 +1,22 @@
+{
+	"icon": "sniffnet",
+	"label": "Sniffnet",
+	"description": "Network traffic monitor. Adds you to the sniffnet group, which may capture network traffic; log in again afterwards.",
+	"license": "MIT OR Apache-2.0",
+	"category": "Security",
+	"distro": ["fedora"],
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query sniffnet"
+		}
+	}
+}
