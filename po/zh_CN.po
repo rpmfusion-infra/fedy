@@ -226,3 +226,18 @@ msgstr "请保存到本机之外，以便重装系统后使用"
 
 msgid "No Results Found"
 msgstr "未找到结果"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "System"
+msgstr "系统"
+
+msgid "No Programs Installed"
+msgstr "没有已安装的程序"
+
+msgid "Checking…"
+msgstr "正在检查…"
+
+msgid "License: %s"
+msgstr "许可证：%s"

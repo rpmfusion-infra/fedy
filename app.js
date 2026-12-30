@@ -24,6 +24,29 @@ const APP_NAME = "Fedy";
 const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
                    ["es", "Español"], ["pt", "Português"], ["ru", "Русский"], ["zh_CN", "简体中文"]];
 const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
+// Sidebar: the entry for installed programs, the categories that change the system, and the icons
+const INSTALLED = "Installed";
+const SYSTEM = ["Drivers", "Themes", "Tweaks"];
+const ICONS = {
+    "Installed": "object-select-symbolic",
+    "AI": "starred-symbolic",
+    "Browsers": "web-browser-symbolic",
+    "Command Line": "system-run-symbolic",
+    "Communication": "chat-message-new-symbolic",
+    "Development Tools": "applications-engineering-symbolic",
+    "Drivers": "application-x-firmware-symbolic",
+    "File Sharing": "folder-publicshare-symbolic",
+    "Games": "applications-games-symbolic",
+    "IDEs and Editors": "document-edit-symbolic",
+    "Multimedia": "applications-multimedia-symbolic",
+    "Office": "x-office-document-symbolic",
+    "Remote Access": "preferences-desktop-remote-desktop-symbolic",
+    "Security": "security-high-symbolic",
+    "Terminals": "utilities-terminal-symbolic",
+    "Themes": "preferences-desktop-appearance-symbolic",
+    "Tweaks": "preferences-other-symbolic",
+    "Utilities": "applications-utilities-symbolic"
+};
 
 class Application {
     constructor() {
@@ -369,7 +392,11 @@ class Application {
     }
 
     _setButtonState(button, plugin) {
+        this._checking++;
         this._getPluginStatus(plugin, (action, status) => {
+            this._checking--;
+            // Only programs: an applied tweak is not installed
+            plugin.installed = status === 0 && plugin.scripts.exec.label === "Install";
             const icons = { Install: "folder-download-symbolic", Remove: "user-trash-symbolic",
                             Revert: "edit-undo-symbolic", Cleanup: "edit-clear-symbolic" };
 
@@ -382,6 +409,7 @@ class Application {
             }
 
             button.set_sensitive(!!action.command);
+            this._statusChanged();
         });
     }
 
@@ -486,6 +514,8 @@ class Application {
                                    .indexOf(searchentry.get_text().toLowerCase()) > -1;
 
         this._rows = new Map(); // by plugin folder name, for export and import
+        this._checking = this._checking || 0; // status commands still running
+        this._statusChanged = () => {};
 
         const setvisible = (plugin, row) => {
             this._runPluginCommand(plugin, plugin.scripts.show.command, (pid, status) => {
@@ -508,7 +538,8 @@ class Application {
                 const license = (Array.isArray(plugin.license) ? plugin.license.join(", ") : plugin.license) || "";
                 const row = new Adw.ActionRow({
                     title: GLib.markup_escape_text(plugin.label, -1),
-                    subtitle: GLib.markup_escape_text(plugin.description + (license ? "\n" + license : ""), -1)
+                    subtitle: GLib.markup_escape_text(plugin.description, -1),
+                    tooltip_text: license ? fill(_("License: %s"), license) : null
                 });
                 const image = new Gtk.Image();
 
@@ -543,8 +574,6 @@ class Application {
                 rows.push(row);
             }
 
-            list.set_filter_func(matches);
-
             // While searching, the box moves to the result page and shows its heading
             const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
             const heading = new Gtk.Label({ label: _(category), xalign: 0, visible: false });
@@ -568,7 +597,7 @@ class Application {
                              category, _(category));
         }
 
-        // Results of all categories, one below the other
+        // Search results and installed programs of all categories, one below the other
         const results = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
         const nothing = new Gtk.Label({ label: _("No Results Found"), margin_top: 24 });
 
@@ -624,16 +653,22 @@ class Application {
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
 
         const sidebar = new Gtk.ListBox();
-        let searching = false;
-        const selected = () => categories[sidebar.get_selected_row().get_index()];
-        const search = () => {
-            const active = searchentry.get_text() !== "";
+        // Sidebar order: what is installed, the programs, then what changes the system
+        const entries = [INSTALLED, ...categories.filter(c => !SYSTEM.includes(c)),
+                         ...categories.filter(c => SYSTEM.includes(c))];
+        let merged = false; // the categories share one page
+        const selected = () => entries[sidebar.get_selected_row().get_index()];
+        const shows = row => matches(row) &&
+            (searchentry.get_text() !== "" || selected() !== INSTALLED || row.plugin.installed);
+        const update = () => {
+            const searching = searchentry.get_text() !== "";
+            const merge = searching || selected() === INSTALLED;
 
-            if (active !== searching) {
-                searching = active;
+            if (merge !== merged) {
+                merged = merge;
 
                 for (const { box, heading, clamp } of sections) {
-                    if (active) {
+                    if (merge) {
                         clamp.set_child(null);
                         results.append(box);
                     } else {
@@ -642,35 +677,64 @@ class Application {
                         box.set_visible(true);
                     }
 
-                    heading.set_visible(active);
+                    heading.set_visible(merge);
                 }
             }
 
             sections.forEach(({ list }) => list.invalidate_filter());
 
-            if (active) {
-                sections.forEach(({ rows, box }) => box.set_visible(rows.some(row => row.visible && matches(row))));
+            if (merge) {
+                sections.forEach(({ rows, box }) => box.set_visible(rows.some(row => row.visible && shows(row))));
                 nothing.set_visible(!sections.some(({ box }) => box.visible));
+                nothing.set_label(searching ? _("No Results Found")
+                                  : this._checking ? _("Checking…") : _("No Programs Installed"));
+            }
+
+            stack.set_visible_child_name(merge ? "search" : selected());
+            contentTitle.set_title(searching ? _("Search") : _(selected()));
+        };
+        const search = () => {
+            if (searchentry.get_text() !== "") {
                 split.set_show_content(true);
             }
 
-            stack.set_visible_child_name(active ? "search" : selected());
-            contentTitle.set_title(active ? _("Search") : _(selected()));
+            update();
         };
         // Choosing a category ends the search
         const endSearch = () => {
             searchbar.set_search_mode(false);
             searchentry.set_text("");
-            search();
+            update();
         };
 
         searchentry.connect("search-changed", search);
 
         sidebar.add_css_class("navigation-sidebar");
-        categories.forEach(category => sidebar.append(
-            new Gtk.Label({ label: _(category), xalign: 0, margin_top: 8, margin_bottom: 8 })));
 
-        const contentTitle = new Adw.WindowTitle({ title: categories.length ? _(categories[0]) : APP_NAME });
+        for (const name of entries) {
+            const box = new Gtk.Box({ spacing: 12, margin_top: 8, margin_bottom: 8 });
+
+            box.append(new Gtk.Image({ icon_name: ICONS[name] || "view-grid-symbolic" }));
+            box.append(new Gtk.Label({ label: _(name), xalign: 0 }));
+            sidebar.append(box);
+        }
+
+        sidebar.set_header_func((row, before) => {
+            const group = r => r.get_index() === 0 ? null : SYSTEM.includes(entries[r.get_index()]) ? _("System") : _("Apps");
+
+            if (group(row) && (!before || group(before) !== group(row))) {
+                const header = new Gtk.Label({ label: group(row), xalign: 0, margin_start: 12,
+                                               margin_top: 12, margin_bottom: 6 });
+
+                header.add_css_class("heading");
+                header.add_css_class("dim-label");
+                row.set_header(header);
+            } else {
+                row.set_header(null);
+            }
+        });
+
+        const contentTitle = new Adw.WindowTitle({ title: APP_NAME });
 
         const sidebarHeader = new Adw.HeaderBar({ title_widget: new Adw.WindowTitle({ title: APP_NAME }) });
 
@@ -711,11 +775,18 @@ class Application {
         });
         sidebar.connect("row-selected", (box, row) => {
             if (row) {
-                stack.set_visible_child_name(categories[row.get_index()]);
-                contentTitle.set_title(_(categories[row.get_index()]));
+                update();
             }
         });
-        sidebar.select_row(sidebar.get_row_at_index(0));
+        // Fedy opens on the first category, Installed is one step up
+        sidebar.select_row(sidebar.get_row_at_index(entries.length > 1 ? 1 : 0));
+        // The filter asks the sidebar what is selected, so it comes after the selection
+        sections.forEach(({ list }) => list.set_filter_func(shows));
+        this._statusChanged = () => {
+            if (merged) {
+                update();
+            }
+        };
 
         // Narrow windows show the categories and the list one at a time
         const breakpoint = new Adw.Breakpoint({ condition: Adw.BreakpointCondition.parse("max-width: 600px") });
@@ -725,7 +796,7 @@ class Application {
         this._window.set_content(split);
 
         this._selectCategory = name => {
-            const row = sidebar.get_row_at_index(categories.indexOf(name));
+            const row = sidebar.get_row_at_index(entries.indexOf(name));
 
             sidebar.select_row(row);
             endSearch();
@@ -735,7 +806,7 @@ class Application {
 
         this._selectedCategory = selected;
 
-        this._setShortcuts({ searchbar, searchentry, searchbutton, menubutton, categories });
+        this._setShortcuts({ searchbar, searchentry, searchbutton, menubutton, categories: entries });
     }
 
     _setShortcuts({ searchbar, searchentry, searchbutton, menubutton, categories }) {

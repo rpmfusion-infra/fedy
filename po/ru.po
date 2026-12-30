@@ -226,3 +226,18 @@ msgstr "Храните его вне этого компьютера, чтобы
 
 msgid "No Results Found"
 msgstr "Ничего не найдено"
+
+msgid "Installed"
+msgstr "Установленные"
+
+msgid "System"
+msgstr "Система"
+
+msgid "No Programs Installed"
+msgstr "Нет установленных программ"
+
+msgid "Checking…"
+msgstr "Проверка…"
+
+msgid "License: %s"
+msgstr "Лицензия: %s"

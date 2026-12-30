@@ -226,3 +226,18 @@ msgstr "Salvalo fuori da questo computer per usarlo dopo una reinstallazione"
 
 msgid "No Results Found"
 msgstr "Nessun risultato"
+
+msgid "Installed"
+msgstr "Installati"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "No Programs Installed"
+msgstr "Nessun programma installato"
+
+msgid "Checking…"
+msgstr "Controllo in corso…"
+
+msgid "License: %s"
+msgstr "Licenza: %s"
