@@ -4,6 +4,7 @@
 	"description": "Official ProtonVPN metapackage that installs the Proton VPN app",
 	"license": "GPL3",
 	"category": "Security",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

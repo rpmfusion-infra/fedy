@@ -4,6 +4,7 @@
 	"description": "Desktop client for MQTT",
 	"license": "Apache-2.0",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

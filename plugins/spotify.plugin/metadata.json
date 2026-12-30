@@ -1,7 +1,7 @@
 {
 	"icon": "spotify-client",
 	"label": "Spotify",
-	"description": "Spotify is a digital music service that gives you access to millions of songs.",
+	"description": "Music streaming. Installs a builder: start 'lpf spotify-client' from the applications to build Spotify.",
 	"license": "Proprietary",
 	"category": "Multimedia",
 	"arch": ["x86_64"],
@@ -14,6 +14,6 @@
 			"label": "Remove",
 			"command": "run-as-root dnf -y remove spotify-client lpf-spotify-client"
 		},
-		"status": { "command": "rpm --quiet --query spotify-client" }
+		"status": { "command": "rpm --quiet --query lpf-spotify-client" }
 	}
 }

@@ -1,6 +1,4 @@
 #!/bin/bash
 
-if [ -f "/etc/yum.repos.d/azurecli.repo" ]; then
-  dnf -y remove azure-cli
-  rm -f /etc/yum.repos.d/azurecli.repo
-fi
+dnf -y remove azure-cli || exit 1
+rm -f /etc/yum.repos.d/azurecli.repo

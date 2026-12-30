@@ -4,6 +4,7 @@
 	"description": "Create and mount encrypted volumes",
 	"license": "Apache-2.0 AND TrueCrypt-3.0",
 	"category": "Security",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

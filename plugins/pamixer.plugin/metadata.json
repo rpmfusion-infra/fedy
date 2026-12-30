@@ -4,6 +4,7 @@
 	"description": "Pulseaudio command line mixer",
 	"license": "GPLv3",
 	"category": "Command Line",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

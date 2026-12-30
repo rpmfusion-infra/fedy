@@ -4,6 +4,7 @@
 	"description": "Switch configurations of AI coding tools",
 	"license": "MIT",
 	"category": "AI",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

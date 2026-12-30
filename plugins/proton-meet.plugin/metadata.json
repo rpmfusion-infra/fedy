@@ -4,6 +4,7 @@
 	"description": "End-to-end encrypted video conferencing from Proton",
 	"license": "GPL-3.0-or-later",
 	"category": "Communication",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

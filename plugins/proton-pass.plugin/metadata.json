@@ -4,6 +4,7 @@
 	"description": "End-to-end encrypted password manager from Proton",
 	"license": "GPL-3.0-or-later",
 	"category": "Security",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

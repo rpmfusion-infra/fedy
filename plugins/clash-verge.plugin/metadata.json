@@ -4,6 +4,7 @@
 	"description": "Graphical proxy client based on Mihomo",
 	"license": "GPL-3.0-only",
 	"category": "Security",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
