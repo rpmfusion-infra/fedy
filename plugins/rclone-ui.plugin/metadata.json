@@ -1,0 +1,19 @@
+{
+	"icon": "rclone-ui",
+	"label": "Rclone UI",
+	"description": "Graphical interface for rclone",
+	"license": "Apache-2.0",
+	"category": "File Sharing",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query rclone-ui" }
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"icon": "ente-auth",
+	"label": "Ente Auth",
+	"description": "End-to-end encrypted two-factor codes",
+	"license": "AGPL-3.0-only",
+	"category": "Security",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query ente-auth" }
+	}
+}
