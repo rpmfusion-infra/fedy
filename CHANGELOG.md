@@ -5,7 +5,6 @@
 - Downloads are fetched anew instead of resuming an old file; Firefox Developer Edition no longer takes over `/opt/firefox`.
 - Removing gives back what installing replaced: the SELinux mode, the Intel media driver, the Arduino desktop entries, and it no longer removes an NVIDIA driver it did not install.
 - Cleanup deletes only files, not folders or links with a matching name.
-- Docker, MongoDB and Temurin use the right repositories on Enterprise Linux.
 - Disable mouse acceleration and Touchpad tap set options the libinput driver reads.
 - Spotify, both long term kernels, the Eclipse icon, the NVIDIA legacy descriptions and the x86_64-only programs behave as described.
 
