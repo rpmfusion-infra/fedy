@@ -4,8 +4,8 @@
 	"description": "GTK and icon themes from the Numix Project.",
 	"license": "GPLv3",
 	"category": "Themes",
-	"show": { "command": "sh show.sh" },
 	"scripts": {
+		"show": { "command": "sh show.sh" },
 		"exec": {
 			"label": "Install",
 			"command": "run-as-root -s install.sh"

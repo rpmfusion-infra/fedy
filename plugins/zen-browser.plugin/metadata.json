@@ -4,6 +4,7 @@
 	"description": "Firefox based browser with vertical tabs and workspaces",
 	"license": "MPL-2.0",
 	"category": "Browsers",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

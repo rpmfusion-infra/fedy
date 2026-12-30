@@ -4,6 +4,7 @@
 	"description": "Use a private Telegram channel as cloud drive",
 	"license": "Apache-2.0",
 	"category": "File Sharing",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

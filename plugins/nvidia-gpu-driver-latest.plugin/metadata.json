@@ -4,6 +4,7 @@
 	"description": "Switch to rpmfusion-nonfree-nvidia-driver-rawhide ",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

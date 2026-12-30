@@ -4,6 +4,7 @@
 	"description": "YouTube Music desktop client with plugins",
 	"license": "MIT",
 	"category": "Multimedia",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -90,12 +90,11 @@ var FedyCli = class FedyCli {
 
         let status = 0;
         const loop = GLib.MainLoop.new(null, false);
-        let promiseOfReports = (FedyOption.LIST.in(options)) ?
-            this._promiseOfCategoryReports(options) :
+        const promiseOfReports = (FedyOption.LIST.in(options)) ?
+            Promise.all(this._promiseOfCategoryReports(options)) :
             this._promiseOfActionReports(options);
 
-        Promise
-            .all(promiseOfReports)
+        promiseOfReports
             .then(reports => {
                 this._printReports(reports);
                 // a failed action reports with a cross or, on an exception, not at all
@@ -154,10 +153,11 @@ var FedyCli = class FedyCli {
 
     _promiseOfActionReports(options) {
         const forced = FedyOption.FORCE.in(options);
-        return FedyOptions
-            .filter(option => option.in(options) && option.isAction)
+        return [FedyOption.STATUS, FedyOption.REMOVE, FedyOption.ADD]
+            .filter(option => option.in(options))
             .flatMap(option => this._pluginActions(options, option, forced))
-            .map(pluginActions => this._promiseOfActionReport(pluginActions));
+            .reduce((previous, action) => previous.then(reports =>
+                this._promiseOfActionReport(action).then(report => reports.concat(report))), Promise.resolve([]));
     }
 
     _pluginActions(options, option, forced) {
@@ -213,7 +213,8 @@ var FedyCli = class FedyCli {
         } else if (pluginStatus.isMalicious && !pluginAction.forced) {
             report = `✗ ${reportPrefix} aborted: the plugin is trying to ` +
                 `run the command '${pluginStatus.maliciousPart}' ` +
-                `which might ${pluginStatus.maliciousDescription}. Use -f option to force the execution.`;
+                `which might ${pluginStatus.maliciousDescription}. To run it anyway: fedy ${FedyOption.REMOVE.match(pluginAction.option.name) ? "remove" : "install"} ` +
+                `--force ${pluginAction.plugin.name}`;
         } else if (commandStatusCode === 0) {
             report = `✓ ${reportPrefix} (${pluginStatus.action.label}) successfully completed`;
         } else {

@@ -4,6 +4,7 @@
 	"description": "VeraCrypt for the terminal, instead of the graphical version",
 	"license": "Apache-2.0 AND TrueCrypt-3.0",
 	"category": "Security",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
