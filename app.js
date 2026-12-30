@@ -290,7 +290,7 @@ class Application {
             }
         }
 
-        parts = parts.map(p => p.trim()).filter((p, i, s) => {
+        parts = parts.map(p => p.trim().replace(/^((sudo|pkexec|run-as-root)\s+(-\S+\s+)*)+/, "")).filter((p, i, s) => {
             return /^[^#]/.test(p) && p.length > 1 && s.indexOf(p) === i;
         });
 
