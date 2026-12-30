@@ -7,6 +7,7 @@
 ### Changed
 - The large categories are split: AI, Communication, File Sharing, Games, IDEs and Editors, Multimedia, Office, Remote Access, Security and Terminals.
 - Categories are sorted by their translated name. Ctrl+Page Up and Ctrl+Page Down switch to the previous or next category.
+- The window opens 720 pixels high, limited by the screen, to show all categories.
 
 ## 6.1.0 (2026-12-29)
 
