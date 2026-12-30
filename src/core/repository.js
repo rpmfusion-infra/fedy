@@ -1,4 +1,6 @@
-var PluginStatus = class PluginStatus {
+
+
+export class PluginStatus {
     constructor(code, action, isMalicious, maliciousPart, maliciousDescription) {
         this.code = code;
         this.action = action;
@@ -12,7 +14,7 @@ var PluginStatus = class PluginStatus {
     }
 };
 
-var Plugin = class Plugin {
+export class Plugin {
     constructor(name, plugin) {
         this.name = name;
         this.label = plugin.label;
@@ -32,7 +34,7 @@ var Plugin = class Plugin {
     }
 };
 
-var PluginRepository = class PluginRepository {
+export class PluginRepository {
     constructor(fedy) {
         this.fedy = fedy;
         this.fedy._loadConfig();
@@ -88,4 +90,3 @@ var PluginRepository = class PluginRepository {
             });
     }
 };
-

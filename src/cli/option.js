@@ -1,6 +1,6 @@
-const GLib = imports.gi.GLib;
+import GLib from 'gi://GLib';
 
-var Option = class Option {
+export class Option {
     constructor(name, optionArg, desc, placeholder, isAction) {
         this.name = name;
         this.shortName = this.name.charCodeAt(0);

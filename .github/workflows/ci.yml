@@ -23,7 +23,7 @@ jobs:
       - run: make check
       - name: Start the CLI
         run: |
-          ./app.js --list --oneline > list.log 2>&1
+          ./fedy --list --oneline > list.log 2>&1
           cat list.log
           ! grep -E 'JS ERROR|CRITICAL' list.log
       - run: make install DESTDIR="$PWD/destdir"

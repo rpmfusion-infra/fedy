@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="fedy.svg" width="96" alt="">
+  <img src="data/fedy.svg" width="96" alt="">
   <h1>Fedy</h1>
   <p>Install the codecs, drivers and applications Fedora does not ship, with a few clicks.</p>
 
