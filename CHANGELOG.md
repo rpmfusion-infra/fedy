@@ -1,4 +1,4 @@
-## Unreleased
+## 6.3.0 (2026-12-30)
 
 #### Added
 - Export Programs and Import Programs in the main menu: save the installed programs to a file and install them on another or a fresh system.
