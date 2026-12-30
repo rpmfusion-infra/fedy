@@ -22,6 +22,10 @@
 
 #### Security
 - Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
+- ONLYOFFICE, Insync and Light Table are downloaded over HTTPS.
+- The warning about destructive commands also sees commands started through `run-as-root`, `sudo` or `pkexec`.
+- `sudo make install` no longer leaves installed files owned by the user who built them.
+- Docker says that installing it adds you to the docker group, which amounts to root access.
 
 ## 6.7.0 (2026-12-30)
 

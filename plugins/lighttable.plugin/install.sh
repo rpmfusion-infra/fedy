@@ -12,7 +12,7 @@ fi
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
 
-URL=$(wget "http://lighttable.com" -O - | grep -o "https://github.com/LightTable/LightTable/releases/download/[0-9.]*/lighttable-[0-9.]*-linux.tar.gz" | head -n 1)
+URL=$(wget "https://api.github.com/repos/LightTable/LightTable/releases/latest" -O - | grep -o "https://github.com/LightTable/LightTable/releases/download/[0-9.]*/lighttable-[0-9.]*-linux.tar.gz" | head -n 1)
 FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
