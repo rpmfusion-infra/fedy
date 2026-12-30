@@ -187,3 +187,6 @@ msgstr "Terminali"
 
 msgid "IDEs and Editors"
 msgstr "IDE ed editor"
+
+msgid "Previous or next category"
+msgstr "Categoria precedente o successiva"

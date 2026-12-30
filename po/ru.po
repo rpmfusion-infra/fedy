@@ -187,3 +187,6 @@ msgstr "Терминалы"
 
 msgid "IDEs and Editors"
 msgstr "IDE и редакторы"
+
+msgid "Previous or next category"
+msgstr "Предыдущая или следующая категория"

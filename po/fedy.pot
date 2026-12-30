@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fedy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:50+0100\n"
+"POT-Creation-Date: 2026-12-30 04:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,7 +68,7 @@ msgstr ""
 msgid "Error!"
 msgstr ""
 
-#: app.js:560 app.js:677 app.js:769
+#: app.js:560 app.js:690 app.js:782
 msgid "Preferences"
 msgstr ""
 
@@ -85,68 +85,72 @@ msgstr ""
 msgid "Main Menu"
 msgstr ""
 
-#: app.js:571 app.js:673
+#: app.js:571 app.js:685
 msgid "Search"
 msgstr ""
 
-#: app.js:674
+#: app.js:686
 msgid "End the search"
 msgstr ""
 
-#: app.js:675
+#: app.js:687
 msgid "Switch to a category"
 msgstr ""
 
-#: app.js:676
+#: app.js:688
+msgid "Previous or next category"
+msgstr ""
+
+#: app.js:689
 msgid "Open the main menu"
 msgstr ""
 
-#: app.js:678
+#: app.js:691
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: app.js:679
+#: app.js:692
 #, javascript-format
 msgid "Close %s"
 msgstr ""
 
-#: app.js:695
+#: app.js:708
 msgid "General"
 msgstr ""
 
-#: app.js:804
+#: app.js:817
 msgid "Style"
 msgstr ""
 
-#: app.js:804
+#: app.js:817
 msgid "Follow System"
 msgstr ""
 
-#: app.js:804
+#: app.js:817
 msgid "Light"
 msgstr ""
 
-#: app.js:804
+#: app.js:817
 msgid "Dark"
 msgstr ""
 
-#: app.js:805
+#: app.js:818
 msgid "Language"
 msgstr ""
 
-#: app.js:805
+#: app.js:818
 msgid "System Language"
 msgstr ""
 
-#: app.js:810
+#: app.js:823
 msgid "The language can be changed when the running task has finished."
 msgstr ""
 
-#: app.js:848
+#: app.js:861
 msgid "Full Changelog"
 msgstr ""
 
-#: app.js:849
+#: app.js:862
 msgid "Contributors"
 msgstr ""
 

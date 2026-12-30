@@ -187,3 +187,6 @@ msgstr "终端"
 
 msgid "IDEs and Editors"
 msgstr "IDE 和编辑器"
+
+msgid "Previous or next category"
+msgstr "上一个或下一个分类"
