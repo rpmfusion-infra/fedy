@@ -1,3 +1,10 @@
+## Unreleased
+
+#### Fixed
+- `make install` fails when a file cannot be copied.
+- The package requires polkit.
+- README lists the installation steps for Enterprise Linux and the current categories.
+
 ## 6.7.0 (2026-12-30)
 
 #### Added

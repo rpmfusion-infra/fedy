@@ -4,7 +4,8 @@ install-core:
 	install -dm755 $(DESTDIR)/usr/bin/
 	install -dm755 $(DESTDIR)/usr/share/fedy/
 
-	for f in *; do [[ $$f != "plugins" && $$f != "po" ]] && cp -pr $$f $(DESTDIR)/usr/share/fedy/; done
+	for f in *; do case $$f in plugins|po) continue;; esac; \
+		[ "$$f" -ef "$(DESTDIR)" ] || cp -pr $$f $(DESTDIR)/usr/share/fedy/ || exit 1; done
 
 	for f in po/*.po; do dir=$(DESTDIR)/usr/share/locale/$$(basename $$f .po)/LC_MESSAGES; \
 		install -dm755 $$dir && msgfmt -o $$dir/fedy.mo $$f || exit 1; done
