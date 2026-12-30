@@ -24,6 +24,7 @@
 - README lists the installation steps for Enterprise Linux and the current categories.
 
 #### Security
+- Firefox Developer Edition is installed owned by root, so one user cannot change what others run. It no longer updates itself: install it again to update. Existing installations keep their owner until reinstalled.
 - Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
 - ONLYOFFICE, Insync and Light Table are downloaded over HTTPS.
 - The warning about destructive commands also sees commands started through `run-as-root`, `sudo` or `pkexec`.
