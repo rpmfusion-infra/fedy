@@ -53,8 +53,10 @@ var Backup = class {
 
         try {
             GLib.file_set_contents(path, JSON.stringify(data, null, 2) + "\n");
+            return true;
         } catch (e) {
             this._report(e.message);
+            return false;
         }
     }
 

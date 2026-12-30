@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Added
+- Commands for the terminal: `fedy search`, `list`, `info`, `install`, `remove`, `export`, `import`, `backup` and `help`. `import` asks which programs to install; the older options keep working.
+
 ## 6.3.0 (2026-12-30)
 
 #### Added

@@ -25,7 +25,8 @@ var Plugin = class Plugin {
             this.scripts = {
                 exec: plugin.scripts.exec,
                 undo: plugin.scripts.undo,
-                status: plugin.scripts.status
+                status: plugin.scripts.status,
+                show: plugin.scripts.show
             };
         }
     }

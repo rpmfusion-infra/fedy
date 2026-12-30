@@ -62,6 +62,7 @@ var FedyCli = class FedyCli {
             fedy.application.set_option_context_parameter_string("app.js");
             fedy.application.set_option_context_description("");
             fedy.application.set_option_context_summary(
+                "  fedy <command>, see: fedy help\n" +
                 "  fedy --list [--oneline]\n" +
                 "  fedy [--force] [--status <plugin>]... [--remove <plugin>]... [--add <plugin>]..."
             );
@@ -104,6 +105,13 @@ var FedyCli = class FedyCli {
         loop.run();
 
         return status;
+    }
+
+    // One "add" or "remove" for the commands of commands.js, resolves to the report line
+    act(name, plugin, forced) {
+        const option = name === "add" ? FedyOption.ADD : FedyOption.REMOVE;
+
+        return this._promiseOfActionReport(new PluginAction(option, plugin, forced));
     }
 
     _isCliOptions(options) {
