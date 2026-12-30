@@ -20,7 +20,8 @@ export const Plugins = {
             }
 
             for (let o in objs[i]) {
-                if (objs[i].hasOwnProperty(o)) {
+                // JSON can carry "__proto__" as a key, which would write into Object.prototype
+                if (objs[i].hasOwnProperty(o) && o !== "__proto__") {
                     if (Array.isArray(orig[o]) && Array.isArray(objs[i][o])) {
                         orig[o].push(...objs[i][o]);
                     } else if (typeof orig[o] === "object") {
@@ -80,7 +81,7 @@ export const Plugins = {
                 if (/.*\.plugin$/.test(name)) {
                     let parsed = this._loadJSON(plugindir + "/" + name + "/metadata.json");
 
-                    if (parsed && parsed.category) {
+                    if (parsed && parsed.category && parsed.category !== "__proto__") {
                         const exec = parsed.scripts && parsed.scripts.exec;
 
                         if (!parsed.label || !parsed.description || !exec || !exec.label || !exec.command) {
