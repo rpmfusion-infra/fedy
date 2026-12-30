@@ -1,3 +1,4 @@
 *~
 *.swp
+data/ui/compiled/
 .DS_Store

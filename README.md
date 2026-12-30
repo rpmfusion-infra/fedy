@@ -130,7 +130,7 @@ The strings of the window live in [`po/`](po/). Copy `po/fedy.pot` to `po/<langu
 
 ## Contributing
 
-Report bugs and request software in the [issue tracker](https://github.com/rpmfusion-infra/fedy/issues). Pull requests are welcome; run `make check` first.
+Report bugs and request software in the [issue tracker](https://github.com/rpmfusion-infra/fedy/issues). Pull requests are welcome; run `make check` first. The layouts in `data/ui/` are [Blueprint](https://jwestman.pages.gitlab.gnome.org/blueprint-compiler/) files; `make` compiles them before `./fedy gui` runs from a checkout.
 
 ```sh
 git clone https://github.com/rpmfusion-infra/fedy

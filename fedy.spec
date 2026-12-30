@@ -13,6 +13,7 @@ BuildRequires:  gettext
 BuildRequires:  libappstream-glib
 # Not used to build: keeps Enterprise Linux 8, which has no libadwaita, from getting a package
 BuildRequires:  pkgconfig(libadwaita-1) >= 1.4
+BuildRequires:  blueprint-compiler
 BuildRequires:  make
 
 %global obsolete_file L2V0Yy95dW0ucmVwb3MuZC9uZXR3b3JrOmltOnNpZ25hbC5yZXBvCg==
@@ -58,7 +59,7 @@ much more with just a few clicks.
 
 
 %build
-#Nothing to build
+%make_build ui
 
 
 %install

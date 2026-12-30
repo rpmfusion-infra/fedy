@@ -2,6 +2,7 @@
 
 #### Changed
 - The code is split into ES modules under `src/`, with desktop files and icons under `data/`.
+- The window, Preferences and the shortcuts are Blueprint files. Building needs `blueprint-compiler`; to run from a checkout, run `make` first.
 
 #### Fixed
 - A program with a running task cannot be started again, and Import Programs installs what it lists even when the window is out of date.
