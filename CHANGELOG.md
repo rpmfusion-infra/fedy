@@ -1,4 +1,4 @@
-## Unreleased
+## 6.4.1 (2026-12-30)
 
 #### Fixed
 - The search in the window finds programs of all categories, not only of the open one.
