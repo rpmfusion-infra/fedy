@@ -24,6 +24,7 @@
 - README lists the installation steps for Enterprise Linux and the current categories.
 
 #### Security
+- A `__proto__` key or category in the configuration or a user plugin is ignored instead of changing every object in Fedy.
 - Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
 - ONLYOFFICE, Insync and Light Table are downloaded over HTTPS.
 - The warning about destructive commands also sees commands started through `run-as-root`, `sudo` or `pkexec`.
