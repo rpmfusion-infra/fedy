@@ -52,7 +52,8 @@ var Backup = class {
                        programs: [...new Set(names)].sort() };
 
         try {
-            GLib.file_set_contents(path, JSON.stringify(data, null, 2) + "\n");
+            Gio.File.new_for_path(path).replace_contents(ByteArray.fromString(JSON.stringify(data, null, 2) + "\n"),
+                                                         null, false, Gio.FileCreateFlags.NONE, null);
             return true;
         } catch (e) {
             this._report(e.message);
@@ -94,10 +95,7 @@ var Backup = class {
     }
 
     record(plugin, removed) {
-        // The command line does not load the settings of the window
-        const settings = this.app._settings ||
-                         this.app._loadJSON(GLib.get_user_config_dir() + "/fedy/settings.json") || {};
-        const path = settings.backup;
+        const path = this.app._readSettings().backup;
 
         if (path && plugin.scripts.exec.label === "Install") {
             const name = GLib.path_get_basename(plugin.path).replace(/\.plugin$/, "");
@@ -209,7 +207,8 @@ var Backup = class {
             window.destroy();
             // Same path as a click in the list: queued, checked and reported one by one
             checks.filter(([check]) => check.active)
-                  .forEach(([, button, spinner, plugin]) => this.app._handleTask(button, spinner, plugin));
+                  .forEach(([, button, spinner, plugin]) =>
+                      this.app._handleTask(button, spinner, plugin, _(plugin.scripts.exec.label)));
         });
         count();
         header.pack_end(install);
@@ -223,6 +222,8 @@ var Backup = class {
 
     // Preferences row: a list that is kept up to date after every install and removal
     preferencesRow() {
+        this.app._settings = this.app._readSettings();
+
         const row = new Adw.ActionRow({ title: _("Automatic Backup") });
         const toggle = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: !!this.app._settings.backup });
         const describe = () => row.set_subtitle(GLib.markup_escape_text(
@@ -235,7 +236,7 @@ var Backup = class {
                 describe();
             } else if (!this.app._settings.backup) {
                 this._chooser(_("Automatic Backup"), Gtk.FileChooserAction.SAVE, path => {
-                    if (path) {
+                    if (path && this._kept(path)) {
                         this.app._saveSetting("backup", path);
                         describe();
                         this.update();

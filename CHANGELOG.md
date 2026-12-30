@@ -1,3 +1,12 @@
+## Unreleased
+
+#### Fixed
+- A program with a running task cannot be started again, and Import Programs installs what it lists even when the window is out of date.
+- The open window no longer overwrites a backup setting changed with `fedy backup`.
+- Automatic Backup refuses a file that is not a program list, and writes through a symlink instead of replacing it.
+- An incomplete or malformed user plugin no longer breaks the window or hangs the terminal commands.
+- Programs are sorted alphabetically, whether their name starts with a capital letter or not.
+
 ## 6.7.0 (2026-12-30)
 
 #### Added
