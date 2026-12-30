@@ -1,5 +1,8 @@
 ## Unreleased
 
+#### Changed
+- The code is split into ES modules under `src/`, with desktop files and icons under `data/`.
+
 #### Fixed
 - A program with a running task cannot be started again, and Import Programs installs what it lists even when the window is out of date.
 - The open window no longer overwrites a backup setting changed with `fedy backup`.

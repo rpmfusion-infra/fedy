@@ -1,28 +1,23 @@
-#!/usr/bin/gjs
+// The application and its window
+import Gio from 'gi://Gio';
+import GObject from 'gi://GObject';
+import GLib from 'gi://GLib';
+import Gdk from 'gi://Gdk?version=4.0';
+import Gtk from 'gi://Gtk?version=4.0';
+import Adw from 'gi://Adw?version=1';
+import Gettext from 'gettext';
+import { Backup } from './core/backup.js';
+import { Plugins } from './core/plugins.js';
+import { Runner } from './core/runner.js';
+import { LANGUAGES, Settings } from './core/settings.js';
+import { fill } from './core/text.js';
+import { FedyCli } from './cli/legacy.js';
 
-imports.searchPath.unshift('.');
-imports.gi.versions.Gtk = '4.0';
-imports.gi.versions.Adw = '1';
-const Gio = imports.gi.Gio;
-const GObject = imports.gi.GObject;
-const GLib = imports.gi.GLib;
-const Gtk = imports.gi.Gtk;
-const Adw = imports.gi.Adw;
-const Gdk = imports.gi.Gdk;
-const System = imports.system;
-const FedyCli = imports.cli.FedyCli;
-const Backup = imports.backup.Backup;
-const Commands = imports.commands.Commands;
+const _ = Gettext.domain("fedy").gettext;
+// shortcut: legacy module, TextDecoder needs gjs 1.70 and EL 9 has 1.68
 const ByteArray = imports.byteArray;
 
-const _ = imports.gettext.domain("fedy").gettext;
-// Each %s is replaced by the next value
-const fill = (text, ...values) => text.replace(/%s/g, () => values.shift());
-
 const APP_NAME = "Fedy";
-// Own names, so each one is readable whatever the current language is
-const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
-                   ["es", "Español"], ["pt", "Português"], ["ru", "Русский"], ["zh_CN", "简体中文"]];
 const PROJECT_URL = "https://github.com/rpmfusion-infra/fedy";
 // Sidebar: the entry for installed programs, the categories that change the system, and the icons
 const INSTALLED = "Installed";
@@ -48,7 +43,7 @@ const ICONS = {
     "Utilities": "applications-utilities-symbolic"
 };
 
-class Application {
+export class Application {
     constructor() {
         this.application = new Adw.Application({
             application_id: "org.rpmfusion.fedy",
@@ -104,56 +99,6 @@ class Application {
         this.backup.update();
     }
 
-    _extendObject(...objs) {
-        let orig = objs[0];
-
-        if (typeof orig !== "object" || orig === null) {
-            return orig;
-        }
-
-        for (let i = 1, l = objs.length; i < l; i++) {
-            if (typeof objs[i] !== "object" || objs[i] === null) {
-                return orig;
-            }
-
-            for (let o in objs[i]) {
-                if (objs[i].hasOwnProperty(o)) {
-                    if (Array.isArray(orig[o]) && Array.isArray(objs[i][o])) {
-                        orig[o].push(...objs[i][o]);
-                    } else if (typeof orig[o] === "object") {
-                        this._extendObject(orig[o], objs[i][o]);
-                    } else {
-                        orig[o] = objs[i][o];
-                    }
-                }
-            }
-        }
-
-        return orig;
-    }
-
-    _loadJSON(path) {
-        let parsed;
-
-        let file = Gio.File.new_for_path(path);
-
-        if (file.query_exists(null)) {
-            let size = file.query_info("standard::size",
-                                       Gio.FileQueryInfoFlags.NONE,
-                                       null).get_size();
-
-            try {
-                let data = file.read(null).read_bytes(size, null).get_data();
-                let content = (data instanceof Uint8Array) ? ByteArray.toString(data) : data.toString();
-                parsed = JSON.parse(content);
-            } catch (e) {
-                print("Error loading file " + file.get_path() + " : " + e.message);
-            }
-        }
-
-        return parsed;
-    }
-
     _showDialog(modal = {}, callback = () => {}) {
         const question = modal.type === "question";
         const dialog = new Adw.MessageDialog({
@@ -179,202 +124,6 @@ class Application {
         });
 
         dialog.present();
-    }
-
-    // For status checks: only the exit code counts, "package x is not installed" is noise
-    _checkCommand(workingdir, command, callback) {
-        this._executeCommand(workingdir, command, callback,
-                             GLib.SpawnFlags.STDOUT_TO_DEV_NULL | GLib.SpawnFlags.STDERR_TO_DEV_NULL);
-    }
-
-    _executeCommand(workingdir, command, callback = () => {}, flags = 0) {
-        let argvp;
-
-        try {
-            [ , argvp ] = GLib.shell_parse_argv(command);
-        } catch (e) {
-            print("Failed to parse command: " + e.message);
-            callback(null, 1, e);
-
-            return;
-        }
-
-        let envp = GLib.get_environ();
-
-        let currdir = GLib.get_current_dir();
-
-        let path = GLib.environ_getenv(envp, "PATH");
-
-        envp = GLib.environ_setenv(envp, "PATH", currdir + "/bin:" + path, true);
-
-        // The chosen language is for Fedy, not for what the plugins run
-        envp = this._systemLanguage ? GLib.environ_setenv(envp, "LANGUAGE", this._systemLanguage, true)
-                                    : GLib.environ_unsetenv(envp, "LANGUAGE");
-
-        let ok, pid;
-
-        try {
-            [ ok, pid ] = GLib.spawn_async(workingdir, argvp, envp,
-                                       GLib.SpawnFlags.SEARCH_PATH_FROM_ENVP | GLib.SpawnFlags.DO_NOT_REAP_CHILD |
-                                           flags, null);
-        } catch (e) {
-            print("Failed to run process: " + e.message);
-
-            callback(null, 1, e);
-
-            return;
-        }
-
-        if (ok === false) {
-            callback(pid, 1);
-
-            return;
-        }
-
-        if (typeof pid === "number") {
-            GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, (...args) => {
-                GLib.spawn_close_pid(pid);
-
-                callback.apply(this, args);
-            });
-        }
-    }
-
-    _queueCommand(...args) {
-        function run(wd, cmd, cb) {
-            this._executeCommand(wd, cmd, (...a) => {
-                this._queue.splice(0, 1);
-
-                cb.apply(this, a);
-
-                if (this._queue.length) {
-                    run.apply(this, this._queue[0]);
-                }
-            });
-        }
-
-        this._queue = this._queue || [];
-
-        this._queue.push(args);
-
-        if (this._queue.length === 1) {
-            run.apply(this, args);
-        }
-    }
-
-    _scanMaliciousCommand(plugin, command) {
-        let mal = this._config.malicious || [];
-
-        let parts = command.split(";");
-
-        parts.push(command);
-
-        let scripts = command.match(/\S+\.(?:sh|bash)\b/g);
-
-        if (Array.isArray(scripts)) {
-            for (let script of scripts) {
-                let file = Gio.File.new_for_path(plugin.path + "/" + script);
-
-                if (file.query_exists(null)) {
-                    let size = file.query_info("standard::size",
-                                               Gio.FileQueryInfoFlags.NONE,
-                                               null).get_size();
-
-                    try {
-                        let stream = file.read(null);
-                        let data = stream.read_bytes(size, null).get_data();
-                        let content = (data instanceof Uint8Array) ? ByteArray.toString(data) : data.toString();
-
-                        stream.close(null);
-
-                        let lines = content.split(/\n/);
-
-                        parts = parts.concat(lines);
-                    } catch (e) {
-                        continue;
-                    }
-                }
-            }
-        }
-
-        parts = parts.map(p => p.trim().replace(/^((sudo|pkexec|run-as-root)\s+(-\S+\s+)*)+/, "")).filter((p, i, s) => {
-            return /^[^#]/.test(p) && p.length > 1 && s.indexOf(p) === i;
-        });
-
-        for (let item of mal) {
-            if (Array.isArray(item.variations)) {
-                for (let s of item.variations) {
-                    let reg;
-
-                    try {
-                        reg = new RegExp(s);
-                    } catch (e) {
-                        print("Error parsing regex: " + e.message);
-
-                        continue;
-                    }
-
-                    for (let p of parts) {
-                        let malicious = reg.test(p);
-
-                        if (malicious) {
-                            return [ true, p, item.description ];
-                        }
-                    }
-                }
-            }
-        }
-
-        return [ false, null, null ];
-    }
-
-    _runPluginCommand(plugin, cmd, cb = () => {}, runner = () => {}) {
-        let [ malicious, command, description ] = this._scanMaliciousCommand(plugin, cmd);
-
-        if (malicious) {
-            this._showDialog({
-                type: "question",
-                text: fill(_("The plugin %s is trying to run the command \n%s, \nwhich might %s. \nRun it anyway?"),
-                           "<b>" + GLib.markup_escape_text(plugin.label, -1) + "</b>",
-                           "<tt>" + GLib.markup_escape_text(command, -1) + "</tt>",
-                           "<b>" + GLib.markup_escape_text(_(description), -1) + "</b>"),
-                action: _("Run Anyway")
-            }, (dialog, response) => {
-                switch (response) {
-                case Gtk.ResponseType.ACCEPT:
-                    runner.call(this, plugin.path, cmd, cb);
-                    break;
-                default:
-                    cb(null, 1);
-                    break;
-                }
-            });
-
-            return;
-        }
-
-        runner.call(this, plugin.path, cmd, cb);
-    }
-
-    _getPluginStatus(plugin, callback) {
-        if (typeof callback !== "function") {
-            return;
-        }
-
-        let scripts = plugin.scripts;
-
-        if (scripts.status && scripts.status.command) {
-            this._runPluginCommand(plugin, scripts.status.command, (pid, status) => {
-                if (status === 0) {
-                    // Without "undo" the button says Remove and stays insensitive
-                    callback(scripts.undo || { label: "Remove", command: "" }, status);
-                } else {
-                    callback(scripts.exec, status);
-                }
-            }, this._checkCommand);
-        } else {
-            callback(scripts.exec, 1);
-        }
     }
 
     // The text stays as tooltip and accessible name where only the icon is shown
@@ -898,37 +647,6 @@ class Application {
         return builder.get_object("shortcuts");
     }
 
-    // Own file: the plugin configuration in the data directory is merged with the system one
-    // Read again before each use: `fedy backup` may change the file while the window is open
-    _readSettings() {
-        return Object.assign({ style: "system", language: "system" }, this._settings,
-                             this._loadJSON(GLib.get_user_config_dir() + "/fedy/settings.json"));
-    }
-
-    _loadSettings() {
-        this._settings = this._readSettings();
-
-        // Restored for the commands of plugins
-        this._systemLanguage = GLib.getenv("LANGUAGE");
-
-        this._applyLanguage();
-
-        this._applyStyle();
-    }
-
-    _applyLanguage() {
-        if (LANGUAGES.some(([code]) => code === this._settings.language)) {
-            GLib.setenv("LANGUAGE", this._settings.language, true);
-        } else if (this._systemLanguage) {
-            GLib.setenv("LANGUAGE", this._systemLanguage, true);
-        } else {
-            GLib.unsetenv("LANGUAGE");
-        }
-
-        // Makes gettext read LANGUAGE again
-        imports.gettext.textdomain("fedy");
-    }
-
     // Build a new window in the new language, keeping size, category and the open Preferences
     _reloadUI() {
         const old = this._window;
@@ -947,26 +665,6 @@ class Application {
         this._selectCategory(category);
         old.destroy();
         this._showPreferences();
-    }
-
-    _saveSetting(key, value) {
-        const dir = GLib.get_user_config_dir() + "/fedy";
-
-        this._settings = this._readSettings();
-        this._settings[key] = value;
-
-        try {
-            GLib.mkdir_with_parents(dir, 0o700);
-            GLib.file_set_contents(dir + "/settings.json", JSON.stringify(this._settings));
-        } catch (e) {
-            print("Failed to save the settings: " + e.message);
-        }
-    }
-
-    _applyStyle() {
-        const schemes = { light: Adw.ColorScheme.FORCE_LIGHT, dark: Adw.ColorScheme.FORCE_DARK };
-
-        Adw.StyleManager.get_default().set_color_scheme(schemes[this._settings.style] || Adw.ColorScheme.DEFAULT);
     }
 
     _showPreferences() {
@@ -1056,128 +754,6 @@ class Application {
         dialog.present();
     }
 
-    _loadPluginsFromDir(plugindir) {
-        let plugins = {};
-
-        let dir = Gio.File.new_for_path(plugindir);
-
-        let fileEnum;
-
-        try {
-            fileEnum = dir.enumerate_children("standard::name,standard::type",
-                                              Gio.FileQueryInfoFlags.NONE, null);
-        } catch (e) {
-            fileEnum = null;
-        }
-
-        if (fileEnum !== null) {
-            let info;
-
-            while ((info = fileEnum.next_file(null)) !== null) {
-                let name = info.get_name();
-
-                if (/.*\.plugin$/.test(name)) {
-                    let parsed = this._loadJSON(plugindir + "/" + name + "/metadata.json");
-
-                    if (parsed && parsed.category) {
-                        const exec = parsed.scripts && parsed.scripts.exec;
-
-                        if (!parsed.label || !parsed.description || !exec || !exec.label || !exec.command) {
-                            print("Ignoring plugin " + name + ": label, description or scripts.exec is missing");
-                            continue;
-                        }
-
-                        plugins[parsed.category] = plugins[parsed.category] || {};
-
-                        let plugin = name.replace(/\.plugin$/, "");
-
-                        plugins[parsed.category][plugin] = parsed;
-                        plugins[parsed.category][plugin].path = plugindir + "/" + name;
-                    }
-                }
-            }
-        }
-
-        return plugins;
-    }
-
-    _loadPlugins() {
-        this._plugins = {};
-
-        // System plugins
-        let system = this._loadPluginsFromDir(GLib.get_current_dir() + "/plugins");
-
-        // User plugins
-        let user = this._loadPluginsFromDir(GLib.get_user_data_dir() + "/fedy/plugins");
-
-        // A user plugin must not take over a system one: its scripts would run as root under the trusted label
-        const systemNames = Object.keys(system).reduce((names, category) => names.concat(Object.keys(system[category])), []);
-
-        for (let category in user) {
-            for (let name of Object.keys(user[category])) {
-                if (systemNames.indexOf(name) > -1) {
-                    print("Ignoring user plugin " + name + ": a system plugin has that name");
-                    delete user[category][name];
-                }
-            }
-        }
-
-        this._extendObject(this._plugins, system, user);
-        this._dropForeignPlugins();
-    }
-
-    // Plugins without "arch" are offered on every processor, without "distro" on Fedora and Enterprise Linux
-    _dropForeignPlugins() {
-        const [, output] = GLib.spawn_command_line_sync("uname -m");
-        const machine = ByteArray.toString(output).trim();
-        const family = [GLib.get_os_info("ID"), ...(GLib.get_os_info("ID_LIKE") || "").split(" ")];
-        const distro = family.includes("rhel") || family.includes("centos")
-            ? "el" + (GLib.get_os_info("VERSION_ID") || "").split(".")[0] : "fedora";
-
-        for (let category in this._plugins) {
-            for (let name of Object.keys(this._plugins[category])) {
-                const { arch, distro: distros } = this._plugins[category][name];
-
-                if (Array.isArray(arch) && !arch.includes(machine) ||
-                    Array.isArray(distros) && !distros.includes(distro)) {
-                    delete this._plugins[category][name];
-                }
-            }
-
-            if (!Object.keys(this._plugins[category]).length) {
-                delete this._plugins[category];
-            }
-        }
-    }
-
-    _loadConfig() {
-        this._config = {};
-
-        // System config
-        let system = this._loadJSON(GLib.get_current_dir() + "/config.json");
-
-        // User config
-        let user = this._loadJSON(GLib.get_user_data_dir() + "/fedy/config.json");
-
-        this._extendObject(this._config, system, user);
-    }
 }
 
-let app = new Application();
-
-// "gui" opens the window (--gui is its name in 6.5.0). Other words are commands and, like a bare "fedy", need none
-const gui = ARGV[0] === "gui" || ARGV[0] === "--gui";
-
-const options = !gui && (ARGV[0] || "").startsWith("-");
-// Each of the old options takes at most one value; a further word would be dropped without a message
-const stray = options &&
-    ARGV.find((arg, i) => !arg.startsWith("-") && !/^(--(add|remove|status)|-[a-z]*[ars])$/.test(ARGV[i - 1]));
-
-if (stray) {
-    print("✗ Unexpected argument \"" + stray + "\". See: fedy help");
-    System.exit(2);
-}
-
-System.exit(!gui && !options
-    ? new Commands(app).run(ARGV.length ? ARGV : ["help"])
-    : app.application.run([System.programInvocationName].concat(gui ? ARGV.slice(1) : ARGV)));
+Object.assign(Application.prototype, Settings, Plugins, Runner);

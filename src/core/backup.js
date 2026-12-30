@@ -1,17 +1,18 @@
 // Save the list of installed programs to a JSON file, and install from such a file
-/* exported Backup */
-const Gio = imports.gi.Gio;
-const GLib = imports.gi.GLib;
-const Gtk = imports.gi.Gtk;
-const Adw = imports.gi.Adw;
-const ByteArray = imports.byteArray;
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import Gtk from 'gi://Gtk?version=4.0';
+import Adw from 'gi://Adw?version=1';
+import Gettext from 'gettext';
 
-const _ = imports.gettext.domain("fedy").gettext;
+const _ = Gettext.domain("fedy").gettext;
+// shortcut: legacy module, TextDecoder needs gjs 1.70 and EL 9 has 1.68
+const ByteArray = imports.byteArray;
 
 // Hardware differs between computers, so these are not preselected
 const UNCHECKED = ["Drivers"];
 
-var Backup = class {
+export class Backup {
     constructor(app) {
         this.app = app;
     }
@@ -255,4 +256,4 @@ var Backup = class {
 
         return row;
     }
-};
+}

@@ -1,10 +1,10 @@
 // The commands of "fedy <command>"; the older --list, --add and friends are in cli.js
-/* exported Commands */
-const Gio = imports.gi.Gio;
-const GLib = imports.gi.GLib;
-const ByteArray = imports.byteArray;
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import { PluginRepository } from '../core/repository.js';
 
-const PluginRepository = imports.repository.PluginRepository;
+// shortcut: legacy module, TextDecoder needs gjs 1.70 and EL 9 has 1.68
+const ByteArray = imports.byteArray;
 
 const HELP = {
     gui: ["gui", "Open the window"],
@@ -22,7 +22,7 @@ const HELP = {
 // Hardware differs between computers, as in the window
 const UNCHECKED = ["Drivers"];
 
-var Commands = class Commands {
+export class Commands {
     constructor(fedy) {
         this.fedy = fedy;
     }

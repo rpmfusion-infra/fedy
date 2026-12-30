@@ -1,9 +1,6 @@
-/* global print, logError */
-
-const
-    GLib = imports.gi.GLib,
-    Option = imports.option.Option,
-    PluginRepository = imports.repository.PluginRepository;
+import GLib from 'gi://GLib';
+import { Option } from './option.js';
+import { PluginRepository } from '../core/repository.js';
 
 const
     FedyOption = {
@@ -24,7 +21,7 @@ const
     ];
 
 
-var PluginAction = class PluginAction {
+export class PluginAction {
     constructor(option, plugin, forced) {
         this.option = option;
         this.plugin = plugin;
@@ -52,14 +49,14 @@ var PluginAction = class PluginAction {
     }
 };
 
-var FedyCli = class FedyCli {
+export class FedyCli {
     constructor(fedy) {
         FedyOptions.forEach(option => option.registerIn(fedy.application));
 
         this.fedy = fedy;
 
         if (typeof fedy.application.set_option_context_summary !== "undefined") {
-            fedy.application.set_option_context_parameter_string("app.js");
+            fedy.application.set_option_context_parameter_string("");
             fedy.application.set_option_context_description("");
             fedy.application.set_option_context_summary(
                 "  fedy gui\n" +
@@ -249,10 +246,3 @@ var FedyCli = class FedyCli {
     }
 
 };
-
-const concat = (x, y) => x.concat(y),
-    flatMap = (f, xs) => xs.map(f).reduce(concat, []);
-Array.prototype.flatMap = function(f) {
-    return flatMap(f, this);
-};
-
