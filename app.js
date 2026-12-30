@@ -51,7 +51,7 @@ class Application {
         const monitor = Gdk.Display.get_default().get_monitors().get_item(0);
         const area = monitor.get_geometry();
 
-        this._window.set_default_size(Math.min(900, area.width - 40), Math.min(640, area.height - 120));
+        this._window.set_default_size(Math.min(900, area.width - 40), Math.min(720, area.height - 120));
         this._window.present();
 
         // Hide the window if any task is running
