@@ -17,9 +17,18 @@
 
   <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with the categories grouped in a sidebar and a list of applications">
 
-  <p>In narrow windows, as on phones:</p>
-
-  <img src="fedy-screenshot-mobile.png" width="270" alt="The narrow Fedy window with a list of applications and icon buttons">
+  <p>
+    <img src="fedy-screenshot-installed.png" width="410" alt="The Installed view with the installed programs grouped by category">
+    <img src="fedy-screenshot-search.png" width="410" alt="Search results for proton across several categories">
+  </p>
+  <p>
+    <img src="fedy-screenshot-import.png" width="410" alt="The review of an imported list with programs to install and already installed ones">
+    <img src="fedy-screenshot-preferences.png" width="410" alt="The preferences with style, language and automatic backup">
+  </p>
+  <p>
+    <img src="fedy-screenshot-dark.png" width="410" alt="The list of browsers in the dark style">
+    <img src="fedy-screenshot-mobile.png" width="230" alt="The narrow Fedy window, as on phones, with icon buttons">
+  </p>
 </div>
 
 ## Features
