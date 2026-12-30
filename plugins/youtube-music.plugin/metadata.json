@@ -1,0 +1,21 @@
+{
+	"icon": "youtube-music",
+	"label": "Pear Desktop",
+	"description": "YouTube Music desktop client with plugins",
+	"license": "MIT",
+	"category": "Apps",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query youtube-music"
+		}
+	}
+}
