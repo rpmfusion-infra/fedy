@@ -65,6 +65,17 @@ This page is the only source of installation instructions. Do not follow others.
 
 Start Fedy from the application overview, or run `fedy` in a terminal. Start typing to search; `Ctrl+?` lists the keyboard shortcuts.
 
+### In a terminal
+
+```sh
+fedy search editor                 # find programs
+fedy install vscodium bruno        # install, ask for the password through polkit
+fedy export programs.json          # save what is installed
+fedy import programs.json          # on a new system: choose and install
+fedy backup ~/Sync/programs.json   # keep such a file up to date
+fedy help                          # all commands
+```
+
 ## Third party software
 
 Many plugins add a third party repository, such as a vendor repository or a COPR, or download from the vendor. RPM Fusion does not build or review that software. Check its license and source before you install it.

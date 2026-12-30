@@ -12,6 +12,7 @@ const Gdk = imports.gi.Gdk;
 const System = imports.system;
 const FedyCli = imports.cli.FedyCli;
 const Backup = imports.backup.Backup;
+const Commands = imports.commands.Commands;
 const ByteArray = imports.byteArray;
 
 const _ = imports.gettext.domain("fedy").gettext;
@@ -157,7 +158,13 @@ class Application {
         dialog.present();
     }
 
-    _executeCommand(workingdir, command, callback = () => {}) {
+    // For status checks: only the exit code counts, "package x is not installed" is noise
+    _checkCommand(workingdir, command, callback) {
+        this._executeCommand(workingdir, command, callback,
+                             GLib.SpawnFlags.STDOUT_TO_DEV_NULL | GLib.SpawnFlags.STDERR_TO_DEV_NULL);
+    }
+
+    _executeCommand(workingdir, command, callback = () => {}, flags = 0) {
         let [ status, argvp ] = GLib.shell_parse_argv(command);
 
         if (status === false) {
@@ -180,7 +187,8 @@ class Application {
 
         try {
             [ ok, pid ] = GLib.spawn_async(workingdir, argvp, envp,
-                                       GLib.SpawnFlags.SEARCH_PATH_FROM_ENVP | GLib.SpawnFlags.DO_NOT_REAP_CHILD, null);
+                                       GLib.SpawnFlags.SEARCH_PATH_FROM_ENVP | GLib.SpawnFlags.DO_NOT_REAP_CHILD |
+                                           flags, null);
         } catch (e) {
             print("Failed to run process: " + e.message);
 
@@ -332,7 +340,7 @@ class Application {
                 } else {
                     callback(scripts.exec, status);
                 }
-            }, this._executeCommand);
+            }, this._checkCommand);
         } else {
             callback(scripts.exec, 1);
         }
@@ -985,4 +993,6 @@ class Application {
 
 let app = new Application();
 
-System.exit(app.application.run([System.programInvocationName].concat(ARGV)));
+// A first word that is not an option is a command and needs no window
+System.exit(ARGV.length && !ARGV[0].startsWith("-") ? new Commands(app).run(ARGV)
+    : app.application.run([System.programInvocationName].concat(ARGV)));
