@@ -24,6 +24,6 @@ elif [ x$libavcodec_free_test == x0 ] ; then
   dnf -y swap libavcodec-free ffmpeg-libs --allowerasing
 else
   dnf -y install ffmpeg
-fi
+fi || exit 1
 
 dnf -y install @multimedia --exclude=PackageKit-gstreamer-plugin,libva-intel-media-driver

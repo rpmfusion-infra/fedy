@@ -4,6 +4,7 @@
 	"description": "Free calls, text and picture sharing with anyone, anywhere.",
 	"license": "Adware",
 	"category": "Communication",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

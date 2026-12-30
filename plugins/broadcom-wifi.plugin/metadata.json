@@ -4,6 +4,7 @@
 	"description": "Install the legacy driver for wifi on older devices",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
