@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fedy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:50+0100\n"
+"POT-Creation-Date: 2026-12-30 19:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,201 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/application.js:113 src/application.js:118
-msgid "Cancel"
-msgstr ""
-
-#: src/application.js:114
-msgid "Continue"
-msgstr ""
-
-#: src/application.js:186
-msgid "Working…"
-msgstr ""
-
-#: src/application.js:213
-msgid "Task Completed"
-msgstr ""
-
-#: src/application.js:213
-msgid "Task Failed"
-msgstr ""
-
-#: src/application.js:215
-#, javascript-format
-msgid "%s (%s) successfully completed."
-msgstr ""
-
-#: src/application.js:215
-#, javascript-format
-msgid "%s (%s) failed."
-msgstr ""
-
-#: src/application.js:240
-msgid "Finished!"
-msgstr ""
-
-#: src/application.js:242
-msgid "Error!"
-msgstr ""
-
-#: src/application.js:309
-#, javascript-format
-msgid "License: %s"
-msgstr ""
-
-#: src/application.js:369 src/application.js:456
-msgid "No Results Found"
-msgstr ""
-
-#: src/application.js:405
-msgid "Import Programs…"
-msgstr ""
-
-#: src/application.js:406
-msgid "Export Programs…"
-msgstr ""
-
-#: src/application.js:407 src/application.js:626 src/application.js:672
-msgid "Preferences"
-msgstr ""
-
-#: src/application.js:408
-msgid "Keyboard Shortcuts"
-msgstr ""
-
-#: src/application.js:409
-#, javascript-format
-msgid "About %s"
-msgstr ""
-
-#: src/application.js:414
-msgid "Main Menu"
-msgstr ""
-
-#: src/application.js:418 src/application.js:461 src/application.js:621
-msgid "Search"
-msgstr ""
-
-#: src/application.js:457
-msgid "Checking…"
-msgstr ""
-
-#: src/application.js:457
-msgid "No Programs Installed"
-msgstr ""
-
-#: src/application.js:490
-msgid "System"
-msgstr ""
-
-#: src/application.js:490 po/data.js:3
-msgid "Apps"
-msgstr ""
-
-#: src/application.js:622
-msgid "End the search"
-msgstr ""
-
-#: src/application.js:623
-msgid "Switch to a category"
-msgstr ""
-
-#: src/application.js:624
-msgid "Previous or next category"
-msgstr ""
-
-#: src/application.js:625
-msgid "Open the main menu"
-msgstr ""
-
-#: src/application.js:627
-msgid "Keyboard shortcuts"
-msgstr ""
-
-#: src/application.js:628
-#, javascript-format
-msgid "Close %s"
-msgstr ""
-
-#: src/application.js:644
-msgid "General"
-msgstr ""
-
-#: src/application.js:707
-msgid "Style"
-msgstr ""
-
-#: src/application.js:707
-msgid "Follow System"
-msgstr ""
-
-#: src/application.js:707
-msgid "Light"
-msgstr ""
-
-#: src/application.js:707
-msgid "Dark"
-msgstr ""
-
-#: src/application.js:708
-msgid "Language"
-msgstr ""
-
-#: src/application.js:708
-msgid "System Language"
-msgstr ""
-
-#: src/application.js:713
-msgid "The language can be changed when the running task has finished."
-msgstr ""
-
-#: src/application.js:752
-msgid "Full Changelog"
-msgstr ""
-
-#: src/application.js:753
-msgid "Contributors"
-msgstr ""
-
-#: src/core/backup.js:38 src/core/backup.js:150
+#: src/core/backup.js:33 src/ui/backup.js:49
 msgid "This file is not a Fedy program list."
-msgstr ""
-
-#: src/core/backup.js:137
-msgid "Export Programs"
-msgstr ""
-
-#: src/core/backup.js:142 src/core/backup.js:159
-msgid "Import Programs"
-msgstr ""
-
-#: src/core/backup.js:161 po/data.js:4
-msgid "Install"
-msgstr ""
-
-#: src/core/backup.js:179
-msgid "Ready to Install"
-msgstr ""
-
-#: src/core/backup.js:179
-msgid "Already Installed"
-msgstr ""
-
-#: src/core/backup.js:180
-msgid "Not Available"
-msgstr ""
-
-#: src/core/backup.js:230 src/core/backup.js:241
-msgid "Automatic Backup"
-msgstr ""
-
-#: src/core/backup.js:233
-msgid "Keep a list of installed programs in a file"
-msgstr ""
-
-#: src/core/backup.js:234
-msgid "Store it outside this computer to use it after a reinstall"
 msgstr ""
 
 #: src/core/runner.js:167
@@ -225,6 +32,199 @@ msgstr ""
 
 #: src/core/runner.js:171
 msgid "Run Anyway"
+msgstr ""
+
+#: src/ui/backup.js:36
+msgid "Export Programs"
+msgstr ""
+
+#: src/ui/backup.js:41 src/ui/backup.js:58
+msgid "Import Programs"
+msgstr ""
+
+#: src/ui/backup.js:60 po/data.js:4
+msgid "Install"
+msgstr ""
+
+#: src/ui/backup.js:78
+msgid "Ready to Install"
+msgstr ""
+
+#: src/ui/backup.js:78
+msgid "Already Installed"
+msgstr ""
+
+#: src/ui/backup.js:79
+msgid "Not Available"
+msgstr ""
+
+#: src/ui/backup.js:129 src/ui/backup.js:140
+msgid "Automatic Backup"
+msgstr ""
+
+#: src/ui/backup.js:132
+msgid "Keep a list of installed programs in a file"
+msgstr ""
+
+#: src/ui/backup.js:133
+msgid "Store it outside this computer to use it after a reinstall"
+msgstr ""
+
+#: src/ui/dialogs.js:25 src/ui/dialogs.js:30
+msgid "Cancel"
+msgstr ""
+
+#: src/ui/dialogs.js:26
+msgid "Continue"
+msgstr ""
+
+#: src/ui/dialogs.js:43 src/ui/window.js:170 src/ui/window.js:389
+msgid "Preferences"
+msgstr ""
+
+#: src/ui/dialogs.js:78
+msgid "Style"
+msgstr ""
+
+#: src/ui/dialogs.js:78
+msgid "Follow System"
+msgstr ""
+
+#: src/ui/dialogs.js:78
+msgid "Light"
+msgstr ""
+
+#: src/ui/dialogs.js:78
+msgid "Dark"
+msgstr ""
+
+#: src/ui/dialogs.js:79
+msgid "Language"
+msgstr ""
+
+#: src/ui/dialogs.js:79
+msgid "System Language"
+msgstr ""
+
+#: src/ui/dialogs.js:84
+msgid "The language can be changed when the running task has finished."
+msgstr ""
+
+#: src/ui/dialogs.js:110
+msgid "Full Changelog"
+msgstr ""
+
+#: src/ui/dialogs.js:111
+msgid "Contributors"
+msgstr ""
+
+#: src/ui/rows.js:70
+msgid "Working…"
+msgstr ""
+
+#: src/ui/rows.js:97
+msgid "Task Completed"
+msgstr ""
+
+#: src/ui/rows.js:97
+msgid "Task Failed"
+msgstr ""
+
+#: src/ui/rows.js:99
+#, javascript-format
+msgid "%s (%s) successfully completed."
+msgstr ""
+
+#: src/ui/rows.js:99
+#, javascript-format
+msgid "%s (%s) failed."
+msgstr ""
+
+#: src/ui/rows.js:124
+msgid "Finished!"
+msgstr ""
+
+#: src/ui/rows.js:126
+msgid "Error!"
+msgstr ""
+
+#: src/ui/window.js:72
+#, javascript-format
+msgid "License: %s"
+msgstr ""
+
+#: src/ui/window.js:132 src/ui/window.js:219
+msgid "No Results Found"
+msgstr ""
+
+#: src/ui/window.js:168
+msgid "Import Programs…"
+msgstr ""
+
+#: src/ui/window.js:169
+msgid "Export Programs…"
+msgstr ""
+
+#: src/ui/window.js:171
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/ui/window.js:172
+#, javascript-format
+msgid "About %s"
+msgstr ""
+
+#: src/ui/window.js:177
+msgid "Main Menu"
+msgstr ""
+
+#: src/ui/window.js:181 src/ui/window.js:224 src/ui/window.js:384
+msgid "Search"
+msgstr ""
+
+#: src/ui/window.js:220
+msgid "Checking…"
+msgstr ""
+
+#: src/ui/window.js:220
+msgid "No Programs Installed"
+msgstr ""
+
+#: src/ui/window.js:253
+msgid "System"
+msgstr ""
+
+#: src/ui/window.js:253 po/data.js:3
+msgid "Apps"
+msgstr ""
+
+#: src/ui/window.js:385
+msgid "End the search"
+msgstr ""
+
+#: src/ui/window.js:386
+msgid "Switch to a category"
+msgstr ""
+
+#: src/ui/window.js:387
+msgid "Previous or next category"
+msgstr ""
+
+#: src/ui/window.js:388
+msgid "Open the main menu"
+msgstr ""
+
+#: src/ui/window.js:390
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: src/ui/window.js:391
+#, javascript-format
+msgid "Close %s"
+msgstr ""
+
+#: src/ui/window.js:407
+msgid "General"
 msgstr ""
 
 #: po/data.js:3
