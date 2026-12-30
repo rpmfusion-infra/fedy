@@ -62,6 +62,7 @@ var FedyCli = class FedyCli {
             fedy.application.set_option_context_parameter_string("app.js");
             fedy.application.set_option_context_description("");
             fedy.application.set_option_context_summary(
+                "  fedy --gui\n" +
                 "  fedy <command>, see: fedy help\n" +
                 "  fedy --list [--oneline]\n" +
                 "  fedy [--force] [--status <plugin>]... [--remove <plugin>]... [--add <plugin>]..."

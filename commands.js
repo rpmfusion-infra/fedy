@@ -64,7 +64,7 @@ var Commands = class Commands {
 
         print("Usage: fedy <command>\n");
         Object.values(HELP).forEach(([usage, text]) => print("  fedy " + usage + "\n      " + text));
-        print("\nWithout a command, the window opens. <name> is shown by search and list.");
+        print("\nfedy --gui opens the window. <name> is shown by search and list.");
         return name ? 2 : 0;
     }
 

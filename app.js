@@ -1060,6 +1060,9 @@ class Application {
 
 let app = new Application();
 
-// A first word that is not an option is a command and needs no window
-System.exit(ARGV.length && !ARGV[0].startsWith("-") ? new Commands(app).run(ARGV)
-    : app.application.run([System.programInvocationName].concat(ARGV)));
+// --gui opens the window. Words are commands and, like a bare "fedy", need none
+const gui = ARGV[0] === "--gui";
+
+System.exit(!gui && !(ARGV[0] || "").startsWith("-")
+    ? new Commands(app).run(ARGV.length ? ARGV : ["help"])
+    : app.application.run([System.programInvocationName].concat(gui ? ARGV.slice(1) : ARGV)));

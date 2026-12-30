@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Changed
+- **Breaking:** `fedy` in a terminal shows the commands. `fedy --gui` opens the window; the application entry does this.
+
 ## 6.4.1 (2026-12-30)
 
 #### Fixed
