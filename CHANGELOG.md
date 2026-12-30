@@ -19,6 +19,9 @@
 - Cleanup deletes only files, not folders or links with a matching name.
 - Disable mouse acceleration and Touchpad tap set options the libinput driver reads.
 - Spotify, both long term kernels, the Eclipse icon, the NVIDIA legacy descriptions and the x86_64-only programs behave as described.
+- `make install` fails when a file cannot be copied.
+- The package requires polkit.
+- README lists the installation steps for Enterprise Linux and the current categories.
 
 #### Security
 - Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.

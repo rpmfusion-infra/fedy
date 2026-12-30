@@ -34,14 +34,15 @@
 
 | Category | For example |
 |----------|-------------|
-| Apps | password managers, chat, VPN and media |
+| AI | Claude, ChatGPT, OpenCode and other assistants |
 | Browsers | Brave, LibreWolf, Tor Browser, Vivaldi |
 | Command Line | Nushell, Yazi, Neomutt and cloud tools |
-| Development Tools | editors, IDEs, SDKs and toolchains |
+| Communication | Element, Slack, Telegram, Zoom |
+| Development Tools, IDEs and Editors | editors, IDEs, SDKs and toolchains |
 | Drivers | printers, Wi-Fi and other hardware |
-| Themes | GTK and icon themes |
-| Tweaks | system settings |
-| Utilities | codecs, fonts, archive formats and encryption |
+| Security, Remote Access, File Sharing | password managers, VPN, remote desktop and sync |
+| Multimedia, Office, Games, Terminals | and more applications |
+| Themes, Tweaks, Utilities | GTK and icon themes, system settings, codecs and fonts |
 
 ## Installation
 
@@ -50,9 +51,24 @@ Fedy runs on Fedora 43 and newer and on Enterprise Linux 9 and 10. It needs GTK4
 > [!WARNING]
 > **Enterprise Linux 8 is no longer supported** (RHEL, AlmaLinux, Rocky Linux). It has neither GTK4 nor libadwaita. 5.9.0 is the last release for it.
 
+On Fedora:
+
 ```sh
 # RPM Fusion
 sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+# Fedy COPR
+sudo dnf copr enable kwizart/fedy
+
+sudo dnf install fedy
+```
+
+On Enterprise Linux 9 and 10:
+
+```sh
+# EPEL and RPM Fusion
+sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-$(rpm -E %rhel).noarch.rpm
+sudo dnf install https://download1.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm https://download1.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-$(rpm -E %rhel).noarch.rpm
 
 # Fedy COPR
 sudo dnf copr enable kwizart/fedy

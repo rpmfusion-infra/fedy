@@ -44,6 +44,7 @@ Requires: sed
 Requires: tar
 Requires: wget
 Requires: jq
+Requires: polkit
 
 
 %description
