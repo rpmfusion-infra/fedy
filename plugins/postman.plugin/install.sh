@@ -13,7 +13,7 @@ fi
 URL="https://dl.pstmn.io/download/latest/linux$ARCH"
 FILE=${URL##*/}
 
-wget -c "$URL" -O "$FILE"
+wget "$URL" -O "$FILE" || exit 1
 
 if [[ ! -f "$FILE" ]]; then
 	exit 1

@@ -13,6 +13,12 @@
 - Enterprise Linux no longer offers programs that cannot be installed there, or that would leave a broken repository behind.
 - Numix themes are hidden on Fedora 45 and newer, where their packages no longer exist.
 - Docker, MongoDB and Temurin use the right repositories on Enterprise Linux.
+- Install and remove scripts report a failed step instead of success.
+- Downloads are fetched anew instead of resuming an old file; Firefox Developer Edition no longer takes over `/opt/firefox`.
+- Removing gives back what installing replaced: the SELinux mode, the Intel media driver, the Arduino desktop entries, and it no longer removes an NVIDIA driver it did not install.
+- Cleanup deletes only files, not folders or links with a matching name.
+- Disable mouse acceleration and Touchpad tap set options the libinput driver reads.
+- Spotify, both long term kernels, the Eclipse icon, the NVIDIA legacy descriptions and the x86_64-only programs behave as described.
 
 #### Security
 - Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.

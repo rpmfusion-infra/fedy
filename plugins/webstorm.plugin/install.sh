@@ -17,7 +17,7 @@ fi
 
 tar -xzf "$FILE" -C "/opt/" || exit 1
 
-mv /opt/WebStorm* "/opt/WebStorm"
+mv /opt/WebStorm* "/opt/WebStorm" || exit 1
 ln -sf "/opt/WebStorm/bin/webstorm.sh" "/usr/bin/webstorm"
 
 xdg-icon-resource install --novendor --size 128 "/opt/WebStorm/bin/webide.png" "webstorm"

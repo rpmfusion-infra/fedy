@@ -4,6 +4,7 @@
 	"description": "Zoom offers communications software that combines video conferencing, online meetings, chat, and mobile collaboration.",
 	"license": "Proprietary",
 	"category": "Communication",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

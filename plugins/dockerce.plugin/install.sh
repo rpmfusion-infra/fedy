@@ -8,7 +8,7 @@ else
   dnf config-manager --add-repo https://download.docker.com/linux/$dist/docker-ce.repo -y
 fi
 
-dnf install docker-ce -y
+dnf install docker-ce -y || exit 1
 
 # under pkexec USER is root
 [ -n "$PKEXEC_UID" ] && usermod -aG docker "$(id -nu "$PKEXEC_UID")"

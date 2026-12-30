@@ -1,7 +1,7 @@
 {
 	"icon": "nvidia-settings",
 	"label": "NVIDIA Legacy GPU driver - 470xx",
-	"description": "Install the legacy NVIDIA GPU driver for Fermi",
+	"description": "Install the legacy NVIDIA GPU driver for Kepler",
 	"license": "Proprietary",
 	"category": "Drivers",
 	"arch": ["x86_64"],
