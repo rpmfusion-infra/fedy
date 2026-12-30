@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Added
+- 23 programs from the fedora-extras COPR: balenaEtcher, CC Switch, electerm, Ensu, Ente Auth, Ente CLI, Ente Photos, Freelens, Gitify, Hiddify, Inso, Insomnia, MarkText, MongoDB Compass, MQTTX, MQTTX CLI, OpenCode, Rclone UI, SiYuan, VeraCrypt Console, Vesktop, Yaak and ytDownloader.
+
 ## 6.6.0 (2026-12-30)
 
 #### Changed

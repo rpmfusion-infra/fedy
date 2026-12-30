@@ -1,0 +1,19 @@
+{
+	"icon": "gitify",
+	"label": "Gitify",
+	"description": "GitHub notifications in the system tray",
+	"license": "MIT",
+	"category": "Development Tools",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query gitify" }
+	}
+}

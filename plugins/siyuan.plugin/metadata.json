@@ -1,0 +1,19 @@
+{
+	"icon": "siyuan",
+	"label": "SiYuan",
+	"description": "Notes and personal knowledge base",
+	"license": "AGPL-3.0-only",
+	"category": "Office",
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query siyuan" }
+	}
+}
