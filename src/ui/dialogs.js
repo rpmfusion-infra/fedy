@@ -39,26 +39,21 @@ export const Dialogs = {
     },
 
     _showPreferences() {
-        const dialog = new Adw.PreferencesWindow({
-            title: _("Preferences"),
-            transient_for: this._window,
-            modal: true,
-            search_enabled: false,
-            default_width: 440,
-            default_height: 320
-        });
+        const builder = this._loadUI("preferences");
+        const dialog = builder.get_object("preferences");
 
-        const row = (title, key, choices) => {
-            const combo = new Adw.ComboRow({
-                title: title,
-                model: Gtk.StringList.new(choices.map(([, text]) => text)),
-                selected: Math.max(0, choices.findIndex(([id]) => id === this._settings[key]))
-            });
+        dialog.set_transient_for(this._window);
+        builder.get_object("language_names").splice(1, 0, LANGUAGES.map(([, name]) => name));
 
+        // The choices are in the order of the list in the UI file
+        const bind = (id, choices) => {
+            const combo = builder.get_object(id);
+
+            combo.set_selected(Math.max(0, choices.indexOf(this._settings[id])));
             combo.connect("notify::selected", () => {
-                this._saveSetting(key, choices[combo.get_selected()][0]);
+                this._saveSetting(id, choices[combo.get_selected()]);
 
-                if (key === "style") {
+                if (id === "style") {
                     this._applyStyle();
                     return;
                 }
@@ -74,9 +69,11 @@ export const Dialogs = {
             return combo;
         };
 
-        const group = new Adw.PreferencesGroup();
-        const style = row(_("Style"), "style", [["system", _("Follow System")], ["light", _("Light")], ["dark", _("Dark")]]);
-        const language = row(_("Language"), "language", [["system", _("System Language")]].concat(LANGUAGES));
+        const group = builder.get_object("group");
+
+        bind("style", ["system", "light", "dark"]);
+
+        const language = bind("language", ["system", ...LANGUAGES.map(([code]) => code)]);
 
         // A new window would lose the state of a running task
         if (this._queue && this._queue.length) {
@@ -84,14 +81,7 @@ export const Dialogs = {
             group.set_description(_("The language can be changed when the running task has finished."));
         }
 
-        group.add(style);
-        group.add(language);
         group.add(this.backup.preferencesRow());
-
-        const page = new Adw.PreferencesPage();
-
-        page.add(group);
-        dialog.add(page);
         dialog.present();
     },
 

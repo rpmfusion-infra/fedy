@@ -2,6 +2,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gdk from 'gi://Gdk?version=4.0';
+import Gtk from 'gi://Gtk?version=4.0';
 import Adw from 'gi://Adw?version=1';
 import { Backup } from './core/backup.js';
 import { Plugins } from './core/plugins.js';
@@ -71,6 +72,15 @@ export class Application {
         this._loadPlugins();
         this._buildUI();
         this.backup.update();
+    }
+
+    // A builder for one of the layouts in data/ui, translated into the current language
+    _loadUI(name) {
+        const builder = new Gtk.Builder({ translation_domain: "fedy" });
+
+        builder.add_from_file(GLib.get_current_dir() + "/data/ui/compiled/" + name + ".ui");
+
+        return builder;
     }
 
     // Version of the newest release in the installed changelog

@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the fedy package.
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: fedy\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 19:01+0100\n"
+"POT-Creation-Date: 2026-12-30 19:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,43 +78,15 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: src/ui/dialogs.js:43 src/ui/window.js:170 src/ui/window.js:389
-msgid "Preferences"
-msgstr ""
-
-#: src/ui/dialogs.js:78
-msgid "Style"
-msgstr ""
-
-#: src/ui/dialogs.js:78
-msgid "Follow System"
-msgstr ""
-
-#: src/ui/dialogs.js:78
-msgid "Light"
-msgstr ""
-
-#: src/ui/dialogs.js:78
-msgid "Dark"
-msgstr ""
-
-#: src/ui/dialogs.js:79
-msgid "Language"
-msgstr ""
-
-#: src/ui/dialogs.js:79
-msgid "System Language"
-msgstr ""
-
-#: src/ui/dialogs.js:84
+#: src/ui/dialogs.js:81
 msgid "The language can be changed when the running task has finished."
 msgstr ""
 
-#: src/ui/dialogs.js:110
+#: src/ui/dialogs.js:100
 msgid "Full Changelog"
 msgstr ""
 
-#: src/ui/dialogs.js:111
+#: src/ui/dialogs.js:101
 msgid "Contributors"
 msgstr ""
 
@@ -148,83 +120,43 @@ msgstr ""
 msgid "Error!"
 msgstr ""
 
-#: src/ui/window.js:72
+#: src/ui/window.js:74
 #, javascript-format
 msgid "License: %s"
 msgstr ""
 
-#: src/ui/window.js:132 src/ui/window.js:219
-msgid "No Results Found"
-msgstr ""
-
-#: src/ui/window.js:168
-msgid "Import Programs…"
-msgstr ""
-
-#: src/ui/window.js:169
-msgid "Export Programs…"
-msgstr ""
-
-#: src/ui/window.js:171
-msgid "Keyboard Shortcuts"
-msgstr ""
-
-#: src/ui/window.js:172
+#: src/ui/window.js:154
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#: src/ui/window.js:177
-msgid "Main Menu"
+#: src/ui/window.js:191 data/ui/window.blp:80
+msgid "No Results Found"
 msgstr ""
 
-#: src/ui/window.js:181 src/ui/window.js:224 src/ui/window.js:384
-msgid "Search"
-msgstr ""
-
-#: src/ui/window.js:220
+#: src/ui/window.js:192
 msgid "Checking…"
 msgstr ""
 
-#: src/ui/window.js:220
+#: src/ui/window.js:192
 msgid "No Programs Installed"
 msgstr ""
 
-#: src/ui/window.js:253
+#: src/ui/window.js:196 data/ui/shortcuts.blp:14 data/ui/window.blp:45
+msgid "Search"
+msgstr ""
+
+#: src/ui/window.js:223
 msgid "System"
 msgstr ""
 
-#: src/ui/window.js:253 po/data.js:3
+#: src/ui/window.js:223 po/data.js:3
 msgid "Apps"
 msgstr ""
 
-#: src/ui/window.js:385
-msgid "End the search"
-msgstr ""
-
-#: src/ui/window.js:386
-msgid "Switch to a category"
-msgstr ""
-
-#: src/ui/window.js:387
-msgid "Previous or next category"
-msgstr ""
-
-#: src/ui/window.js:388
-msgid "Open the main menu"
-msgstr ""
-
-#: src/ui/window.js:390
-msgid "Keyboard shortcuts"
-msgstr ""
-
-#: src/ui/window.js:391
+#: src/ui/window.js:328
 #, javascript-format
 msgid "Close %s"
-msgstr ""
-
-#: src/ui/window.js:407
-msgid "General"
 msgstr ""
 
 #: po/data.js:3
@@ -337,4 +269,72 @@ msgstr ""
 
 #: po/data.js:5
 msgid "freeze the system"
+msgstr ""
+
+#: data/ui/preferences.blp:5 data/ui/shortcuts.blp:39 data/ui/window.blp:96
+msgid "Preferences"
+msgstr ""
+
+#: data/ui/preferences.blp:14
+msgid "Style"
+msgstr ""
+
+#: data/ui/preferences.blp:17
+msgid "Follow System"
+msgstr ""
+
+#: data/ui/preferences.blp:17
+msgid "Light"
+msgstr ""
+
+#: data/ui/preferences.blp:17
+msgid "Dark"
+msgstr ""
+
+#: data/ui/preferences.blp:23
+msgid "Language"
+msgstr ""
+
+#: data/ui/preferences.blp:26
+msgid "System Language"
+msgstr ""
+
+#: data/ui/shortcuts.blp:10
+msgid "General"
+msgstr ""
+
+#: data/ui/shortcuts.blp:19
+msgid "End the search"
+msgstr ""
+
+#: data/ui/shortcuts.blp:24
+msgid "Switch to a category"
+msgstr ""
+
+#: data/ui/shortcuts.blp:29
+msgid "Previous or next category"
+msgstr ""
+
+#: data/ui/shortcuts.blp:34
+msgid "Open the main menu"
+msgstr ""
+
+#: data/ui/shortcuts.blp:44
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: data/ui/window.blp:19
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.blp:94
+msgid "Import Programs…"
+msgstr ""
+
+#: data/ui/window.blp:95
+msgid "Export Programs…"
+msgstr ""
+
+#: data/ui/window.blp:97
+msgid "Keyboard Shortcuts"
 msgstr ""

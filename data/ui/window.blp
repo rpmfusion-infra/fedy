@@ -1,0 +1,98 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.NavigationSplitView split {
+  min-sidebar-width: 200;
+
+  sidebar: Adw.NavigationPage {
+    title: "Fedy";
+
+    Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        title-widget: Adw.WindowTitle { title: "Fedy"; };
+
+        [end]
+        MenuButton menubutton {
+          icon-name: "open-menu-symbolic";
+          menu-model: primary_menu;
+          tooltip-text: _("Main Menu");
+          primary: true;
+        }
+      }
+
+      content: ScrolledWindow {
+        hscrollbar-policy: never;
+
+        ListBox categories {
+          styles ["navigation-sidebar"]
+        }
+      };
+    }
+  };
+
+  content: Adw.NavigationPage {
+    title: "Fedy";
+
+    Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        title-widget: Adw.WindowTitle content_title { title: "Fedy"; };
+
+        [end]
+        ToggleButton searchbutton {
+          icon-name: "system-search-symbolic";
+          tooltip-text: _("Search");
+        }
+      }
+
+      [top]
+      SearchBar searchbar {
+        SearchEntry searchentry {
+          hexpand: true;
+        }
+      }
+
+      // A page for each category is added by the code
+      content: Stack stack {
+        transition-type: crossfade;
+        vexpand: true;
+
+        // Search results and installed programs of all categories, one below the other
+        StackPage {
+          name: "search";
+
+          child: ScrolledWindow {
+            hscrollbar-policy: never;
+
+            Adw.Clamp {
+              maximum-size: 800;
+              margin-top: 12;
+              margin-bottom: 12;
+              margin-start: 12;
+              margin-end: 12;
+
+              Box results {
+                orientation: vertical;
+                spacing: 18;
+
+                Label nothing {
+                  label: _("No Results Found");
+                  margin-top: 24;
+                  styles ["dim-label"]
+                }
+              }
+            }
+          };
+        }
+      };
+    }
+  };
+}
+
+menu primary_menu {
+  item (_("Import Programs…"), "app.import")
+  item (_("Export Programs…"), "app.export")
+  item (_("Preferences"), "app.preferences")
+  item (_("Keyboard Shortcuts"), "win.show-help-overlay")
+}

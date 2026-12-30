@@ -35,11 +35,13 @@ const ICONS = {
 
 export const Window = {
     _renderPlugins() {
-        const stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE, vexpand: true });
+        const builder = this._loadUI("window");
+        const [split, stack, results, nothing, searchbar, searchentry, searchbutton, menubutton, sidebar, contentTitle] =
+            ["split", "stack", "results", "nothing", "searchbar", "searchentry", "searchbutton", "menubutton",
+             "categories", "content_title"].map(id => builder.get_object(id));
         const categories = Object.keys(this._plugins).sort((a, b) => _(a).localeCompare(_(b)));
         const sections = [];
         const buttons = [];
-        const searchentry = new Gtk.SearchEntry({ hexpand: true });
         const matches = row => (row.plugin.label + row.plugin.description).toLowerCase()
                                    .indexOf(searchentry.get_text().toLowerCase()) > -1;
 
@@ -127,23 +129,9 @@ export const Window = {
                              category, _(category));
         }
 
-        // Search results and installed programs of all categories, one below the other
-        const results = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
-        const nothing = new Gtk.Label({ label: _("No Results Found"), margin_top: 24 });
-
-        nothing.add_css_class("dim-label");
-        results.append(nothing);
-        stack.add_named(new Gtk.ScrolledWindow({
-            hscrollbar_policy: Gtk.PolicyType.NEVER,
-            child: new Adw.Clamp({ maximum_size: 800, margin_top: 12, margin_bottom: 12,
-                                   margin_start: 12, margin_end: 12, child: results })
-        }), "search");
-
-        const searchbar = new Gtk.SearchBar({ child: searchentry, key_capture_widget: this._window });
-
+        searchbar.set_key_capture_widget(this._window);
         searchbar.connect_entry(searchentry);
 
-        // The primary menu comes first so it sits at the end of the sidebar's header bar
         const about = new Gio.SimpleAction({ name: "about" });
 
         about.connect("activate", () => this._showAbout());
@@ -163,26 +151,10 @@ export const Window = {
             this.application.add_action(action);
         }
 
-        const menu = new Gio.Menu();
-
-        menu.append(_("Import Programs…"), "app.import");
-        menu.append(_("Export Programs…"), "app.export");
-        menu.append(_("Preferences"), "app.preferences");
-        menu.append(_("Keyboard Shortcuts"), "win.show-help-overlay");
-        menu.append(fill(_("About %s"), APP_NAME), "app.about");
-
-        const menubutton = new Gtk.MenuButton({
-            icon_name: "open-menu-symbolic",
-            menu_model: menu,
-            tooltip_text: _("Main Menu"),
-            primary: true
-        });
-
-        const searchbutton = new Gtk.ToggleButton({ icon_name: "system-search-symbolic", tooltip_text: _("Search") });
+        builder.get_object("primary_menu").append(fill(_("About %s"), APP_NAME), "app.about");
 
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
 
-        const sidebar = new Gtk.ListBox();
         // Sidebar order: what is installed, the programs, then what changes the system
         const entries = [INSTALLED, ...categories.filter(c => !SYSTEM.includes(c)),
                          ...categories.filter(c => SYSTEM.includes(c))];
@@ -239,8 +211,6 @@ export const Window = {
 
         searchentry.connect("search-changed", search);
 
-        sidebar.add_css_class("navigation-sidebar");
-
         for (const name of entries) {
             const box = new Gtk.Box({ spacing: 12, margin_top: 8, margin_bottom: 8 });
 
@@ -262,33 +232,6 @@ export const Window = {
             } else {
                 row.set_header(null);
             }
-        });
-
-        const contentTitle = new Adw.WindowTitle({ title: APP_NAME });
-
-        const sidebarHeader = new Adw.HeaderBar({ title_widget: new Adw.WindowTitle({ title: APP_NAME }) });
-
-        sidebarHeader.pack_end(menubutton);
-
-        const sidebarView = new Adw.ToolbarView({
-            content: new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER, child: sidebar })
-        });
-
-        sidebarView.add_top_bar(sidebarHeader);
-
-        const contentHeader = new Adw.HeaderBar({ title_widget: contentTitle });
-
-        contentHeader.pack_end(searchbutton);
-
-        const contentView = new Adw.ToolbarView({ content: stack });
-
-        contentView.add_top_bar(contentHeader);
-        contentView.add_top_bar(searchbar);
-
-        const split = new Adw.NavigationSplitView({
-            sidebar: new Adw.NavigationPage({ child: sidebarView, title: APP_NAME }),
-            content: new Adw.NavigationPage({ child: contentView, title: APP_NAME }),
-            min_sidebar_width: 200
         });
 
         // Narrow windows show icons instead of button texts
@@ -380,32 +323,9 @@ export const Window = {
     },
 
     _shortcutsWindow() {
-        let shortcuts = [
-            ["<Primary>f", _("Search")],
-            ["Escape", _("End the search")],
-            ["<Alt>1...9", _("Switch to a category")],
-            ["<Primary>Page_Up <Primary>Page_Down", _("Previous or next category")],
-            ["F10", _("Open the main menu")],
-            ["<Primary>comma", _("Preferences")],
-            ["<Primary>question", _("Keyboard shortcuts")],
-            ["<Primary>w <Primary>q", fill(_("Close %s"), APP_NAME)]
-        ];
+        const builder = this._loadUI("shortcuts");
 
-        let items = shortcuts.map(([accelerator, title]) =>
-            '<child><object class="GtkShortcutsShortcut">' +
-            '<property name="visible">1</property>' +
-            '<property name="accelerator">' + GLib.markup_escape_text(accelerator, -1) + '</property>' +
-            '<property name="title">' + GLib.markup_escape_text(title, -1) + '</property>' +
-            '</object></child>').join("");
-
-        // GTK can only fill a shortcuts window reliably from a UI definition
-        let builder = Gtk.Builder.new_from_string(
-            '<interface><object class="GtkShortcutsWindow" id="shortcuts"><property name="modal">1</property>' +
-            '<child><object class="GtkShortcutsSection"><property name="visible">1</property>' +
-            '<property name="section-name">general</property>' +
-            '<child><object class="GtkShortcutsGroup"><property name="visible">1</property>' +
-            '<property name="title">' + GLib.markup_escape_text(_("General"), -1) + '</property>' + items +
-            '</object></child></object></child></object></interface>', -1);
+        builder.get_object("close").title = fill(_("Close %s"), APP_NAME);
 
         return builder.get_object("shortcuts");
     },

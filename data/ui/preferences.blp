@@ -1,0 +1,31 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.PreferencesWindow preferences {
+  title: _("Preferences");
+  modal: true;
+  search-enabled: false;
+  default-width: 440;
+  default-height: 320;
+
+  Adw.PreferencesPage {
+    Adw.PreferencesGroup group {
+      Adw.ComboRow style {
+        title: _("Style");
+
+        model: StringList {
+          strings [_("Follow System"), _("Light"), _("Dark")]
+        };
+      }
+
+      // The languages are added by the code, each under its own name
+      Adw.ComboRow language {
+        title: _("Language");
+
+        model: StringList language_names {
+          strings [_("System Language")]
+        };
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+using Gtk 4.0;
+
+ShortcutsWindow shortcuts {
+  modal: true;
+
+  ShortcutsSection {
+    section-name: "general";
+
+    ShortcutsGroup {
+      title: _("General");
+
+      ShortcutsShortcut {
+        accelerator: "<Primary>f";
+        title: _("Search");
+      }
+
+      ShortcutsShortcut {
+        accelerator: "Escape";
+        title: _("End the search");
+      }
+
+      ShortcutsShortcut {
+        accelerator: "<Alt>1...9";
+        title: _("Switch to a category");
+      }
+
+      ShortcutsShortcut {
+        accelerator: "<Primary>Page_Up <Primary>Page_Down";
+        title: _("Previous or next category");
+      }
+
+      ShortcutsShortcut {
+        accelerator: "F10";
+        title: _("Open the main menu");
+      }
+
+      ShortcutsShortcut {
+        accelerator: "<Primary>comma";
+        title: _("Preferences");
+      }
+
+      ShortcutsShortcut {
+        accelerator: "<Primary>question";
+        title: _("Keyboard shortcuts");
+      }
+
+      // The title holds the program's name and is set by the code
+      ShortcutsShortcut close {
+        accelerator: "<Primary>w <Primary>q";
+      }
+    }
+  }
+}
