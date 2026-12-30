@@ -24,6 +24,7 @@
 - README lists the installation steps for Enterprise Linux and the current categories.
 
 #### Security
+- Every step that needs root asks for the password; an earlier approval is no longer reused.
 - Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
 - ONLYOFFICE, Insync and Light Table are downloaded over HTTPS.
 - The warning about destructive commands also sees commands started through `run-as-root`, `sudo` or `pkexec`.
