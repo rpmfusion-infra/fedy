@@ -4,6 +4,7 @@
 	"description": "A cross-platform, GPU-accelerated terminal emulator ",
 	"license": "Apache License 2.0",
 	"category": "Terminals",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

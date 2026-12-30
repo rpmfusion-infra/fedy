@@ -4,6 +4,7 @@
 	"description": "Notes and personal knowledge base",
 	"license": "AGPL-3.0-only",
 	"category": "Office",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

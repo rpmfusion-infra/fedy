@@ -13,5 +13,6 @@ Section "InputClass"
        Identifier "tap-by-default"
        MatchIsTouchpad "on"
        Option "TapButton1" "1"
+       Option "Tapping" "on"
 EndSection
 EOF

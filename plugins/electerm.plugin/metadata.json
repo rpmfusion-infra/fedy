@@ -4,6 +4,7 @@
 	"description": "Terminal with SSH, SFTP and serial connections",
 	"license": "MIT",
 	"category": "Remote Access",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -4,6 +4,7 @@
 	"description": "Dropbox integration for the GNOME file manager.",
 	"license": [ "GPL", "CC-BY-ND-3" ],
 	"category": "File Sharing",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

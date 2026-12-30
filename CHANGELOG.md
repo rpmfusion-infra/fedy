@@ -1,9 +1,34 @@
 ## Unreleased
 
 #### Fixed
+- A program with a running task cannot be started again, and Import Programs installs what it lists even when the window is out of date.
+- The open window no longer overwrites a backup setting changed with `fedy backup`.
+- Automatic Backup refuses a file that is not a program list, and writes through a symlink instead of replacing it.
+- An incomplete or malformed user plugin no longer breaks the window or hangs the terminal commands.
+- Programs are sorted alphabetically, whether their name starts with a capital letter or not.
+- `fedy export` and `fedy backup` refuse an unknown option instead of writing a file with its name.
+- The older options report a word they cannot use instead of dropping it, and remove before they add, one at a time.
+- `fedy list --installed` and `fedy info` no longer call an applied tweak installed.
+- The warning about a suspicious command names an option that works.
+- Enterprise Linux no longer offers programs that cannot be installed there, or that would leave a broken repository behind.
+- Numix themes are hidden on Fedora 45 and newer, where their packages no longer exist.
+- Docker, MongoDB and Temurin use the right repositories on Enterprise Linux.
+- Install and remove scripts report a failed step instead of success.
+- Downloads are fetched anew instead of resuming an old file; Firefox Developer Edition no longer takes over `/opt/firefox`.
+- Removing gives back what installing replaced: the SELinux mode, the Intel media driver, the Arduino desktop entries, and it no longer removes an NVIDIA driver it did not install.
+- Cleanup deletes only files, not folders or links with a matching name.
+- Disable mouse acceleration and Touchpad tap set options the libinput driver reads.
+- Spotify, both long term kernels, the Eclipse icon, the NVIDIA legacy descriptions and the x86_64-only programs behave as described.
 - `make install` fails when a file cannot be copied.
 - The package requires polkit.
 - README lists the installation steps for Enterprise Linux and the current categories.
+
+#### Security
+- Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
+- ONLYOFFICE, Insync and Light Table are downloaded over HTTPS.
+- The warning about destructive commands also sees commands started through `run-as-root`, `sudo` or `pkexec`.
+- `sudo make install` no longer leaves installed files owned by the user who built them.
+- Docker says that installing it adds you to the docker group, which amounts to root access.
 
 ## 6.7.0 (2026-12-30)
 

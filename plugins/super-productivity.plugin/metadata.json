@@ -4,6 +4,7 @@
 	"description": "To-do list and time tracker",
 	"license": "MIT",
 	"category": "Office",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

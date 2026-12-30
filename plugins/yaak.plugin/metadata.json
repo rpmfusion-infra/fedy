@@ -4,6 +4,7 @@
 	"description": "Client for REST, GraphQL and gRPC APIs",
 	"license": "MIT",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -4,6 +4,7 @@
 	"description": "Graphical interface for MongoDB",
 	"license": "SSPL-1.0",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

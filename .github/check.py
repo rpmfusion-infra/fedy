@@ -28,6 +28,9 @@ for path in sorted(glob.glob('plugins/*.plugin/metadata.json')):
         arch = data.get('arch', ['x86_64'])
         if not isinstance(arch, list) or not arch or set(arch) - {'x86_64', 'aarch64'}:
             errors.append(f'{path}: "arch" must list x86_64 or aarch64')
+        distro = data.get('distro', ['fedora'])
+        if not isinstance(distro, list) or not distro or set(distro) - {'fedora', 'el9', 'el10'}:
+            errors.append(f'{path}: "distro" must list fedora, el9 or el10')
         name = (data.get('category'), data.get('label'))
         if name in labels:
             errors.append(f'{path}: same label as {labels[name]}')

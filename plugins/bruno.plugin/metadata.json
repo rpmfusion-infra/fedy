@@ -4,6 +4,7 @@
 	"description": "API client with plain text collections",
 	"license": "MIT",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

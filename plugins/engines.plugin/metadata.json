@@ -4,6 +4,7 @@
 	"description": "Used by GTK themes to draw widgets.",
 	"license": [ "LGPLv2", "LGPLv3" ],
 	"category": "Utilities",
+	"distro": ["fedora", "el9"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

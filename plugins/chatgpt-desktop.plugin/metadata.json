@@ -4,6 +4,7 @@
 	"description": "Official ChatGPT desktop application by OpenAI.",
 	"license": "Proprietary",
 	"category": "AI",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

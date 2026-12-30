@@ -4,6 +4,7 @@
 	"description": "Google's UI toolkit for building natively compiled applications for mobile, web, and desktop from a single codebase. Includes Dart SDK.",
 	"license": "BSD-3-Clause",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

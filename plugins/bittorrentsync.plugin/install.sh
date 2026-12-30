@@ -13,7 +13,7 @@ cd "$CACHEDIR"
 URL=https://download-cdn.resilio.com/stable/linux/$ARCH/0/resilio-sync_$ARCH.tar.gz
 FILE=${URL##*/}
 
-wget -c "$URL" -O "$FILE"
+wget "$URL" -O "$FILE" || exit 1
 
 if [[ ! -f "$FILE" ]]; then
 	exit 1

@@ -4,6 +4,7 @@
 	"description": "Official Claude desktop application by Anthropic.",
 	"license": "Proprietary",
 	"category": "AI",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

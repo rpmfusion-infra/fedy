@@ -7,11 +7,11 @@
 	"scripts": {
 		"exec": {
 			"label": "Setup",
-			"command": "run-as-root sed -i s/^SELINUX=.*$/SELINUX=permissive/g /etc/selinux/config"
+			"command": "run-as-root -s setup.sh"
 		},
 		"undo": {
 			"label": "Revert",
-			"command": "run-as-root sed -i s/^SELINUX=.*$/SELINUX=enforcing/g /etc/selinux/config"
+			"command": "run-as-root -s revert.sh"
 		},
 		"status": { "command": "grep --quiet ^SELINUX=permissive$ /etc/selinux/config" }
 	}

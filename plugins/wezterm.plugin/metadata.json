@@ -4,6 +4,7 @@
 	"description": "GPU-accelerated terminal emulator and multiplexer, nightly build from its author",
 	"license": "MIT",
 	"category": "Terminals",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

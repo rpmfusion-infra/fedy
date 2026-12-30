@@ -4,12 +4,6 @@
 # so use the official tarball and verify it against the update API checksum.
 set -e
 
-# Windsurf is now Devin Desktop; drop the dead repository and old packages.
-rm -f /etc/yum.repos.d/windsurf.repo
-for pkg in windsurf devin-desktop; do
-	if rpm -q "$pkg" >/dev/null; then dnf remove -y "$pkg"; fi
-done
-
 JSON=$(curl -fsSL https://windsurf-stable.codeium.com/api/update/linux-x64/stable/latest)
 URL=$(grep -oP '"url":"\Khttps://windsurf-stable\.codeiumdata\.com/[^"]+' <<<"$JSON")
 SHA=$(grep -oP '"sha256hash":"\K[0-9a-f]+' <<<"$JSON")
@@ -21,6 +15,12 @@ echo "$SHA  $TMP/devin.tar.gz" | sha256sum -c -
 mkdir "$TMP/app"
 tar -xzf "$TMP/devin.tar.gz" -C "$TMP/app" --strip-components=1
 test -x "$TMP/app/bin/devin-desktop"
+
+# Windsurf is now Devin Desktop; drop the dead repository and old packages.
+rm -f /etc/yum.repos.d/windsurf.repo
+for pkg in windsurf devin-desktop; do
+	if rpm -q "$pkg" >/dev/null; then dnf remove -y "$pkg"; fi
+done
 
 rm -rf /opt/devin-desktop
 mv "$TMP/app" /opt/devin-desktop

@@ -4,6 +4,7 @@
 	"description": "Graphical interface for rclone",
 	"license": "Apache-2.0",
 	"category": "File Sharing",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

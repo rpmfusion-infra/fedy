@@ -1,7 +1,7 @@
 {
 	"icon": "nvidia-settings",
 	"label": "NVIDIA Legacy GPU driver - 580xx",
-	"description": "Install the legacy NVIDIA GPU driver for Fermi",
+	"description": "Install the legacy NVIDIA GPU driver for Maxwell, Pascal and Volta",
 	"license": "Proprietary",
 	"category": "Drivers",
 	"scripts": {

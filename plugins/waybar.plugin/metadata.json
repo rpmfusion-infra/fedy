@@ -4,6 +4,7 @@
 	"description": "Highly customizable Wayland bar for Sway and Wlroots based compositors.",
 	"license": "MIT",
 	"category": "Utilities",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

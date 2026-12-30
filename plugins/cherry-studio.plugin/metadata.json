@@ -4,6 +4,7 @@
 	"description": "Desktop client for several AI model providers",
 	"license": "AGPL-3.0-only",
 	"category": "AI",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

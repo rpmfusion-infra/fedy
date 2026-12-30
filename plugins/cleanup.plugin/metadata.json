@@ -7,7 +7,7 @@
 	"scripts": {
 		"exec": {
 			"label": "Cleanup",
-			"command": "run-as-root find /home/ -type f -name .DS_Store -delete -o -name desktop.ini -delete -o -name Thumbs.db -delete -o -name *~ -delete"
+			"command": "run-as-root find /home/ -type f \\( -name .DS_Store -o -name desktop.ini -o -name Thumbs.db -o -name *~ \\) -delete"
 		}
 	}
 }

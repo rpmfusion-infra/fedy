@@ -1,15 +1,15 @@
 #!/bin/bash
 
-CACHEDIR="/var/cache/fedy/firefox-developer"
-FILE="firefox-developer.tar.bz2"
 URL="https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=linux64&lang=en-US"
 DIR="/opt/firefox-developer"
 
-[[ -d $CACHEDIR ]] || mkdir -p $CACHEDIR
-[[ -f "$CACHEDIR/$FILE" ]] || wget -c "$URL" -O "$CACHEDIR/$FILE"
+TMP=$(mktemp -d /var/tmp/fedy-firefox.XXXXXX) || exit 1
+trap 'rm -rf "$TMP"' EXIT
 
-tar xf "$CACHEDIR/$FILE" -C "/opt" || exit 1
-mv "/opt/firefox" $DIR
+wget "$URL" -O "$TMP/firefox.tar" || exit 1
+tar xf "$TMP/firefox.tar" -C "$TMP" || exit 1
+rm -rf "$DIR"
+mv "$TMP/firefox" "$DIR" || exit 1
 
 user=$(logname)
 [[ -n $user ]] && chown -R $user $DIR
