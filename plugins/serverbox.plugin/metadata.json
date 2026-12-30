@@ -3,7 +3,7 @@
 	"label": "ServerBox",
 	"description": "Server monitoring and management with SSH and SFTP",
 	"license": "AGPL-3.0-only",
-	"category": "Apps",
+	"category": "Remote Access",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

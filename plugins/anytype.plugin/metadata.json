@@ -3,7 +3,7 @@
 	"label": "Anytype",
 	"description": "Local-first notes and knowledge base",
 	"license": "LicenseRef-Any-Source-Available-1.0",
-	"category": "Apps",
+	"category": "Office",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

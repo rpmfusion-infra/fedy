@@ -3,7 +3,7 @@
 	"label": "Ferdium",
 	"description": "All your messaging services in one window",
 	"license": "Apache-2.0",
-	"category": "Apps",
+	"category": "Communication",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

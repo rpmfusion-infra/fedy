@@ -3,7 +3,7 @@
 	"label": "Tailscale",
 	"description": "Tailscale makes creating software-defined networks easy: securely connecting users, services, and devices.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Security",
 	"scripts": {
 		"exec": {
 			"label": "Install",

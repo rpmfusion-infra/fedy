@@ -4,7 +4,7 @@
 	"description": "The Smartest JavaScript IDE.",
 	"license": "Commercial",
 	"proprietary": true,
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

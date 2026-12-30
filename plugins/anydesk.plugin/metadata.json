@@ -3,7 +3,7 @@
 	"label": "Anydesk",
 	"description": "The Linux Remote Desktop App",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Remote Access",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

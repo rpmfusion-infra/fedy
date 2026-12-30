@@ -157,3 +157,36 @@ msgstr "报告问题"
 
 msgid "Contributors"
 msgstr "贡献者"
+
+msgid "AI"
+msgstr "人工智能"
+
+msgid "Communication"
+msgstr "通信"
+
+msgid "Security"
+msgstr "安全"
+
+msgid "File Sharing"
+msgstr "文件共享"
+
+msgid "Remote Access"
+msgstr "远程访问"
+
+msgid "Multimedia"
+msgstr "多媒体"
+
+msgid "Games"
+msgstr "游戏"
+
+msgid "Office"
+msgstr "办公"
+
+msgid "Terminals"
+msgstr "终端"
+
+msgid "IDEs and Editors"
+msgstr "IDE 和编辑器"
+
+msgid "Previous or next category"
+msgstr "上一个或下一个分类"

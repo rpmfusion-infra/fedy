@@ -3,7 +3,7 @@
 	"label": "Teams for Linux",
 	"description": "Unofficial Microsoft Teams client for Linux using Electron. It uses the Web App and wraps it as a standalone application using Electron.",
 	"license": "GPLv3",
-	"category": "Apps",
+	"category": "Communication",
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -3,7 +3,7 @@
 	"label": "Only Office",
 	"description": "The most secure way to create, edit and collaborate on business documents online",
 	"license": "GPLv3",
-	"category": "Apps",
+	"category": "Office",
 	"scripts": {
 		"exec": {
 			"label": "Install",

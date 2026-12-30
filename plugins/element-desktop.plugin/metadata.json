@@ -3,7 +3,7 @@
 	"label": "Element Desktop",
 	"description": "A glossy Matrix collaboration client - desktop",
 	"license": "AGPL-3.0-only OR GPL-3.0-only",
-	"category": "Apps",
+	"category": "Communication",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

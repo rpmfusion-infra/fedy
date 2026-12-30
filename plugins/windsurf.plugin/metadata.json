@@ -3,7 +3,7 @@
 	"label": "Devin Desktop (Windsurf)",
 	"description": "AI-powered code editor by Codeium.",
 	"license": "Proprietary",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

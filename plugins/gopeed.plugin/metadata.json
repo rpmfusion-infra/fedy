@@ -3,7 +3,7 @@
 	"label": "Gopeed",
 	"description": "Download manager for HTTP, BitTorrent and magnet links",
 	"license": "GPL-3.0-only",
-	"category": "Apps",
+	"category": "File Sharing",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "Waybar",
 	"description": "Highly customizable Wayland bar for Sway and Wlroots based compositors.",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Utilities",
 	"scripts": {
 		"exec": {
 			"label": "Install",

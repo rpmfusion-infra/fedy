@@ -3,7 +3,7 @@
 	"label": "Ghostty",
 	"description": "Fast terminal emulator with native UI",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Terminals",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

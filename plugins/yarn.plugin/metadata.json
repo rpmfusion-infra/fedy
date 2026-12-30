@@ -3,7 +3,7 @@
 	"label": "yarn",
 	"description": "Yarn is a modern package manager split into various packages for NodeJS",
 	"license": "BSD 2-Clause License",
-	"category": "Apps",
+	"category": "Development Tools",
 	"scripts": {
 		"exec": {
 			"label": "Install",

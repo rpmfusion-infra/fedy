@@ -3,7 +3,7 @@
 	"label": "Super Productivity",
 	"description": "To-do list and time tracker",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Office",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

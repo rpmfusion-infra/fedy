@@ -157,3 +157,36 @@ msgstr "Informar de un problema"
 
 msgid "Contributors"
 msgstr "Colaboradores"
+
+msgid "AI"
+msgstr "IA"
+
+msgid "Communication"
+msgstr "Comunicación"
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "File Sharing"
+msgstr "Compartir archivos"
+
+msgid "Remote Access"
+msgstr "Acceso remoto"
+
+msgid "Multimedia"
+msgstr "Multimedia"
+
+msgid "Games"
+msgstr "Juegos"
+
+msgid "Office"
+msgstr "Oficina"
+
+msgid "Terminals"
+msgstr "Terminales"
+
+msgid "IDEs and Editors"
+msgstr "IDE y editores"
+
+msgid "Previous or next category"
+msgstr "Categoría anterior o siguiente"

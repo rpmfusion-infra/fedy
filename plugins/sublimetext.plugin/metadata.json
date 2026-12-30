@@ -3,7 +3,7 @@
 	"label": "Sublime Text 3",
 	"description": "Sophisticated text editor for code, markup and prose.",
 	"license": "Proprietary",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

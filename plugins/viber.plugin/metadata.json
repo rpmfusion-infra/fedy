@@ -3,7 +3,7 @@
 	"label": "Viber",
 	"description": "Free calls, text and picture sharing with anyone, anywhere.",
 	"license": "Adware",
-	"category": "Apps",
+	"category": "Communication",
 	"scripts": {
 		"exec": {
 			"label": "Install",

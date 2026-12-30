@@ -3,7 +3,7 @@
 	"label": "Google Web Designer",
 	"description": "Create engaging, interactive HTML5-based designs that run on any device",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Development Tools",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

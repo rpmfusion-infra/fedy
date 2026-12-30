@@ -3,7 +3,7 @@
 	"label": "Proton Meet",
 	"description": "End-to-end encrypted video conferencing from Proton",
 	"license": "GPL-3.0-or-later",
-	"category": "Apps",
+	"category": "Communication",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

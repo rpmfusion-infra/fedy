@@ -3,7 +3,7 @@
 	"label": "Yatta Eclipse Launcher",
 	"description": "An Eclipse toolbox to install and manage eclipse products and profiles",
 	"license": "Free",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

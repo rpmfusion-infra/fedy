@@ -157,3 +157,36 @@ msgstr "Сообщить о проблеме"
 
 msgid "Contributors"
 msgstr "Участники"
+
+msgid "AI"
+msgstr "ИИ"
+
+msgid "Communication"
+msgstr "Общение"
+
+msgid "Security"
+msgstr "Безопасность"
+
+msgid "File Sharing"
+msgstr "Обмен файлами"
+
+msgid "Remote Access"
+msgstr "Удалённый доступ"
+
+msgid "Multimedia"
+msgstr "Мультимедиа"
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Office"
+msgstr "Офис"
+
+msgid "Terminals"
+msgstr "Терминалы"
+
+msgid "IDEs and Editors"
+msgstr "IDE и редакторы"
+
+msgid "Previous or next category"
+msgstr "Предыдущая или следующая категория"

@@ -3,7 +3,7 @@
 	"label": "Mattermost",
 	"description": "Desktop client for Mattermost team chat",
 	"license": "Apache-2.0",
-	"category": "Apps",
+	"category": "Communication",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "Eclipse for Scout Developers",
 	"description": "Eclipse Scout is a framework to develop Java/Eclipse based business applications that run on the desktop, in browsers, and on mobile devices. This package includes a complete SDK, useful developer tools and source code.",
 	"license": "EPL-2.0",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "Obsidian",
 	"description": "A powerful knowledge base on top of a local folder of plain text Markdown files.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Office",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

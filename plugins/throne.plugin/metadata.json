@@ -3,7 +3,7 @@
 	"label": "Throne",
 	"description": "Proxy configuration manager based on sing-box",
 	"license": "GPL-3.0-or-later",
-	"category": "Apps",
+	"category": "Security",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

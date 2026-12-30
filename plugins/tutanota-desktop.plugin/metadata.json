@@ -3,7 +3,7 @@
 	"label": "Tuta Mail (Tutanota) Desktop",
 	"description": "Official desktop client for the end-to-end encrypted e-mail service Tuta / Tutanota.",
 	"license": "GPL-3.0+",
-	"category": "Apps",
+	"category": "Communication",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

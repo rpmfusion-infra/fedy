@@ -3,7 +3,7 @@
 	"label": "LightTable",
 	"description": "The next generation code editor.",
 	"license": "MIT",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

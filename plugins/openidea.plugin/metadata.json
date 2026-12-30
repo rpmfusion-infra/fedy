@@ -3,7 +3,7 @@
 	"label": "OpenIDEA",
 	"description": "IDE for running several coding agents in parallel",
 	"license": "Apache-2.0",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

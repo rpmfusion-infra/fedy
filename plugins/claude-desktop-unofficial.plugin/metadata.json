@@ -3,7 +3,7 @@
 	"label": "Claude Desktop",
 	"description": "Claude's Desktop client made by Anthropic. Originally released as a Debian (.deb) file, altered to work on rpm-based distros by aaddrick.",
 	"license": "Apache-2.0, MIT",
-	"category": "Apps",
+	"category": "AI",
 	"scripts": {
 		"exec": {
 			"label": "Install",

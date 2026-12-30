@@ -3,7 +3,7 @@
 	"label": "Clash Verge",
 	"description": "Graphical proxy client based on Mihomo",
 	"license": "GPL-3.0-only",
-	"category": "Apps",
+	"category": "Security",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

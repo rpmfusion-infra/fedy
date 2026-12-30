@@ -3,7 +3,7 @@
 	"label": "Eclipse IDE for Java and DSL Developers",
 	"description": "The essential tools for Java and DSL developers, including a Java & Xtend IDE, a DSL Framework (Xtext), a Git client, XML Editor, and Maven integration.",
 	"license": "EPL-2.0",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

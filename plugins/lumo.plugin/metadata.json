@@ -3,7 +3,7 @@
 	"label": "Lumo",
 	"description": "Desktop client for Lumo, the private AI assistant from Proton",
 	"license": "GPL-3.0-only",
-	"category": "Apps",
+	"category": "AI",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "FortiClient",
 	"description": "Endpoint Protection Suite from Fortinet",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Security",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

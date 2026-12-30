@@ -3,7 +3,7 @@
 	"label": "JDownloader 2",
 	"description": "Java-based download manager for one-click hosting sites like Rapidshare, MEGA, and many others. Self-updates at first launch.",
 	"license": "GPL-3.0+",
-	"category": "Apps",
+	"category": "File Sharing",
 	"scripts": {
 		"exec": {
 			"label": "Install",

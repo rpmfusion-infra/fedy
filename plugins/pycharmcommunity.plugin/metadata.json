@@ -3,7 +3,7 @@
 	"label": "PyCharm Community Edition",
 	"description": "Python IDE & Django IDE for Web Developers.",
 	"license": "Apache-2.0",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"scripts": {
 		"exec": {
 			"label": "Install",

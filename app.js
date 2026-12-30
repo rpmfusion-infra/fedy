@@ -51,7 +51,7 @@ class Application {
         const monitor = Gdk.Display.get_default().get_monitors().get_item(0);
         const area = monitor.get_geometry();
 
-        this._window.set_default_size(Math.min(900, area.width - 40), Math.min(640, area.height - 120));
+        this._window.set_default_size(Math.min(900, area.width - 40), Math.min(720, area.height - 120));
         this._window.present();
 
         // Hide the window if any task is running
@@ -463,7 +463,7 @@ class Application {
 
     _renderPlugins() {
         const stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE, vexpand: true });
-        const categories = Object.keys(this._plugins).sort();
+        const categories = Object.keys(this._plugins).sort((a, b) => _(a).localeCompare(_(b)));
         const lists = [];
         const buttons = [];
         const searchentry = new Gtk.SearchEntry({ hexpand: true });
@@ -630,7 +630,10 @@ class Application {
         this._window.set_content(split);
 
         this._selectCategory = name => {
-            sidebar.select_row(sidebar.get_row_at_index(categories.indexOf(name)));
+            const row = sidebar.get_row_at_index(categories.indexOf(name));
+
+            sidebar.select_row(row);
+            row.grab_focus(); // scrolls a long sidebar to the row
             split.set_show_content(true);
         };
 
@@ -655,6 +658,15 @@ class Application {
             addAction("view" + (i + 1), ["<Alt>" + (i + 1)], () => this._selectCategory(category));
         });
 
+        const step = offset => {
+            const i = categories.indexOf(this._stack.get_visible_child_name()) + offset;
+
+            this._selectCategory(categories[(i + categories.length) % categories.length]);
+        };
+
+        addAction("previous", ["<Primary>Page_Up"], () => step(-1));
+        addAction("next", ["<Primary>Page_Down"], () => step(1));
+
         searchbar.connect("notify::search-mode-enabled",
                           () => {
                               searchbutton.set_active(searchbar.get_search_mode());
@@ -672,7 +684,8 @@ class Application {
         let shortcuts = [
             ["<Primary>f", _("Search")],
             ["Escape", _("End the search")],
-            ["<Alt>1...8", _("Switch to a category")],
+            ["<Alt>1...9", _("Switch to a category")],
+            ["<Primary>Page_Up <Primary>Page_Down", _("Previous or next category")],
             ["F10", _("Open the main menu")],
             ["<Primary>comma", _("Preferences")],
             ["<Primary>question", _("Keyboard shortcuts")],

@@ -3,7 +3,7 @@
 	"label": "RStudio",
 	"description": "Open source IDE for R with built in tools for plotting and viewing data.",
 	"license": "AGPL",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "Orca IDE",
 	"description": "IDE for running several coding agents in parallel",
 	"license": "MIT",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

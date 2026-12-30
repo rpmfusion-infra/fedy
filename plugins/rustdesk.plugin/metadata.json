@@ -3,7 +3,7 @@
 	"label": "RustDesk",
 	"description": "Open source remote desktop for support and unattended access",
 	"license": "AGPL-3.0-only",
-	"category": "Apps",
+	"category": "Remote Access",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

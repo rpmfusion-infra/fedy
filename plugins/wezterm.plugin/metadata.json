@@ -3,7 +3,7 @@
 	"label": "WezTerm",
 	"description": "GPU-accelerated terminal emulator and multiplexer, nightly build from its author",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Terminals",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

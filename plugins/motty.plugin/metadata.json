@@ -3,7 +3,7 @@
 	"label": "Motty",
 	"description": "SSH, SFTP, VNC and RDP client",
 	"license": "Apache-2.0",
-	"category": "Apps",
+	"category": "Remote Access",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

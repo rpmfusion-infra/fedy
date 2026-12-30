@@ -3,7 +3,7 @@
 	"label": "ChatGPT",
 	"description": "Official ChatGPT desktop application by OpenAI.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "AI",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
