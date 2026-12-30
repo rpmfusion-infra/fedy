@@ -63,7 +63,7 @@ This page is the only source of installation instructions. Do not follow others.
 
 ## Usage
 
-Start Fedy from the application overview, or run `fedy` in a terminal. Start typing to search; `Ctrl+?` lists the keyboard shortcuts.
+Start Fedy from the application overview, or run `fedy --gui` in a terminal. Start typing to search; `Ctrl+?` lists the keyboard shortcuts.
 
 ### In a terminal
 
