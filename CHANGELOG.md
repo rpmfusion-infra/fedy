@@ -1,9 +1,21 @@
 ## Unreleased
 
 #### Fixed
+- A program with a running task cannot be started again, and Import Programs installs what it lists even when the window is out of date.
+- The open window no longer overwrites a backup setting changed with `fedy backup`.
+- Automatic Backup refuses a file that is not a program list, and writes through a symlink instead of replacing it.
+- An incomplete or malformed user plugin no longer breaks the window or hangs the terminal commands.
+- Programs are sorted alphabetically, whether their name starts with a capital letter or not.
+- `fedy export` and `fedy backup` refuse an unknown option instead of writing a file with its name.
+- The older options report a word they cannot use instead of dropping it, and remove before they add, one at a time.
+- `fedy list --installed` and `fedy info` no longer call an applied tweak installed.
+- The warning about a suspicious command names an option that works.
 - Enterprise Linux no longer offers programs that cannot be installed there, or that would leave a broken repository behind.
 - Numix themes are hidden on Fedora 45 and newer, where their packages no longer exist.
 - Docker, MongoDB and Temurin use the right repositories on Enterprise Linux.
+
+#### Security
+- Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
 
 ## 6.7.0 (2026-12-30)
 
