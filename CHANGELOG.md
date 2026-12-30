@@ -31,6 +31,7 @@
 - `sudo make install` no longer leaves installed files owned by the user who built them.
 - Docker says that installing it adds you to the docker group, which amounts to root access.
 - Firefox Developer Edition is installed owned by root, so one user cannot change what others run. It no longer updates itself: install it again to update. Existing installations keep their owner until reinstalled.
+- A `__proto__` key or category in the configuration or a user plugin is ignored instead of changing every object in Fedy.
 
 ## 6.7.0 (2026-12-30)
 
