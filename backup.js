@@ -23,6 +23,30 @@ var Backup = class {
         return data && Array.isArray(data.programs) ? data.programs.filter(n => typeof n === "string") : null;
     }
 
+    // The list to change: empty for a new file, null for a file that must not be overwritten
+    _kept(path) {
+        if (!GLib.file_test(path, GLib.FileTest.EXISTS)) {
+            return [];
+        }
+
+        const names = this._read(path);
+
+        if (!names) {
+            this._report(path + ": " + _("This file is not a Fedy program list."));
+        }
+
+        return names;
+    }
+
+    // There is no window on the command line
+    _report(message) {
+        print(message);
+
+        if (this.app._window) {
+            this.app._showDialog({ text: GLib.markup_escape_text(message, -1) });
+        }
+    }
+
     _write(path, names) {
         const data = { fedy: this.app._version(), saved: GLib.DateTime.new_now_local().format_iso8601(),
                        programs: [...new Set(names)].sort() };
@@ -30,8 +54,7 @@ var Backup = class {
         try {
             GLib.file_set_contents(path, JSON.stringify(data, null, 2) + "\n");
         } catch (e) {
-            print("Failed to write " + path + ": " + e.message);
-            this.app._showDialog({ text: GLib.markup_escape_text(e.message, -1) });
+            this._report(e.message);
         }
     }
 
@@ -58,18 +81,31 @@ var Backup = class {
         const path = this.app._settings.backup;
 
         if (path) {
-            this._installed(names => this._write(path, names.concat(this._read(path) || [])));
+            this._installed(names => {
+                const kept = this._kept(path);
+
+                if (kept) {
+                    this._write(path, names.concat(kept));
+                }
+            });
         }
     }
 
     record(plugin, removed) {
-        const path = this.app._settings.backup;
+        // The command line does not load the settings of the window
+        const settings = this.app._settings ||
+                         this.app._loadJSON(GLib.get_user_config_dir() + "/fedy/settings.json") || {};
+        const path = settings.backup;
 
         if (path && plugin.scripts.exec.label === "Install") {
             const name = GLib.path_get_basename(plugin.path).replace(/\.plugin$/, "");
-            const names = (this._read(path) || []).filter(n => n !== name);
+            const kept = this._kept(path);
 
-            this._write(path, removed ? names : names.concat(name));
+            if (kept) {
+                const names = kept.filter(n => n !== name);
+
+                this._write(path, removed ? names : names.concat(name));
+            }
         }
     }
 
@@ -185,10 +221,11 @@ var Backup = class {
 
     // Preferences row: a list that is kept up to date after every install and removal
     preferencesRow() {
-        const row = new Adw.ActionRow({ title: _("Automatic Backup"), subtitle_lines: 2 });
+        const row = new Adw.ActionRow({ title: _("Automatic Backup") });
         const toggle = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: !!this.app._settings.backup });
         const describe = () => row.set_subtitle(GLib.markup_escape_text(
-            this.app._settings.backup || _("Keep a list of installed programs in a file"), -1));
+            (this.app._settings.backup || _("Keep a list of installed programs in a file")) + "\n" +
+            _("Store it outside this computer to use it after a reinstall"), -1));
 
         toggle.connect("notify::active", () => {
             if (!toggle.active) {

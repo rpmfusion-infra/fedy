@@ -190,3 +190,36 @@ msgstr "IDE y editores"
 
 msgid "Previous or next category"
 msgstr "Categoría anterior o siguiente"
+
+msgid "Import Programs…"
+msgstr "Importar programas…"
+
+msgid "Export Programs…"
+msgstr "Exportar programas…"
+
+msgid "Export Programs"
+msgstr "Exportar programas"
+
+msgid "Import Programs"
+msgstr "Importar programas"
+
+msgid "This file is not a Fedy program list."
+msgstr "Este archivo no es una lista de programas de Fedy."
+
+msgid "Ready to Install"
+msgstr "Listos para instalar"
+
+msgid "Already Installed"
+msgstr "Ya instalados"
+
+msgid "Not Available"
+msgstr "No disponibles"
+
+msgid "Automatic Backup"
+msgstr "Copia de seguridad automática"
+
+msgid "Keep a list of installed programs in a file"
+msgstr "Mantener en un archivo la lista de los programas instalados"
+
+msgid "Store it outside this computer to use it after a reinstall"
+msgstr "Guárdela fuera de este equipo para usarla tras una reinstalación"

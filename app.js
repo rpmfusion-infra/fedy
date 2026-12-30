@@ -519,8 +519,11 @@ class Application {
 
                         row.add_suffix(spinner);
                         row.add_suffix(button);
-                        this._rows.set(GLib.path_get_basename(plugin.path).replace(/\.plugin$/, ""),
-                                       { plugin, row, button, spinner });
+                        // Only programs: an imported list must not run or revert a tweak
+                        if (plugin.scripts.exec.label === "Install") {
+                            this._rows.set(GLib.path_get_basename(plugin.path).replace(/\.plugin$/, ""),
+                                           { plugin, row, button, spinner });
+                        }
                     }
 
                     if (plugin.scripts.show && plugin.scripts.show.command) {

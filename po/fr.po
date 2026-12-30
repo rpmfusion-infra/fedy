@@ -190,3 +190,36 @@ msgstr "EDI et éditeurs"
 
 msgid "Previous or next category"
 msgstr "Catégorie précédente ou suivante"
+
+msgid "Import Programs…"
+msgstr "Importer des programmes…"
+
+msgid "Export Programs…"
+msgstr "Exporter les programmes…"
+
+msgid "Export Programs"
+msgstr "Exporter les programmes"
+
+msgid "Import Programs"
+msgstr "Importer des programmes"
+
+msgid "This file is not a Fedy program list."
+msgstr "Ce fichier n’est pas une liste de programmes Fedy."
+
+msgid "Ready to Install"
+msgstr "Prêts à installer"
+
+msgid "Already Installed"
+msgstr "Déjà installés"
+
+msgid "Not Available"
+msgstr "Indisponibles"
+
+msgid "Automatic Backup"
+msgstr "Sauvegarde automatique"
+
+msgid "Keep a list of installed programs in a file"
+msgstr "Tenir la liste des programmes installés dans un fichier"
+
+msgid "Store it outside this computer to use it after a reinstall"
+msgstr "Conservez-la hors de cet ordinateur pour l’utiliser après une réinstallation"

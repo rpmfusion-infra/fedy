@@ -190,3 +190,36 @@ msgstr "IDE 和编辑器"
 
 msgid "Previous or next category"
 msgstr "上一个或下一个分类"
+
+msgid "Import Programs…"
+msgstr "导入程序…"
+
+msgid "Export Programs…"
+msgstr "导出程序…"
+
+msgid "Export Programs"
+msgstr "导出程序"
+
+msgid "Import Programs"
+msgstr "导入程序"
+
+msgid "This file is not a Fedy program list."
+msgstr "此文件不是 Fedy 程序列表。"
+
+msgid "Ready to Install"
+msgstr "可以安装"
+
+msgid "Already Installed"
+msgstr "已安装"
+
+msgid "Not Available"
+msgstr "不可用"
+
+msgid "Automatic Backup"
+msgstr "自动备份"
+
+msgid "Keep a list of installed programs in a file"
+msgstr "将已安装程序的列表保存在文件中"
+
+msgid "Store it outside this computer to use it after a reinstall"
+msgstr "请保存到本机之外，以便重装系统后使用"
