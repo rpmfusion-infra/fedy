@@ -15,7 +15,7 @@
     <a href="#contributing">Contributing</a>
   </p>
 
-  <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with the categories in a sidebar and a list of applications">
+  <img src="fedy-screenshot-0.png" width="820" alt="The Fedy window with the categories grouped in a sidebar and a list of applications">
 
   <p>In narrow windows, as on phones:</p>
 
@@ -26,6 +26,7 @@
 
 - One list of software, each entry with a button to install or remove it.
 - Search by name and description, keyboard shortcuts for the whole window.
+- An Installed view shows the installed programs of all categories.
 - Asks before a plugin runs a command that looks destructive.
 - Steps that need root ask for your password through polkit.
 - Your own plugins work next to the included ones.

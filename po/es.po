@@ -226,3 +226,18 @@ msgstr "Guárdela fuera de este equipo para usarla tras una reinstalación"
 
 msgid "No Results Found"
 msgstr "No se encontraron resultados"
+
+msgid "Installed"
+msgstr "Instalados"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "No Programs Installed"
+msgstr "No hay programas instalados"
+
+msgid "Checking…"
+msgstr "Comprobando…"
+
+msgid "License: %s"
+msgstr "Licencia: %s"

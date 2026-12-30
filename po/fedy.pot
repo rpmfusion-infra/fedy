@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fedy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 08:09+0100\n"
+"POT-Creation-Date: 2026-12-30 10:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app.js:145 app.js:150
+#: app.js:168 app.js:173
 msgid "Cancel"
 msgstr ""
 
-#: app.js:146
+#: app.js:169
 msgid "Continue"
 msgstr ""
 
-#: app.js:307
+#: app.js:330
 #, javascript-format
 msgid ""
 "The plugin %s is trying to run the command \n"
@@ -34,135 +34,156 @@ msgid ""
 "Run it anyway?"
 msgstr ""
 
-#: app.js:311
+#: app.js:334
 msgid "Run Anyway"
 msgstr ""
 
-#: app.js:393
+#: app.js:421
 msgid "Working…"
 msgstr ""
 
-#: app.js:418
+#: app.js:446
 msgid "Task Completed"
 msgstr ""
 
-#: app.js:418
+#: app.js:446
 msgid "Task Failed"
 msgstr ""
 
-#: app.js:420
+#: app.js:448
 #, javascript-format
 msgid "%s (%s) successfully completed."
 msgstr ""
 
-#: app.js:420
+#: app.js:448
 #, javascript-format
 msgid "%s (%s) failed."
 msgstr ""
 
-#: app.js:445
+#: app.js:473
 msgid "Finished!"
 msgstr ""
 
-#: app.js:447
+#: app.js:475
 msgid "Error!"
 msgstr ""
 
-#: app.js:573
+#: app.js:542
+#, javascript-format
+msgid "License: %s"
+msgstr ""
+
+#: app.js:604 app.js:691
 msgid "No Results Found"
 msgstr ""
 
-#: app.js:609
+#: app.js:640
 msgid "Import Programs…"
 msgstr ""
 
-#: app.js:610
+#: app.js:641
 msgid "Export Programs…"
 msgstr ""
 
-#: app.js:611 app.js:788 app.js:880
+#: app.js:642 app.js:859 app.js:951
 msgid "Preferences"
 msgstr ""
 
-#: app.js:612
+#: app.js:643
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: app.js:613
+#: app.js:644
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#: app.js:618
+#: app.js:649
 msgid "Main Menu"
 msgstr ""
 
-#: app.js:622 app.js:658 app.js:783
+#: app.js:653 app.js:696 app.js:854
 msgid "Search"
 msgstr ""
 
-#: app.js:784
+#: app.js:692
+msgid "Checking…"
+msgstr ""
+
+#: app.js:692
+msgid "No Programs Installed"
+msgstr ""
+
+#: app.js:725
+msgid "System"
+msgstr ""
+
+#: app.js:725 po/data.js:3
+msgid "Apps"
+msgstr ""
+
+#: app.js:855
 msgid "End the search"
 msgstr ""
 
-#: app.js:785
+#: app.js:856
 msgid "Switch to a category"
 msgstr ""
 
-#: app.js:786
+#: app.js:857
 msgid "Previous or next category"
 msgstr ""
 
-#: app.js:787
+#: app.js:858
 msgid "Open the main menu"
 msgstr ""
 
-#: app.js:789
+#: app.js:860
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: app.js:790
+#: app.js:861
 #, javascript-format
 msgid "Close %s"
 msgstr ""
 
-#: app.js:806
+#: app.js:877
 msgid "General"
 msgstr ""
 
-#: app.js:915
+#: app.js:986
 msgid "Style"
 msgstr ""
 
-#: app.js:915
+#: app.js:986
 msgid "Follow System"
 msgstr ""
 
-#: app.js:915
+#: app.js:986
 msgid "Light"
 msgstr ""
 
-#: app.js:915
+#: app.js:986
 msgid "Dark"
 msgstr ""
 
-#: app.js:916
+#: app.js:987
 msgid "Language"
 msgstr ""
 
-#: app.js:916
+#: app.js:987
 msgid "System Language"
 msgstr ""
 
-#: app.js:921
+#: app.js:992
 msgid "The language can be changed when the running task has finished."
 msgstr ""
 
-#: app.js:960
+#: app.js:1031
 msgid "Full Changelog"
 msgstr ""
 
-#: app.js:961
+#: app.js:1032
 msgid "Contributors"
 msgstr ""
 
@@ -211,7 +232,7 @@ msgid "AI"
 msgstr ""
 
 #: po/data.js:3
-msgid "Apps"
+msgid "Installed"
 msgstr ""
 
 #: po/data.js:3

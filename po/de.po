@@ -226,3 +226,18 @@ msgstr "Außerhalb dieses Computers speichern, um sie nach einer Neuinstallation
 
 msgid "No Results Found"
 msgstr "Keine Ergebnisse"
+
+msgid "Installed"
+msgstr "Installiert"
+
+msgid "System"
+msgstr "System"
+
+msgid "No Programs Installed"
+msgstr "Keine Programme installiert"
+
+msgid "Checking…"
+msgstr "Wird geprüft …"
+
+msgid "License: %s"
+msgstr "Lizenz: %s"
