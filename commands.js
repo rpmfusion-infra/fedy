@@ -7,6 +7,7 @@ const ByteArray = imports.byteArray;
 const PluginRepository = imports.repository.PluginRepository;
 
 const HELP = {
+    gui: ["gui", "Open the window"],
     search: ["search <term>", "Find programs by name or description"],
     list: ["list [--installed] [--category <name>]", "List the programs and whether they are installed"],
     info: ["info <name>", "Show the details of a program"],
@@ -64,7 +65,7 @@ var Commands = class Commands {
 
         print("Usage: fedy <command>\n");
         Object.values(HELP).forEach(([usage, text]) => print("  fedy " + usage + "\n      " + text));
-        print("\nfedy --gui opens the window. <name> is shown by search and list.");
+        print("\n<name> is shown by search and list.");
         return name ? 2 : 0;
     }
 

@@ -1060,8 +1060,8 @@ class Application {
 
 let app = new Application();
 
-// --gui opens the window. Words are commands and, like a bare "fedy", need none
-const gui = ARGV[0] === "--gui";
+// "gui" opens the window (--gui is its name in 6.5.0). Other words are commands and, like a bare "fedy", need none
+const gui = ARGV[0] === "gui" || ARGV[0] === "--gui";
 
 System.exit(!gui && !(ARGV[0] || "").startsWith("-")
     ? new Commands(app).run(ARGV.length ? ARGV : ["help"])
