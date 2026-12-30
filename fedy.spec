@@ -1,5 +1,5 @@
 Name:           fedy
-Version:        6.4.1
+Version:        6.5.0
 Release:        %autorelease
 Summary:        Install codecs and additional software
 
