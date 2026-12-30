@@ -1,4 +1,4 @@
-## Unreleased
+## 7.0.0 (2026-12-30)
 
 #### Added
 - AppFlowy, Delta Chat, FlClash, Goose, Angry IP Scanner, Nuclear, Sniffnet and Zettlr, from the fedora-extras COPR.
