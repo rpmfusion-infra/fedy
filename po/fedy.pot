@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fedy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 04:46+0100\n"
+"POT-Creation-Date: 2026-12-30 08:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app.js:144 app.js:149
+#: app.js:145 app.js:150
 msgid "Cancel"
 msgstr ""
 
-#: app.js:145
+#: app.js:146
 msgid "Continue"
 msgstr ""
 
-#: app.js:299
+#: app.js:307
 #, javascript-format
 msgid ""
 "The plugin %s is trying to run the command \n"
@@ -34,171 +34,175 @@ msgid ""
 "Run it anyway?"
 msgstr ""
 
-#: app.js:303
+#: app.js:311
 msgid "Run Anyway"
 msgstr ""
 
-#: app.js:385
+#: app.js:393
 msgid "Working…"
 msgstr ""
 
-#: app.js:410
+#: app.js:418
 msgid "Task Completed"
 msgstr ""
 
-#: app.js:410
+#: app.js:418
 msgid "Task Failed"
 msgstr ""
 
-#: app.js:412
+#: app.js:420
 #, javascript-format
 msgid "%s (%s) successfully completed."
 msgstr ""
 
-#: app.js:412
+#: app.js:420
 #, javascript-format
 msgid "%s (%s) failed."
 msgstr ""
 
-#: app.js:437
+#: app.js:445
 msgid "Finished!"
 msgstr ""
 
-#: app.js:439
+#: app.js:447
 msgid "Error!"
 msgstr ""
 
-#: app.js:581
+#: app.js:573
+msgid "No Results Found"
+msgstr ""
+
+#: app.js:609
 msgid "Import Programs…"
 msgstr ""
 
-#: app.js:582
+#: app.js:610
 msgid "Export Programs…"
 msgstr ""
 
-#: app.js:583 app.js:713 app.js:805
+#: app.js:611 app.js:788 app.js:880
 msgid "Preferences"
 msgstr ""
 
-#: app.js:584
+#: app.js:612
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: app.js:585
+#: app.js:613
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#: app.js:590
+#: app.js:618
 msgid "Main Menu"
 msgstr ""
 
-#: app.js:594 app.js:708
+#: app.js:622 app.js:658 app.js:783
 msgid "Search"
 msgstr ""
 
-#: app.js:709
+#: app.js:784
 msgid "End the search"
 msgstr ""
 
-#: app.js:710
+#: app.js:785
 msgid "Switch to a category"
 msgstr ""
 
-#: app.js:711
+#: app.js:786
 msgid "Previous or next category"
 msgstr ""
 
-#: app.js:712
+#: app.js:787
 msgid "Open the main menu"
 msgstr ""
 
-#: app.js:714
+#: app.js:789
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: app.js:715
+#: app.js:790
 #, javascript-format
 msgid "Close %s"
 msgstr ""
 
-#: app.js:731
+#: app.js:806
 msgid "General"
 msgstr ""
 
-#: app.js:840
+#: app.js:915
 msgid "Style"
 msgstr ""
 
-#: app.js:840
+#: app.js:915
 msgid "Follow System"
 msgstr ""
 
-#: app.js:840
+#: app.js:915
 msgid "Light"
 msgstr ""
 
-#: app.js:840
+#: app.js:915
 msgid "Dark"
 msgstr ""
 
-#: app.js:841
+#: app.js:916
 msgid "Language"
 msgstr ""
 
-#: app.js:841
+#: app.js:916
 msgid "System Language"
 msgstr ""
 
-#: app.js:846
+#: app.js:921
 msgid "The language can be changed when the running task has finished."
 msgstr ""
 
-#: app.js:885
+#: app.js:960
 msgid "Full Changelog"
 msgstr ""
 
-#: app.js:886
+#: app.js:961
 msgid "Contributors"
 msgstr ""
 
-#: backup.js:35 backup.js:147
+#: backup.js:35 backup.js:149
 msgid "This file is not a Fedy program list."
 msgstr ""
 
-#: backup.js:134
+#: backup.js:136
 msgid "Export Programs"
 msgstr ""
 
-#: backup.js:139 backup.js:156
+#: backup.js:141 backup.js:158
 msgid "Import Programs"
 msgstr ""
 
-#: backup.js:158 po/data.js:4
+#: backup.js:160 po/data.js:4
 msgid "Install"
 msgstr ""
 
-#: backup.js:176
+#: backup.js:178
 msgid "Ready to Install"
 msgstr ""
 
-#: backup.js:176
+#: backup.js:178
 msgid "Already Installed"
 msgstr ""
 
-#: backup.js:177
+#: backup.js:179
 msgid "Not Available"
 msgstr ""
 
-#: backup.js:224 backup.js:235
+#: backup.js:226 backup.js:237
 msgid "Automatic Backup"
 msgstr ""
 
-#: backup.js:227
+#: backup.js:229
 msgid "Keep a list of installed programs in a file"
 msgstr ""
 
-#: backup.js:228
+#: backup.js:230
 msgid "Store it outside this computer to use it after a reinstall"
 msgstr ""
 

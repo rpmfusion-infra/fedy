@@ -223,3 +223,6 @@ msgstr "Manter em um arquivo a lista dos programas instalados"
 
 msgid "Store it outside this computer to use it after a reinstall"
 msgstr "Guarde-a fora deste computador para usá-la após uma reinstalação"
+
+msgid "No Results Found"
+msgstr "Nenhum resultado encontrado"
