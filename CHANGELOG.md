@@ -1,4 +1,4 @@
-## Unreleased
+## 6.6.0 (2026-12-30)
 
 #### Changed
 - The window opens with `fedy gui`, like the other commands. `fedy --gui` still works.
