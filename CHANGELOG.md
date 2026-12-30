@@ -1,10 +1,10 @@
-## Unreleased
+## 6.2.0 (2026-12-30)
 
-### Added
+#### Added
 - VSCodium and Beekeeper Studio, installed from their own package repositories.
 - Anytype, Bruno, Cherry Studio, Clash Verge, draw.io, Ferdium, Heroic Games Launcher, Pear Desktop and Super Productivity, installed from the `maltekiefer/fedora-extras` COPR.
 
-### Changed
+#### Changed
 - The large categories are split: AI, Communication, File Sharing, Games, IDEs and Editors, Multimedia, Office, Remote Access, Security and Terminals.
 - Categories are sorted by their translated name. Ctrl+Page Up and Ctrl+Page Down switch to the previous or next category.
 - The window opens 720 pixels high, limited by the screen, to show all categories.
