@@ -164,15 +164,30 @@ var FedyCli = class FedyCli {
         return this.pluginRepository
             .promiseOfPluginStatus(pluginAction.plugin)
             .then(pluginStatus => {
+                if (!pluginAction.isPluginUnknown() && this._isAlreadyApplied(pluginAction, pluginStatus)) {
+                    this._record(pluginAction);
+                }
+
                 if (!this._isCommandRequired(pluginAction, pluginStatus)) {
                     return this._buildReport(pluginAction, pluginStatus, 0);
                 }
 
                 return this.pluginRepository
                     .promiseOfCommandStatus(pluginAction.plugin.path, pluginStatus.action.command)
-                    .then(commandStatusCode => this._buildReport(pluginAction, pluginStatus, commandStatusCode));
+                    .then(commandStatusCode => {
+                        if (commandStatusCode === 0) {
+                            this._record(pluginAction);
+                        }
+
+                        return this._buildReport(pluginAction, pluginStatus, commandStatusCode);
+                    });
             })
             .catch(e => logError(e));
+    }
+
+    // Keeps the automatic backup right for programs added or removed here
+    _record(pluginAction) {
+        this.fedy.backup.record(pluginAction.plugin, FedyOption.REMOVE.match(pluginAction.option.name));
     }
 
     _buildReport(pluginAction, pluginStatus, commandStatusCode) {

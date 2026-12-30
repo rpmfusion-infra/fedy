@@ -1,3 +1,9 @@
+## Unreleased
+
+#### Added
+- Export Programs and Import Programs in the main menu: save the installed programs to a file and install them on another or a fresh system.
+- Automatic Backup in Preferences keeps such a file up to date.
+
 ## 6.2.0 (2026-12-30)
 
 #### Added

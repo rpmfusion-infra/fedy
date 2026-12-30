@@ -29,6 +29,7 @@
 - Asks before a plugin runs a command that looks destructive.
 - Steps that need root ask for your password through polkit.
 - Your own plugins work next to the included ones.
+- Export the installed programs to a file and install them again after a reinstall, or keep that file up to date automatically.
 
 | Category | For example |
 |----------|-------------|

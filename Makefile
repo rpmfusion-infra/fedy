@@ -58,4 +58,4 @@ check:
 
 # Refresh the translation template, then update a language with msgmerge
 pot:
-	xgettext --language=JavaScript --from-code=UTF-8 --package-name=fedy -o po/fedy.pot app.js po/data.js
+	xgettext --language=JavaScript --from-code=UTF-8 --package-name=fedy -o po/fedy.pot app.js backup.js po/data.js

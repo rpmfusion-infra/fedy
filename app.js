@@ -11,6 +11,7 @@ const Adw = imports.gi.Adw;
 const Gdk = imports.gi.Gdk;
 const System = imports.system;
 const FedyCli = imports.cli.FedyCli;
+const Backup = imports.backup.Backup;
 const ByteArray = imports.byteArray;
 
 const _ = imports.gettext.domain("fedy").gettext;
@@ -34,6 +35,7 @@ class Application {
         this.application.connect("startup", () => this._onStartup());
 
         this.cli = new FedyCli(this);
+        this.backup = new Backup(this);
     }
 
     _buildUI() {
@@ -75,6 +77,7 @@ class Application {
         this._loadConfig();
         this._loadPlugins();
         this._buildUI();
+        this.backup.update();
     }
 
     _extendObject(...objs) {
@@ -417,6 +420,10 @@ class Application {
                 // One notification per plugin, a newer result replaces the older one
                 this.application.send_notification(plugin.category + "-" + plugin.label, notification);
 
+                if (status === 0) {
+                    this.backup.record(plugin, action === plugin.scripts.undo);
+                }
+
                 if (!this._window.visible && !(this._queue && this._queue.length)) {
                     this._window.close();
 
@@ -471,6 +478,7 @@ class Application {
                                    .indexOf(searchentry.get_text().toLowerCase()) > -1;
 
         this._stack = stack;
+        this._rows = new Map(); // by plugin folder name, for export and import
 
         const setvisible = (plugin, row) => {
             this._runPluginCommand(plugin, plugin.scripts.show.command, (pid, status) => {
@@ -511,6 +519,11 @@ class Application {
 
                         row.add_suffix(spinner);
                         row.add_suffix(button);
+                        // Only programs: an imported list must not run or revert a tweak
+                        if (plugin.scripts.exec.label === "Install") {
+                            this._rows.set(GLib.path_get_basename(plugin.path).replace(/\.plugin$/, ""),
+                                           { plugin, row, button, spinner });
+                        }
                     }
 
                     if (plugin.scripts.show && plugin.scripts.show.command) {
@@ -555,8 +568,18 @@ class Application {
         this.application.add_action(preferences);
         this.application.set_accels_for_action("app.preferences", ["<Primary>comma"]);
 
+        for (const [name, activate] of [["export", () => this.backup.exportList()],
+                                        ["import", () => this.backup.importList()]]) {
+            const action = new Gio.SimpleAction({ name: name });
+
+            action.connect("activate", activate);
+            this.application.add_action(action);
+        }
+
         const menu = new Gio.Menu();
 
+        menu.append(_("Import Programs…"), "app.import");
+        menu.append(_("Export Programs…"), "app.export");
         menu.append(_("Preferences"), "app.preferences");
         menu.append(_("Keyboard Shortcuts"), "win.show-help-overlay");
         menu.append(fill(_("About %s"), APP_NAME), "app.about");
@@ -825,6 +848,7 @@ class Application {
 
         group.add(style);
         group.add(language);
+        group.add(this.backup.preferencesRow());
 
         const page = new Adw.PreferencesPage();
 

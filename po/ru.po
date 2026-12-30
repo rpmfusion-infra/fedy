@@ -190,3 +190,36 @@ msgstr "IDE и редакторы"
 
 msgid "Previous or next category"
 msgstr "Предыдущая или следующая категория"
+
+msgid "Import Programs…"
+msgstr "Импортировать программы…"
+
+msgid "Export Programs…"
+msgstr "Экспортировать программы…"
+
+msgid "Export Programs"
+msgstr "Экспорт программ"
+
+msgid "Import Programs"
+msgstr "Импорт программ"
+
+msgid "This file is not a Fedy program list."
+msgstr "Этот файл не является списком программ Fedy."
+
+msgid "Ready to Install"
+msgstr "Готовы к установке"
+
+msgid "Already Installed"
+msgstr "Уже установлены"
+
+msgid "Not Available"
+msgstr "Недоступны"
+
+msgid "Automatic Backup"
+msgstr "Автоматическая резервная копия"
+
+msgid "Keep a list of installed programs in a file"
+msgstr "Вести список установленных программ в файле"
+
+msgid "Store it outside this computer to use it after a reinstall"
+msgstr "Храните его вне этого компьютера, чтобы использовать после переустановки"
