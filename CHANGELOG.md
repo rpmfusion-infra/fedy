@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Changed
+- Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added
