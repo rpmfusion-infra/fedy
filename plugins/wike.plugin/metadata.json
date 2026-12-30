@@ -4,6 +4,7 @@
 	"description": "Wike is a Wikipedia reader for the GNOME Desktop",
 	"license": "GPLv3",
 	"category": "Office",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

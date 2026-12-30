@@ -4,6 +4,7 @@
 	"description": "Write OS images to USB drives and SD cards",
 	"license": "Apache-2.0",
 	"category": "Utilities",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

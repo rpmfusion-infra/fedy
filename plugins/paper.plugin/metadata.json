@@ -4,6 +4,7 @@
 	"description": "GTK and icon themes from the Paper Project.",
 	"license": ["GPLv3", "CC BY-SA 4.0"],
 	"category": "Themes",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -4,6 +4,7 @@
 	"description": "Local IMAP and SMTP access to Proton Mail for desktop mail clients",
 	"license": "GPL-3.0-or-later",
 	"category": "Communication",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -4,6 +4,7 @@
 	"description": "Local-first notes and knowledge base",
 	"license": "LicenseRef-Any-Source-Available-1.0",
 	"category": "Office",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

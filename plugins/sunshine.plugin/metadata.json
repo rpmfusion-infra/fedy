@@ -4,6 +4,7 @@
 	"description": "Self-hosted game and desktop streaming host for Moonlight",
 	"license": "GPL-3.0-only",
 	"category": "Games",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

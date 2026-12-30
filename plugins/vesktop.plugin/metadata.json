@@ -4,6 +4,7 @@
 	"description": "Discord client with Vencord",
 	"license": "GPL-3.0-or-later",
 	"category": "Communication",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

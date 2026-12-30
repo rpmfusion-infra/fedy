@@ -4,6 +4,7 @@
 	"description": "Proxy client based on sing-box",
 	"license": "GPL-3.0-only",
 	"category": "Utilities",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

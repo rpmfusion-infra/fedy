@@ -1126,16 +1126,20 @@ class Application {
         this._dropForeignPlugins();
     }
 
-    // Plugins without "arch" are offered on every processor
+    // Plugins without "arch" are offered on every processor, without "distro" on Fedora and Enterprise Linux
     _dropForeignPlugins() {
         const [, output] = GLib.spawn_command_line_sync("uname -m");
         const machine = ByteArray.toString(output).trim();
+        const family = [GLib.get_os_info("ID"), ...(GLib.get_os_info("ID_LIKE") || "").split(" ")];
+        const distro = family.includes("rhel") || family.includes("centos")
+            ? "el" + (GLib.get_os_info("VERSION_ID") || "").split(".")[0] : "fedora";
 
         for (let category in this._plugins) {
             for (let name of Object.keys(this._plugins[category])) {
-                const arch = this._plugins[category][name].arch;
+                const { arch, distro: distros } = this._plugins[category][name];
 
-                if (Array.isArray(arch) && arch.indexOf(machine) < 0) {
+                if (Array.isArray(arch) && !arch.includes(machine) ||
+                    Array.isArray(distros) && !distros.includes(distro)) {
                     delete this._plugins[category][name];
                 }
             }
