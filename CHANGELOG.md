@@ -1,3 +1,14 @@
+## Unreleased
+
+#### Fixed
+- `fedy export` and `fedy backup` refuse an unknown option instead of writing a file with its name.
+- The older options report a word they cannot use instead of dropping it, and remove before they add, one at a time.
+- `fedy list --installed` and `fedy info` no longer call an applied tweak installed.
+- The warning about a suspicious command names an option that works.
+
+#### Security
+- Names with control characters in an imported list are ignored, so a list cannot change what the terminal shows.
+
 ## 6.7.0 (2026-12-30)
 
 #### Added

@@ -20,7 +20,9 @@ var Backup = class {
     _read(path) {
         const data = this.app._loadJSON(path);
 
-        return data && Array.isArray(data.programs) ? data.programs.filter(n => typeof n === "string") : null;
+        // The names are printed, so control characters of a foreign file must not reach the terminal
+        return data && Array.isArray(data.programs)
+            ? data.programs.filter(n => typeof n === "string" && !/[\x00-\x1f\x7f-\x9f]/.test(n)) : null;
     }
 
     // The list to change: empty for a new file, null for a file that must not be overwritten
