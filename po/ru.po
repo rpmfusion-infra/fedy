@@ -223,3 +223,6 @@ msgstr "Вести список установленных программ в �
 
 msgid "Store it outside this computer to use it after a reinstall"
 msgstr "Храните его вне этого компьютера, чтобы использовать после переустановки"
+
+msgid "No Results Found"
+msgstr "Ничего не найдено"

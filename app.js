@@ -479,13 +479,12 @@ class Application {
     _renderPlugins() {
         const stack = new Gtk.Stack({ transition_type: Gtk.StackTransitionType.CROSSFADE, vexpand: true });
         const categories = Object.keys(this._plugins).sort((a, b) => _(a).localeCompare(_(b)));
-        const lists = [];
+        const sections = [];
         const buttons = [];
         const searchentry = new Gtk.SearchEntry({ hexpand: true });
         const matches = row => (row.plugin.label + row.plugin.description).toLowerCase()
                                    .indexOf(searchentry.get_text().toLowerCase()) > -1;
 
-        this._stack = stack;
         this._rows = new Map(); // by plugin folder name, for export and import
 
         const setvisible = (plugin, row) => {
@@ -499,6 +498,7 @@ class Application {
 
             list.add_css_class("boxed-list");
 
+            const rows = [];
             const plugins = Object.values(this._plugins[category])
                 .sort((a, b) => a.label > b.label ? 1 : a.label < b.label ? -1 : 0);
 
@@ -540,10 +540,18 @@ class Application {
                 }
 
                 list.append(row);
+                rows.push(row);
             }
 
             list.set_filter_func(matches);
-            lists.push(list);
+
+            // While searching, the box moves to the result page and shows its heading
+            const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
+            const heading = new Gtk.Label({ label: _(category), xalign: 0, visible: false });
+
+            heading.add_css_class("heading");
+            box.append(heading);
+            box.append(list);
 
             const clamp = new Adw.Clamp({
                 maximum_size: 800,
@@ -551,14 +559,26 @@ class Application {
                 margin_bottom: 12,
                 margin_start: 12,
                 margin_end: 12,
-                child: list
+                child: box
             });
+
+            sections.push({ rows, list, box, heading, clamp });
 
             stack.add_titled(new Gtk.ScrolledWindow({ hscrollbar_policy: Gtk.PolicyType.NEVER, child: clamp }),
                              category, _(category));
         }
 
-        searchentry.connect("search-changed", () => lists.forEach(list => list.invalidate_filter()));
+        // Results of all categories, one below the other
+        const results = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
+        const nothing = new Gtk.Label({ label: _("No Results Found"), margin_top: 24 });
+
+        nothing.add_css_class("dim-label");
+        results.append(nothing);
+        stack.add_named(new Gtk.ScrolledWindow({
+            hscrollbar_policy: Gtk.PolicyType.NEVER,
+            child: new Adw.Clamp({ maximum_size: 800, margin_top: 12, margin_bottom: 12,
+                                   margin_start: 12, margin_end: 12, child: results })
+        }), "search");
 
         const searchbar = new Gtk.SearchBar({ child: searchentry, key_capture_widget: this._window });
 
@@ -604,6 +624,47 @@ class Application {
         searchbutton.connect("toggled", b => searchbar.set_search_mode(b.get_active()));
 
         const sidebar = new Gtk.ListBox();
+        let searching = false;
+        const selected = () => categories[sidebar.get_selected_row().get_index()];
+        const search = () => {
+            const active = searchentry.get_text() !== "";
+
+            if (active !== searching) {
+                searching = active;
+
+                for (const { box, heading, clamp } of sections) {
+                    if (active) {
+                        clamp.set_child(null);
+                        results.append(box);
+                    } else {
+                        results.remove(box);
+                        clamp.set_child(box);
+                        box.set_visible(true);
+                    }
+
+                    heading.set_visible(active);
+                }
+            }
+
+            sections.forEach(({ list }) => list.invalidate_filter());
+
+            if (active) {
+                sections.forEach(({ rows, box }) => box.set_visible(rows.some(row => row.visible && matches(row))));
+                nothing.set_visible(!sections.some(({ box }) => box.visible));
+                split.set_show_content(true);
+            }
+
+            stack.set_visible_child_name(active ? "search" : selected());
+            contentTitle.set_title(active ? _("Search") : _(selected()));
+        };
+        // Choosing a category ends the search
+        const endSearch = () => {
+            searchbar.set_search_mode(false);
+            searchentry.set_text("");
+            search();
+        };
+
+        searchentry.connect("search-changed", search);
 
         sidebar.add_css_class("navigation-sidebar");
         categories.forEach(category => sidebar.append(
@@ -644,7 +705,10 @@ class Application {
                 GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN);
         });
 
-        sidebar.connect("row-activated", () => split.set_show_content(true));
+        sidebar.connect("row-activated", () => {
+            endSearch();
+            split.set_show_content(true);
+        });
         sidebar.connect("row-selected", (box, row) => {
             if (row) {
                 stack.set_visible_child_name(categories[row.get_index()]);
@@ -664,9 +728,12 @@ class Application {
             const row = sidebar.get_row_at_index(categories.indexOf(name));
 
             sidebar.select_row(row);
+            endSearch();
             row.grab_focus(); // scrolls a long sidebar to the row
             split.set_show_content(true);
         };
+
+        this._selectedCategory = selected;
 
         this._setShortcuts({ searchbar, searchentry, searchbutton, menubutton, categories });
     }
@@ -690,7 +757,7 @@ class Application {
         });
 
         const step = offset => {
-            const i = categories.indexOf(this._stack.get_visible_child_name()) + offset;
+            const i = categories.indexOf(this._selectedCategory()) + offset;
 
             this._selectCategory(categories[(i + categories.length) % categories.length]);
         };
@@ -773,7 +840,7 @@ class Application {
     _reloadUI() {
         const old = this._window;
         const [width, height] = [old.get_width(), old.get_height()];
-        const category = this._stack.get_visible_child_name();
+        const category = this._selectedCategory();
 
         this._applyLanguage();
         this._buildUI();
