@@ -174,7 +174,8 @@ var Commands = class Commands {
         }
 
         return this._print(entries).then(lines => {
-            this._printLines(lines.filter(([, , enabled]) => enabled || !installed));
+            this._printLines(lines.filter(([, plugin, enabled]) =>
+                !installed || enabled && plugin.scripts.exec.label === "Install"));
             return 0;
         });
     }
@@ -205,7 +206,8 @@ var Commands = class Commands {
             print("  Name:      " + args[0]);
             print("  Category:  " + plugin.category);
             print("  License:   " + (plugin.license || "unknown"));
-            print("  Installed: " + (status.isPluginEnable() ? "yes" : "no"));
+            print((plugin.scripts.exec.label === "Install" ? "  Installed: " : "  Applied:   ") +
+                  (status.isPluginEnable() ? "yes" : "no"));
             return 0;
         });
     }
@@ -252,7 +254,7 @@ var Commands = class Commands {
     }
 
     _export(args) {
-        if (args.length > 1) {
+        if (args.length > 1 || (args[0] || "").startsWith("-")) {
             return this._usage("export");
         }
 
@@ -342,7 +344,7 @@ var Commands = class Commands {
     _backup(args) {
         const current = this.fedy._settings.backup;
 
-        if (args.length > 1) {
+        if (args.length > 1 || (args[0] || "").startsWith("-")) {
             return this._usage("backup");
         }
 
