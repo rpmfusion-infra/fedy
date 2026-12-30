@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Changed
+- Claude Desktop is listed once, installing the official build from the fedora-extras COPR. The community repack is no longer offered, also not on Enterprise Linux; an installed one stays and is removed with `dnf remove claude-desktop-unofficial`.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added

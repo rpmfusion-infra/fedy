@@ -1,6 +1,6 @@
 {
 	"icon": "claude-desktop",
-	"label": "Claude Desktop (COPR)",
+	"label": "Claude Desktop",
 	"description": "Official Claude desktop application by Anthropic.",
 	"license": "Proprietary",
 	"category": "AI",
