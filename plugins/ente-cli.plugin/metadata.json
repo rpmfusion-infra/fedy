@@ -4,6 +4,7 @@
 	"description": "Export your Ente data from the terminal",
 	"license": "AGPL-3.0-only",
 	"category": "Command Line",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -4,6 +4,7 @@
 	"description": "End-to-end encrypted two-factor codes",
 	"license": "AGPL-3.0-only",
 	"category": "Security",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

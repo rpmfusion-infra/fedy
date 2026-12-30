@@ -4,6 +4,7 @@
 	"description": "Manage your Google Drive & OneDrive files straight from your Desktop.",
 	"license": "Proprietary",
 	"category": "File Sharing",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

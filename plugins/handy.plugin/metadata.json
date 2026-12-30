@@ -4,6 +4,7 @@
 	"description": "Free and open source speech-to-text application that works completely offline.",
 	"license": "MIT",
 	"category": "AI",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -4,6 +4,7 @@
 	"description": "Install udev rules for Android devices to enable ADB and Fastboot access without root",
 	"license": "GPLv3",
 	"category": "Drivers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -1,3 +1,9 @@
+## Unreleased
+
+#### Fixed
+- Enterprise Linux no longer offers programs that cannot be installed there, or that would leave a broken repository behind.
+- Numix themes are hidden on Fedora 45 and newer, where their packages no longer exist.
+
 ## 6.7.0 (2026-12-30)
 
 #### Added

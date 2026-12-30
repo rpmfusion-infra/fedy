@@ -4,6 +4,7 @@
 	"description": "Free and open-source 2FA app from Proton with secure sync and backup across devices.",
 	"license": "GPL-3.0+",
 	"category": "Security",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

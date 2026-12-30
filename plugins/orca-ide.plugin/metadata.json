@@ -4,6 +4,7 @@
 	"description": "IDE for running several coding agents in parallel",
 	"license": "MIT",
 	"category": "IDEs and Editors",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

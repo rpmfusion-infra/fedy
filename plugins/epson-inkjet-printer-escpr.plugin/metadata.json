@@ -4,6 +4,7 @@
 	"description": "CUPS filter and PPD files for a wide range of Epson inkjet printers using the ESC/P-R raster command protocol. Covers older Stylus/Artisan/WorkForce models not supported by ESC/P-R 2.",
 	"license": "GPL-2.0+",
 	"category": "Drivers",
+	"distro": ["fedora", "el9"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

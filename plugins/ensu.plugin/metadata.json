@@ -4,6 +4,7 @@
 	"description": "Chat with language models on your own computer",
 	"license": "AGPL-3.0-only",
 	"category": "AI",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

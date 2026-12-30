@@ -4,6 +4,7 @@
 	"description": "kernel longterm support 6.12",
 	"license": "GPLv2",
 	"category": "Drivers",
+	"distro": ["fedora", "el9"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

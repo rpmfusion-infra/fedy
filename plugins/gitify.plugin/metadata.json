@@ -4,6 +4,7 @@
 	"description": "GitHub notifications in the system tray",
 	"license": "MIT",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

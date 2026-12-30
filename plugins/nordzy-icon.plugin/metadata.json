@@ -4,6 +4,7 @@
 	"description": "Nordzy is a free and open source icon theme for Linux desktops using the Nord color palette from Arctic Ice Studio and based on WhiteSur Icon Theme and Numix Icon Theme",
 	"license": "GPLv3",
 	"category": "Themes",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

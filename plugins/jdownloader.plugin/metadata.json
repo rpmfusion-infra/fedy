@@ -4,6 +4,7 @@
 	"description": "Java-based download manager for one-click hosting sites like Rapidshare, MEGA, and many others. Self-updates at first launch.",
 	"license": "GPL-3.0+",
 	"category": "File Sharing",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
