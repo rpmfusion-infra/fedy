@@ -3,7 +3,7 @@
 	"label": "HandBrake",
 	"description": "The open source video transcoder.",
 	"license": "GPLv2",
-	"category": "Apps",
+	"category": "Multimedia",
 	"scripts": {
 		"exec": {
 			"label": "Install",

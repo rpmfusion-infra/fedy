@@ -4,7 +4,7 @@
 	"description": "A toolbox to manage all your JetBrains applications.",
 	"license": "Free",
 	"proprietary": true,
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

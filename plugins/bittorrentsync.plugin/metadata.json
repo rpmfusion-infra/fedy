@@ -3,7 +3,7 @@
 	"label": "Resilio Sync",
 	"description": "Sync easily moves anything, anywhere - all the benefits of the cloud, none of the limitations.",
 	"license": [ "Proprietary", "Freemium" ],
-	"category": "Apps",
+	"category": "File Sharing",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

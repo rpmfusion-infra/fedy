@@ -3,7 +3,7 @@
 	"label": "draw.io",
 	"description": "Diagram editor",
 	"license": "GPL-3.0-only",
-	"category": "Apps",
+	"category": "Office",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

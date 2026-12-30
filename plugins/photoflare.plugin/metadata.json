@@ -3,7 +3,7 @@
 	"label": "Photoflare",
 	"description": "Quick, simple but powerful Cross Platform image editor. ",
 	"license": "GPLv3",
-	"category": "Apps",
+	"category": "Multimedia",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

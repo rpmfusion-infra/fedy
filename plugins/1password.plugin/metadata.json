@@ -3,7 +3,7 @@
 	"label": "1Password",
 	"description": "Password manager and secure wallet",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Security",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

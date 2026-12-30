@@ -3,7 +3,7 @@
 	"label": "Telegram",
 	"description": "A messaging app with a focus on speed and security.",
 	"license": "GPLv2",
-	"category": "Apps",
+	"category": "Communication",
 	"scripts": {
 		"exec": {
 			"label": "Install",

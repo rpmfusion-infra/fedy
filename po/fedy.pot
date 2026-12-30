@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fedy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 07:11+0100\n"
+"POT-Creation-Date: 2026-12-29 12:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app.js:172
+#: app.js:141 app.js:146
 msgid "Cancel"
 msgstr ""
 
-#: app.js:173
+#: app.js:142
 msgid "Continue"
 msgstr ""
 
-#: app.js:326
+#: app.js:296
 #, javascript-format
 msgid ""
 "The plugin %s is trying to run the command \n"
@@ -34,124 +34,124 @@ msgid ""
 "Run it anyway?"
 msgstr ""
 
-#: app.js:330
+#: app.js:300
 msgid "Run Anyway"
 msgstr ""
 
-#: app.js:387
+#: app.js:382
 msgid "Working…"
 msgstr ""
 
-#: app.js:403
+#: app.js:407
 msgid "Task Completed"
 msgstr ""
 
-#: app.js:403
+#: app.js:407
 msgid "Task Failed"
 msgstr ""
 
-#: app.js:405
+#: app.js:409
 #, javascript-format
 msgid "%s (%s) successfully completed."
 msgstr ""
 
-#: app.js:405
+#: app.js:409
 #, javascript-format
 msgid "%s (%s) failed."
 msgstr ""
 
-#: app.js:425
+#: app.js:430
 msgid "Finished!"
 msgstr ""
 
-#: app.js:427
+#: app.js:432
 msgid "Error!"
 msgstr ""
 
-#: app.js:653 app.js:731 app.js:839
+#: app.js:560 app.js:677 app.js:769
 msgid "Preferences"
 msgstr ""
 
-#: app.js:654
+#: app.js:561
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: app.js:655 app.js:944
+#: app.js:562
 #, javascript-format
 msgid "About %s"
 msgstr ""
 
-#: app.js:661
+#: app.js:567
 msgid "Main Menu"
 msgstr ""
 
-#: app.js:669 app.js:727
+#: app.js:571 app.js:673
 msgid "Search"
 msgstr ""
 
-#: app.js:728
+#: app.js:674
 msgid "End the search"
 msgstr ""
 
-#: app.js:729
+#: app.js:675
 msgid "Switch to a category"
 msgstr ""
 
-#: app.js:730
+#: app.js:676
 msgid "Open the main menu"
 msgstr ""
 
-#: app.js:732
+#: app.js:678
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: app.js:733
+#: app.js:679
 #, javascript-format
 msgid "Close %s"
 msgstr ""
 
-#: app.js:749
+#: app.js:695
 msgid "General"
 msgstr ""
 
-#: app.js:881
+#: app.js:804
 msgid "Style"
 msgstr ""
 
-#: app.js:881
+#: app.js:804
 msgid "Follow System"
 msgstr ""
 
-#: app.js:881
+#: app.js:804
 msgid "Light"
 msgstr ""
 
-#: app.js:881
+#: app.js:804
 msgid "Dark"
 msgstr ""
 
-#: app.js:882
+#: app.js:805
 msgid "Language"
 msgstr ""
 
-#: app.js:882
+#: app.js:805
 msgid "System Language"
 msgstr ""
 
-#: app.js:887
+#: app.js:810
 msgid "The language can be changed when the running task has finished."
 msgstr ""
 
-#: app.js:981
+#: app.js:848
 msgid "Full Changelog"
 msgstr ""
 
-#: app.js:982
-msgid "Report an Issue"
+#: app.js:849
+msgid "Contributors"
 msgstr ""
 
-#: app.js:983
-msgid "Contributors"
+#: po/data.js:3
+msgid "AI"
 msgstr ""
 
 #: po/data.js:3
@@ -167,11 +167,47 @@ msgid "Command Line"
 msgstr ""
 
 #: po/data.js:3
+msgid "Communication"
+msgstr ""
+
+#: po/data.js:3
 msgid "Development Tools"
 msgstr ""
 
 #: po/data.js:3
 msgid "Drivers"
+msgstr ""
+
+#: po/data.js:3
+msgid "File Sharing"
+msgstr ""
+
+#: po/data.js:3
+msgid "Games"
+msgstr ""
+
+#: po/data.js:3
+msgid "IDEs and Editors"
+msgstr ""
+
+#: po/data.js:3
+msgid "Multimedia"
+msgstr ""
+
+#: po/data.js:3
+msgid "Office"
+msgstr ""
+
+#: po/data.js:3
+msgid "Remote Access"
+msgstr ""
+
+#: po/data.js:3
+msgid "Security"
+msgstr ""
+
+#: po/data.js:3
+msgid "Terminals"
 msgstr ""
 
 #: po/data.js:3

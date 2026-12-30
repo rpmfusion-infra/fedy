@@ -3,7 +3,7 @@
 	"label": "Insync",
 	"description": "Manage your Google Drive & OneDrive files straight from your Desktop.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "File Sharing",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

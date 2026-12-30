@@ -3,7 +3,7 @@
 	"label": "Heroic Games Launcher",
 	"description": "Launcher for Epic, GOG and Amazon games",
 	"license": "GPL-3.0-only",
-	"category": "Apps",
+	"category": "Games",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

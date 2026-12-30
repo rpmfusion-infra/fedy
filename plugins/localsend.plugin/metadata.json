@@ -3,7 +3,7 @@
 	"label": "LocalSend",
 	"description": "Send files to nearby devices over the local network",
 	"license": "Apache-2.0",
-	"category": "Apps",
+	"category": "File Sharing",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

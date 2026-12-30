@@ -3,7 +3,7 @@
 	"label": "Tabby",
 	"description": "Terminal with SSH and serial client",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Terminals",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

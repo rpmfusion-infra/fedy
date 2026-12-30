@@ -3,7 +3,7 @@
 	"label": "Spotify",
 	"description": "Spotify is a digital music service that gives you access to millions of songs.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Multimedia",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

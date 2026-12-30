@@ -3,7 +3,7 @@
 	"label": "Cherry Studio",
 	"description": "Desktop client for several AI model providers",
 	"license": "AGPL-3.0-only",
-	"category": "Apps",
+	"category": "AI",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "Handy",
 	"description": "Free and open source speech-to-text application that works completely offline.",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "AI",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

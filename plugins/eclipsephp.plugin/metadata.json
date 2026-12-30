@@ -3,7 +3,7 @@
 	"label": "Eclipse for PHP Developers",
 	"description": "The essential tools for any PHP developer, including PHP language support, Git client, Mylyn and editors for JavaScript, HTML, CSS and XML.",
 	"license": "EPL-2.0",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

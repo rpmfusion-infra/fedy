@@ -3,7 +3,7 @@
 	"label": "Steam",
 	"description": "The ultimate online game platform.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Games",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

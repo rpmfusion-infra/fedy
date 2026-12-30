@@ -3,7 +3,7 @@
 	"label": "Warp Terminal",
 	"description": "Modern Rust-based terminal with AI integration.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Terminals",
 	"scripts": {
 		"exec": {
 			"label": "Install",

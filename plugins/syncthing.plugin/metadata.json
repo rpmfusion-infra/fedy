@@ -3,7 +3,7 @@
 	"label": "Syncthing",
 	"description": "Open Source Continuous File Synchronization.",
 	"license": ["MPLv2","GPLv2"],
-	"category": "Apps",
+	"category": "File Sharing",
 	"scripts": {
 		"exec": {
 			"label": "Install",

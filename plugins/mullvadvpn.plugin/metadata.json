@@ -3,7 +3,7 @@
 	"label": "Mullvad VPN",
 	"description": "Mullvad is a commercial VPN service based in Sweden.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Security",
 	"scripts": {
 		"exec": {
 			"label": "Install",

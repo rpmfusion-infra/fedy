@@ -3,7 +3,7 @@
 	"label": "Grok Build",
 	"description": "AI code editor based on VS Code, formerly Cursor.",
 	"license": "Proprietary",
-	"category": "Development Tools",
+	"category": "AI",
 	"scripts": {
 		"exec": {
 			"label": "Install",

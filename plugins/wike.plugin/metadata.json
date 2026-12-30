@@ -3,7 +3,7 @@
 	"label": "Wike",
 	"description": "Wike is a Wikipedia reader for the GNOME Desktop",
 	"license": "GPLv3",
-	"category": "Apps",
+	"category": "Office",
 	"scripts": {
 		"exec": {
 			"label": "Install",

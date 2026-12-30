@@ -3,7 +3,7 @@
 	"label": "Enpass",
 	"description": "Offline password manager with cloud sync support.",
 	"license": "Proprietary",
-	"category": "Apps",
+	"category": "Security",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

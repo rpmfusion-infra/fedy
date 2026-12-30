@@ -3,7 +3,7 @@
 	"label": "Aeri",
 	"description": "YouTube Music desktop app",
 	"license": "GPL-3.0-only",
-	"category": "Apps",
+	"category": "Multimedia",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

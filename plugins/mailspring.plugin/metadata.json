@@ -3,7 +3,7 @@
 	"label": "Mailspring",
 	"description": "Mailspring is a new version of Nylas Mail ",
 	"license": "GPLv3",
-	"category": "Apps",
+	"category": "Communication",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -3,7 +3,7 @@
 	"label": "VSCodium",
 	"description": "Build of Visual Studio Code without Microsoft telemetry and branding",
 	"license": "MIT",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"scripts": {
 		"exec": {
 			"label": "Install",

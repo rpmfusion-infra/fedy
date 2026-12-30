@@ -3,7 +3,7 @@
 	"icon": "simplenote",
 	"description": "A Simplenote React app packaged in Electron.",
 	"license": "GPLv2",
-	"category": "Apps",
+	"category": "Office",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

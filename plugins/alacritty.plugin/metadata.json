@@ -3,7 +3,7 @@
 	"label": "Alacritty",
 	"description": "A cross-platform, GPU-accelerated terminal emulator ",
 	"license": "Apache License 2.0",
-	"category": "Apps",
+	"category": "Terminals",
 	"scripts": {
 		"exec": {
 			"label": "Install",

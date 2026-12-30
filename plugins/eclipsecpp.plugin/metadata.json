@@ -3,7 +3,7 @@
 	"label": "Eclipse IDE for C/C++ Developers",
 	"description": "An IDE for C/C++ developers with Mylyn integration.",
 	"license": "EPL-2.0",
-	"category": "Development Tools",
+	"category": "IDEs and Editors",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

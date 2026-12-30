@@ -3,7 +3,7 @@
 	"label": "Wave Terminal",
 	"description": "Terminal with inline previews and editor",
 	"license": "Apache-2.0",
-	"category": "Apps",
+	"category": "Terminals",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

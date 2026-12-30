@@ -3,7 +3,7 @@
 	"label": "Proton VPN",
 	"description": "Official ProtonVPN metapackage that installs the Proton VPN app",
 	"license": "GPL3",
-	"category": "Apps",
+	"category": "Security",
 	"scripts": {
 		"exec": {
 			"label": "Install",

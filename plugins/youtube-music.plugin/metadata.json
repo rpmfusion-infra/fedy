@@ -3,7 +3,7 @@
 	"label": "Pear Desktop",
 	"description": "YouTube Music desktop client with plugins",
 	"license": "MIT",
-	"category": "Apps",
+	"category": "Multimedia",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

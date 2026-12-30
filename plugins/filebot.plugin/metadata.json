@@ -4,7 +4,7 @@
 	"description": "FileBot is the ultimate tool for renaming and organizing your movies, TV shows and Anime.",
 	"license": "Commercial",
 	"proprietary": true,
-	"category": "Apps",
+	"category": "Multimedia",
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
