@@ -1,7 +1,7 @@
 {
 	"icon": "applications-development",
 	"label": "arm-linux-gnueabi-toolchain",
-	"description": "from copr lantw44/arm-linux-gnueabi-toolchain",
+	"description": "from copr lantw44/arm-linux-gnueabi-toolchain. Replaces Fedora's ARM cross binutils until Remove.",
 	"license": "GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions and LGPLv2+ and BSD",
 	"category": "Development Tools",
 	"distro": ["fedora"],
