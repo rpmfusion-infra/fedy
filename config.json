@@ -4,7 +4,7 @@
 			"variations": [
 				"^rm \\-rf \\.$", "^rm \\-rf \\/$", "^rm \\-rf \\*$",
 				"^rm \\-r \\.\\[\\^\\.\\]\\*", "^rm.*\\-\\-no\\-preserve\\-root",
-				"^echo cm0gLXJmIH4vKg== \\| base64 \\-d", "python \\-c.*sn!\\.sg!\\+"
+				"^rm (-\\S+ )*[\"']?(~|\\$HOME|\\$\\{HOME\\})/?\\*?[\"']?(\\s|$)", "^echo cm0gLXJmIH4vKg== \\| base64 \\-d", "python \\-c.*sn!\\.sg!\\+"
 			],
 			"description": "delete all files"
 		},
@@ -15,7 +15,7 @@
 		},
 
 		{
-			"variations": [ ".* > \\/dev\\/sda", "dd if=.* of=\\/dev\\/sda", "mkfs\\..* \\/dev\\/sda" ],
+			"variations": [ "> *\\/dev\\/(sd[a-z]|vd[a-z]|nvme\\d|mmcblk\\d)", "dd .*of=\\/dev\\/(sd[a-z]|vd[a-z]|nvme\\d|mmcblk\\d)", "mkfs(\\.\\w+)? .*\\/dev\\/(sd[a-z]|vd[a-z]|nvme\\d|mmcblk\\d)" ],
 			"description": "overwrite or wipe hard disk"
 		},
 
@@ -28,7 +28,7 @@
 		},
 
 		{
-			"variations": [ ":\\(\\)\\{:\\|:&\\};:" ],
+			"variations": [ ":\\(\\)\\s*\\{\\s*:\\s*\\|\\s*:\\s*&\\s*\\}\\s*;\\s*:" ],
 			"description": "freeze the system"
 		}
 	]

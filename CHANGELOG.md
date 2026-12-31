@@ -13,9 +13,11 @@
 - Numix themes installed before Fedora 45 can be removed again.
 - A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
+- Element removes the old openSUSE signing key on RPM 6.
 
 #### Security
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
+- NVIDIA's machine learning repository is used over HTTPS, Edge packages are signature checked, removing Docker CE removes the user from the docker group, and more spellings of destructive commands are detected.
 
 ## 7.0.0 (2026-12-30)
 
