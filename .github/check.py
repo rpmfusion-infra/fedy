@@ -19,7 +19,7 @@ for script in sorted(glob.glob('plugins/*/*.sh')):
         errors.append(f'{script}: "dnf erase" does not exist in dnf5')
 
 # a global gitignore can keep a file a script reads out of a commit
-tracked = set(subprocess.run(['git', 'ls-files', 'plugins'], capture_output=True, text=True, check=True).stdout.split('\n'))
+tracked = set(subprocess.run(['git', '-c', 'safe.directory=*', 'ls-files', 'plugins'], capture_output=True, text=True, check=True).stdout.split('\n'))
 for script in sorted(glob.glob('plugins/*/*.sh')):
     for name in re.findall(r'\$\(dirname "\$0"\)/([\w./-]+)', open(script).read()):
         if os.path.normpath(os.path.join(os.path.dirname(script), name)) not in tracked:
