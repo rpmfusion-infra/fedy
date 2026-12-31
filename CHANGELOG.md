@@ -1,4 +1,4 @@
-## Unreleased
+## 7.2.0 (2026-12-31)
 
 #### Upgrade notes
 - The entries removed below no longer appear in Fedy, so it cannot remove those programs anymore. Installed copies stay and keep updating from the COPR. To remove one, run `sudo dnf remove` with `anytype`, `brother-mfc-l3750cdw`, `brother-mfc-l3770cdw`, `chatgpt-desktop`, `claude-code`, `claude-desktop`, `epson-inkjet-printer-escpr2`, `hiddify`, `mongodb-compass`, `obsidian`, `veracrypt`, `veracrypt-console`, `drawio` or `yaak`.
