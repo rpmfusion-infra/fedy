@@ -13,7 +13,7 @@ trap 'rm -rf "$TMP"' EXIT
 curl -fL -o "$TMP/devin.tar.gz" "$URL"
 echo "$SHA  $TMP/devin.tar.gz" | sha256sum -c -
 mkdir "$TMP/app"
-tar -xzf "$TMP/devin.tar.gz" -C "$TMP/app" --strip-components=1
+tar --no-same-owner -xzf "$TMP/devin.tar.gz" -C "$TMP/app" --strip-components=1
 test -x "$TMP/app/bin/devin-desktop"
 
 # Windsurf is now Devin Desktop; drop the dead repository and old packages.

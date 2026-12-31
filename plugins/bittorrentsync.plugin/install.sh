@@ -20,6 +20,6 @@ if [[ ! -f "$FILE" ]]; then
 fi
 
 mkdir -p /opt/rslsync
-tar -xzf "$FILE" -C "/opt/rslsync" || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/rslsync" || { rm -f "$FILE"; exit 1; }
 
 ln -sf "/opt/rslsync/rslsync" "/usr/bin/rslsync"

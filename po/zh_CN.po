@@ -143,8 +143,8 @@ msgstr "打开主菜单"
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-msgid "Close %s"
-msgstr "关闭 %s"
+msgid "Close Fedy"
+msgstr "关闭 Fedy"
 
 msgid "General"
 msgstr "常规"

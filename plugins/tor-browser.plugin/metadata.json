@@ -4,6 +4,7 @@
 	"description": "Downloads, verifies and starts the official Tor Browser",
 	"license": "MIT",
 	"category": "Browsers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

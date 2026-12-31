@@ -11,7 +11,7 @@ wget -c "$URL" -O "$FILE"
 [[ -f "$FILE" ]] || exit 1
 
 mkdir "/opt/clion/"
-tar -xzf "$FILE" -C "/opt/clion" --strip-components=1 || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/clion" --strip-components=1 || { rm -f "$FILE"; exit 1; }
 ln -sf "/opt/clion/bin/clion.sh" "/usr/bin/clion"
 
 # xdg-icon-resource takes no SVG

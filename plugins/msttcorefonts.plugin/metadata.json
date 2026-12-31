@@ -4,6 +4,7 @@
 	"description": "Times New Roman, Arial, Comic Sans and other core Microsoft fonts.",
 	"license": "Freeware",
 	"category": "Utilities",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

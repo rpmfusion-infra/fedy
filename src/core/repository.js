@@ -61,6 +61,19 @@ export class PluginRepository {
         return this.plugins.hasOwnProperty(pluginName) ? this.plugins[pluginName] : {name: pluginName};
     }
 
+    // False if the plugin's "show" command hides it on this computer
+    promiseOfShown(plugin) {
+        const show = plugin.scripts && plugin.scripts.show;
+
+        if (!show || !show.command) {
+            return Promise.resolve(true);
+        }
+
+        return new Promise(resolve => this.fedy._runPluginCommand(plugin, show.command,
+                                                                  (pid, status) => resolve(status === 0),
+                                                                  this.fedy._checkCommand));
+    }
+
     promiseOfPluginStatus(plugin) {
         return new Promise((resolve) => {
             if (typeof plugin.label === "undefined") {

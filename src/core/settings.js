@@ -50,7 +50,10 @@ export const Settings = {
             GLib.file_set_contents(dir + "/settings.json", JSON.stringify(this._settings));
         } catch (e) {
             print("Failed to save the settings: " + e.message);
+            return false;
         }
+
+        return true;
     },
 
     _applyStyle() {

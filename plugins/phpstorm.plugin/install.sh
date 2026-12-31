@@ -13,9 +13,11 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/" || exit 1
+# A directory left by an earlier attempt would swallow the new one
+rm -rf /opt/PhpStorm /opt/PhpStorm-*
+tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
 
-mv /opt/PhpStorm* "/opt/PhpStorm"
+mv /opt/PhpStorm* "/opt/PhpStorm" || exit 1
 ln -sf "/opt/PhpStorm/bin/phpstorm.sh" "/usr/bin/phpstorm"
 
 xdg-icon-resource install --novendor --size 256 "/opt/PhpStorm/bin/webide.png" "phpstorm"

@@ -4,6 +4,7 @@
 	"description": "firmwares extracted from NVIDIA binary driver for nouveau",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

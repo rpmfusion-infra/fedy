@@ -4,6 +4,7 @@
 	"description": "Create engaging, interactive HTML5-based designs that run on any device",
 	"license": "Proprietary",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
