@@ -6,6 +6,7 @@
 - Docker CE and Sniffnet add only administrators (group wheel) to their group.
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack. An installed community build stays listed on Fedora.
 - aarch64 no longer offers the ARM toolchains, Tor Browser, Tonfotos and the Surface kernel.
+- CUDA Toolkit is listed under Drivers, because it installs the NVIDIA driver: program import no longer preselects it.
 
 #### Fixed
 - A status command that is flagged and not run no longer counts as "not installed": nothing is installed, removed or dropped from the automatic backup.
@@ -42,6 +43,10 @@
 - Google Cloud SDK installs on Enterprise Linux 10, and Warp stops when its key cannot be imported.
 - Disable Wayland is offered on Enterprise Linux 9 again.
 - README enables CRB on Enterprise Linux, without which Azure CLI does not install on Enterprise Linux 9.
+- The soft-float ARM toolchain installs next to Fedora's cross compiler again: it replaces `binutils-arm-linux-gnu`, and Remove restores it.
+- CUDA Toolkit installs on Fedora aarch64 and Oracle Linux, and Install reports a failed driver library or compiler step.
+- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the hard-float ARM toolchain no longer removes Fedora's cross compiler.
+- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, and installers skip the obsolete Java 8 packages.
 
 #### Security
 - The window marks programs of user plugins as "User plugin", as their names can look like those of included programs.
