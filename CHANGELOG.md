@@ -1,4 +1,4 @@
-## Unreleased
+## 7.1.1 (2026-12-31)
 
 #### Fixed
 - The NVIDIA beta driver entry is back and takes the driver from RPM Fusion's NVIDIA driver repository for Rawhide; in earlier versions it installed the stable driver.
