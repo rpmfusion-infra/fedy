@@ -1,7 +1,8 @@
 #!/bin/bash
 
 if [[ "$1" == "-s" || "$1" == "--script" ]]; then
-	SCRIPT="$(pwd)/$2"
+	SCRIPT="$2"
+	[[ $SCRIPT == /* ]] || SCRIPT="$(pwd)/$SCRIPT"
 	shift 2
 
 	exec "$0" sh "$SCRIPT" "$@"

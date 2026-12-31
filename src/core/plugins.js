@@ -58,6 +58,18 @@ export const Plugins = {
         return parsed;
     },
 
+    // The window and the terminal commands use these as text without further checks
+    _validPlugin({ label, description, category, icon, scripts }) {
+        const text = value => typeof value === "string" && value !== "";
+        const optional = value => value === undefined || typeof value === "string";
+        const { exec, undo, status, show } = scripts || {};
+
+        return [label, description, category].every(text) && optional(icon) &&
+            !!exec && text(exec.label) && text(exec.command) &&
+            (!undo || text(undo.label) && text(undo.command)) &&
+            optional((status || {}).command) && optional((show || {}).command);
+    },
+
     _loadPluginsFromDir(plugindir) {
         let plugins = {};
 
@@ -82,10 +94,8 @@ export const Plugins = {
                     let parsed = this._loadJSON(plugindir + "/" + name + "/metadata.json");
 
                     if (parsed && parsed.category && parsed.category !== "__proto__") {
-                        const exec = parsed.scripts && parsed.scripts.exec;
-
-                        if (!parsed.label || !parsed.description || !exec || !exec.label || !exec.command) {
-                            print("Ignoring plugin " + name + ": label, description or scripts.exec is missing");
+                        if (!this._validPlugin(parsed)) {
+                            print("Ignoring plugin " + name + ": a required field is missing or is not text");
                             continue;
                         }
 
@@ -114,11 +124,15 @@ export const Plugins = {
 
         // A user plugin must not take over a system one: its scripts would run as root under the trusted label
         const systemNames = Object.keys(system).reduce((names, category) => names.concat(Object.keys(system[category])), []);
+        const systemLabels = Object.values(system).reduce((labels, category) => labels.concat(Object.values(category).map(plugin => plugin.label)), []);
 
         for (let category in user) {
             for (let name of Object.keys(user[category])) {
                 if (systemNames.indexOf(name) > -1) {
                     print("Ignoring user plugin " + name + ": a system plugin has that name");
+                    delete user[category][name];
+                } else if (systemLabels.includes(user[category][name].label)) {
+                    print("Ignoring user plugin " + name + ": a system plugin has that label");
                     delete user[category][name];
                 }
             }

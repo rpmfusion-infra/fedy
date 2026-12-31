@@ -143,8 +143,8 @@ msgstr "Abrir o menu principal"
 msgid "Keyboard shortcuts"
 msgstr "Atalhos de teclado"
 
-msgid "Close %s"
-msgstr "Fechar o %s"
+msgid "Close Fedy"
+msgstr "Fechar o Fedy"
 
 msgid "General"
 msgstr "Geral"
