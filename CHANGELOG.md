@@ -1,7 +1,15 @@
 ## Unreleased
 
+#### Upgrade notes
+- 7.0.0 and earlier added whoever installed Docker CE, and 7.0.0 whoever installed Sniffnet, to the `docker` or `sniffnet` group, and nothing revokes it. Check `getent group docker sniffnet` and remove users who are not administrators with `sudo gpasswd -d USER docker` (or `sniffnet`).
+- Removing an ARM toolchain installed by 7.0.0 or older does not restore Fedora's cross binutils. If you need them, run `sudo dnf install binutils-arm-linux-gnu gcc-arm-linux-gnu`.
+
 #### Fixed
 - Teams for Linux installs again: its signing key was missing from 7.1.0 and 7.1.1.
+
+#### Security
+- The confirmation warning also reads scripts that a plugin command names with quotes or an absolute path.
+- The Eclipse installers reject unexpected release and product names from the mirror and check the download against the SHA-512 from download.eclipse.org.
 
 ## 7.1.1 (2026-12-31)
 
