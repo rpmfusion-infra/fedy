@@ -97,6 +97,10 @@ export class FedyCli {
                 // a failed action reports with a cross or, on an exception, not at all
                 status = reports.some(report => !report || report.startsWith("✗")) ? 1 : 0;
             })
+            .catch(e => {
+                logError(e);
+                status = 1;
+            })
             .then(() => loop.quit());
 
         loop.run();
