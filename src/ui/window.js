@@ -219,19 +219,22 @@ export const Window = {
             sidebar.append(box);
         }
 
-        // Once per row: the list never changes, and a header function outlives the window until GJS shuts down
-        const group = i => i === 0 ? null : SYSTEM.includes(entries[i]) ? _("System") : _("Apps");
+        sidebar.set_header_func((row, before) => {
+            const group = r => r.get_index() === 0 ? null : SYSTEM.includes(entries[r.get_index()]) ? _("System") : _("Apps");
 
-        entries.forEach((name, i) => {
-            if (group(i) && (i === 0 || group(i - 1) !== group(i))) {
-                const header = new Gtk.Label({ label: group(i), xalign: 0, margin_start: 12,
+            if (group(row) && (!before || group(before) !== group(row))) {
+                const header = new Gtk.Label({ label: group(row), xalign: 0, margin_start: 12,
                                                margin_top: 12, margin_bottom: 6 });
 
                 header.add_css_class("heading");
                 header.add_css_class("dim-label");
-                sidebar.get_row_at_index(i).set_header(header);
+                row.set_header(header);
+            } else {
+                row.set_header(null);
             }
         });
+        // GTK would otherwise call it while GJS shuts down
+        sidebar.connect("unrealize", () => sidebar.set_header_func(null));
 
         // Narrow windows show icons instead of button texts
         this._split = split;
