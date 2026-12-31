@@ -2,6 +2,8 @@
 
 #### Changed
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
+- CUDA Toolkit is listed under Drivers, because it installs the NVIDIA driver: program import no longer preselects it.
+- The NVIDIA machine learning entry says that it only adds the repository.
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
 #### Fixed
@@ -10,14 +12,16 @@
 - `fedy --list` and `--add` hide the same programs as the window.
 - Terminal commands keep the user's LANGUAGE for plugin commands, `fedy backup` fails when the setting cannot be saved, `-af` and `-rf` work again, and checkouts in a path with spaces and absolute script paths in `run-as-root -s` work.
 - A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
+- The soft-float ARM toolchain installs next to Fedora's cross compiler again: it replaces `binutils-arm-linux-gnu`, and Remove restores it.
+- CUDA Toolkit installs on Fedora aarch64 and Oracle Linux, and Install reports a failed driver library or compiler step.
 - Enterprise Linux and Oracle Linux no longer offer the remaining programs that cannot be installed there; Paper is offered on x86_64 only.
 - Numix themes installed before Fedora 45 can be removed again.
 - A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
 - Element removes the old openSUSE signing key on RPM 6.
-- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
+- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the hard-float ARM toolchain no longer removes Fedora's cross compiler.
 - Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
-- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
+- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, and installers skip the obsolete Java 8 packages.
 
 #### Security
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.

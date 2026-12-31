@@ -1,7 +1,7 @@
 {
 	"icon": "nvidia-settings",
 	"label": "CUDA NVIDIA machine learning",
-	"description": "Machine learning libraries for CUDA",
+	"description": "Add NVIDIA's machine learning repository. Installs no libraries.",
 	"license": "Proprietary",
 	"category": "Development Tools",
 	"scripts": {

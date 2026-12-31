@@ -3,7 +3,7 @@
 	"label": "CUDA Toolkit",
 	"description": "Install the NVIDIA CUDA Toolkit. Remove keeps the NVIDIA driver.",
 	"license": "Proprietary",
-	"category": "Development Tools",
+	"category": "Drivers",
 	"scripts": {
 		"exec": {
 			"label": "Install",
