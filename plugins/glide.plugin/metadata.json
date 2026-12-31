@@ -3,7 +3,7 @@
 	"label": "Glide",
 	"description": "Glide is a simple and minimalistic media player relying on GStreamer for the multimedia support and GTK+ for the user interface.",
 	"license": "MIT",
-	"category": "Browsers",
+	"category": "Multimedia",
 	"distro": ["fedora"],
 	"scripts": {
 		"exec": {

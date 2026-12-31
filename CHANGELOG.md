@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Fixed
+- Glide, a media player, is listed under Multimedia instead of Browsers.
+
 ## 7.1.0 (2026-12-31)
 
 #### Changed
