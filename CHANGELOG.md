@@ -1,8 +1,29 @@
 ## Unreleased
 
+#### Upgrade notes
+- 7.0.0 and earlier added whoever installed Docker CE, and 7.0.0 whoever installed Sniffnet, to the `docker` or `sniffnet` group, and nothing revokes it. Check `getent group docker sniffnet` and remove users who are not administrators with `sudo gpasswd -d USER docker` (or `sniffnet`).
+- Removing an ARM toolchain installed by 7.0.0 or older does not restore Fedora's cross binutils. If you need them, run `sudo dnf install binutils-arm-linux-gnu gcc-arm-linux-gnu`.
+
 #### Fixed
+- Teams for Linux installs again: its signing key was missing from 7.1.0 and 7.1.1.
+- A failed Remove of 1Password, Brave, Claude Desktop (community), Enpass, GitHub CLI, GitHub Desktop, Google Cloud SDK, Grok Build, Synology Drive, Tonfotos or Warp keeps the repository, so the program still gets updates.
+- Removing Resilio Sync installed from the resilio-sync package reports a failure instead of success; remove it with `dnf`.
+- Removing the Broadcom b43 firmware installs Fedora's free firmware (b43-openfwwf) again.
+- Removing Google Web Designer also removes its repository and defaults file.
+- Removing the archive formats also removes the 7-Zip package their installation added (7zip-standalone).
+- A failed download or unpacking no longer leaves CLion, IntelliJ IDEA, PyCharm Professional, LightTable, Postman, JetBrains Toolbox, Eclipse or Android Studio half installed and shown as installed.
+- Installing Arduino no longer unpacks over a copy in a versioned directory such as /opt/arduino-1.8.19, which Remove then deleted.
+- Multimedia codecs no longer show as installed when the multimedia group could not be installed.
+- Installing one longterm kernel series no longer hides the other one and its Remove button.
+- Removing the ARM toolchain brings back Fedora's cross binutils on systems with very many packages too.
+- The Microsoft core fonts entry says that it installs a builder, which you have to start to get the fonts.
+- Yatta Eclipse Launcher gets a menu entry. If it is already installed, remove and install it again.
 - CUDA Toolkit installs the NVIDIA driver from RPM Fusion on Enterprise Linux 9 and 10 and Oracle Linux, instead of reporting a failed Install; this also keeps the 580xx driver installable on 9.
 - Oracle Linux running the UEK kernel no longer offers the NVIDIA legacy drivers, the Broadcom Wi-Fi driver and VirtualBox, whose modules cannot be built for it; installed ones stay removable.
+
+#### Security
+- The confirmation warning also reads scripts that a plugin command names with quotes or an absolute path.
+- The Eclipse installers reject unexpected release and product names from the mirror and check the download against the SHA-512 from download.eclipse.org.
 
 ## 7.1.1 (2026-12-31)
 

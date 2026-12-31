@@ -13,7 +13,7 @@
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root dnf -y remove google-webdesigner"
+			"command": "run-as-root -s remove.sh"
 		},
 		"status": { "command": "rpm --quiet --query google-webdesigner" }
 	}

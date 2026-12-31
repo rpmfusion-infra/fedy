@@ -10,7 +10,10 @@ cd "$CACHEDIR"
 
 BASEURL="https://ftp.fau.de/eclipse/technology/epp/downloads/release"
 PRESENTRELEASE=$(wget $BASEURL/release.xml -O - | grep present | sed -n 's:.*<present>\(.*\)</present>.*:\1:p')
-PRODUCT=$(wget --quiet $BASEURL/$PRESENTRELEASE/$PACKAGE.xml -O - | grep "<product name=" | sed 's/.*"\(.*\)"[^"]*$/\1/')
+# the mirror's strings end up in root command lines
+[[ $PRESENTRELEASE =~ ^20[0-9]{2}-[0-9]{2}/R$ ]] || exit 1
+PRODUCT=$(wget --quiet "$BASEURL/$PRESENTRELEASE/$PACKAGE.xml" -O - | grep "<product name=" | sed 's/.*"\(.*\)"[^"]*$/\1/')
+[[ $PRODUCT =~ ^eclipse-[A-Za-z0-9-]+$ ]] || exit 1
 
 if [[ $(uname -m) == 'x86_64' ]]; then
 	URL=$BASEURL/$PRESENTRELEASE/$PRODUCT-linux-gtk-x86_64.tar.gz
@@ -26,10 +29,12 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -tf "$FILE" >/dev/null || { rm -f "$FILE"; exit 1; }
+# the checksum comes from eclipse.org, not from the mirror that served the tarball
+SUM=$(wget -qO - "https://download.eclipse.org${URL#https://ftp.fau.de/eclipse}.sha512") || exit 1
+sha512sum -c - <<<"$SUM" || { rm -f "$FILE"; exit 1; }
 rm -rf $INSTALLDIR
 mkdir -p $INSTALLDIR
-tar --no-same-owner -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || { rm -f "$FILE"; exit 1; }
+tar --no-same-owner -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || { rm -rf $INSTALLDIR "$FILE"; exit 1; }
 
 ln -sf "$INSTALLDIR/eclipse" "/usr/bin/eclipse-$PACKAGE"
 

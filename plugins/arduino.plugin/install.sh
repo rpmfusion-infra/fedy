@@ -19,10 +19,13 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar --no-same-owner -xf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
+# Unpack aside: nothing hand-installed is unpacked over
+UNPACK=$(mktemp -d /opt/.arduino.XXXXXX) || exit 1
+tar --no-same-owner -xf "$FILE" -C "$UNPACK" --strip-components=1 || { rm -rf "$UNPACK" "$FILE"; exit 1; }
+chmod 755 "$UNPACK"
 # Keep a copy that is already there
 [[ ! -e /opt/arduino ]] || mv /opt/arduino "/opt/arduino.$(date +%s)" || exit 1
-mv "/opt/arduino-$VERSION" "/opt/arduino" || exit 1
+mv "$UNPACK" "/opt/arduino" || exit 1
 
 ln -sf "/opt/arduino/arduino" "/usr/bin/arduino"
 /opt/arduino/install.sh
