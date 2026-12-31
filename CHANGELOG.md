@@ -1,4 +1,4 @@
-## Unreleased
+## 7.1.2 (2026-12-31)
 
 #### Upgrade notes
 - 7.0.0 and earlier added whoever installed Docker CE, and 7.0.0 whoever installed Sniffnet, to the `docker` or `sniffnet` group, and nothing revokes it. Check `getent group docker sniffnet` and remove users who are not administrators with `sudo gpasswd -d USER docker` (or `sniffnet`).
