@@ -21,11 +21,15 @@
 - Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
 - Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
 - Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
+- Parallel `make install` no longer loses plugins, a failed UI build keeps the installed version, the compiled UI files are readable under a restrictive umask, and a symlinked `/usr/share/fedy` is replaced instead of its target being emptied.
+- Programs installed from a terminal with a restrictive umask are no longer readable by root only.
 
 #### Security
 - The window marks programs of user plugins as "User plugin", as their names can look like those of included programs.
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
 - NVIDIA's machine learning repository is used over HTTPS, Edge packages are signature checked, removing Docker CE removes the user from the docker group, and more spellings of destructive commands are detected.
+- `make install` and `make uninstall` remove the polkit policies and menu entries of older source installs.
+- Quoted globs such as `rm -rf "$HOME"/*` are detected as destructive.
 
 ## 7.0.0 (2026-12-30)
 
