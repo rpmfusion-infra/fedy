@@ -1,6 +1,7 @@
 #!/bin/bash
 
-rpm --import https://repo.teamsforlinux.de/teams-for-linux.asc || exit 1
+# The key file of the vendor also holds an unrelated signing key, so only the Teams key is shipped
+rpm --import "$(dirname "$0")/teams-for-linux.asc" || exit 1
 
 cat > /etc/yum.repos.d/teams-for-linux.repo << "EOF" 
 [teams-for-linux]

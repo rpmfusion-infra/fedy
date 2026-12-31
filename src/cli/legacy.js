@@ -220,6 +220,8 @@ export class FedyCli {
         let report;
         if (pluginAction.isPluginUnknown()) {
             report = `✗ ${reportPrefix} fail: plugin name unknown`;
+        } else if (pluginStatus.code === -1) {
+            report = `✗ ${reportPrefix} aborted: its status command was not run`;
         } else if (pluginAction.isStatus()) {
             report = `✓ ${reportPrefix} ${(pluginStatus.isPluginEnable()) ? "enabled" : "disabled"}`;
         } else if (this._isAlreadyApplied(pluginAction, pluginStatus)) {
@@ -240,7 +242,7 @@ export class FedyCli {
 
     _isCommandRequired(pluginAction, pluginStatus) {
         const isAlreadyApplied = this._isAlreadyApplied(pluginAction, pluginStatus);
-        return !isAlreadyApplied && pluginAction.isCommand() && (!pluginStatus.isMalicious || pluginAction.forced);
+        return !isAlreadyApplied && pluginAction.isCommand() && pluginStatus.code !== -1 && (!pluginStatus.isMalicious || pluginAction.forced);
     }
 
     _isAlreadyApplied(pluginAction, pluginStatus) {
@@ -248,7 +250,7 @@ export class FedyCli {
         case FedyOption.ADD.name:
             return pluginStatus.code === 0;
         case FedyOption.REMOVE.name:
-            return pluginStatus.code !== 0;
+            return pluginStatus.code !== 0 && pluginStatus.code !== -1;
         default:
             return false;
         }

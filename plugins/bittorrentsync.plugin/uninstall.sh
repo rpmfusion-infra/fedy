@@ -3,4 +3,5 @@
 pkill rslsync
 
 rm -fr "/opt/rslsync"
-rm -f "/usr/bin/rslsync"
+# The resilio-sync package ships its own /usr/bin/rslsync
+[ "$(readlink /usr/bin/rslsync)" != /opt/rslsync/rslsync ] || rm -f /usr/bin/rslsync

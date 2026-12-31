@@ -241,3 +241,9 @@ msgstr "Wird geprüft …"
 
 msgid "License: %s"
 msgstr "Lizenz: %s"
+
+msgid "User plugin"
+msgstr "Benutzer-Plugin"
+
+msgid "Failed to save the settings."
+msgstr "Die Einstellungen konnten nicht gespeichert werden."
