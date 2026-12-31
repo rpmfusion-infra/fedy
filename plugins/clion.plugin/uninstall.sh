@@ -1,6 +1,6 @@
 #!/bin/bash
 
-xdg-icon-resource uninstall --novendor --size 128 "clion"
+rm -f /usr/share/icons/hicolor/scalable/apps/clion.svg
 
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 

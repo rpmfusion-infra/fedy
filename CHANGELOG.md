@@ -3,6 +3,10 @@
 #### Changed
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
+#### Fixed
+- Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
+- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added
