@@ -2,7 +2,9 @@
 
 #### Changed
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
-- Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
+- Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack. An installed community build stays listed on Fedora.
+- aarch64 no longer offers the ARM toolchains, Tor Browser, Tonfotos and the Surface kernel.
+- The CUDA machine learning entry says that it only adds NVIDIA's repository.
 
 #### Fixed
 - A user plugin with a missing or wrong-typed field, or a flagged status command, no longer empties the window or hangs or fails the terminal commands.
@@ -12,6 +14,10 @@
 - A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
 - Enterprise Linux and Oracle Linux no longer offer the remaining programs that cannot be installed there; Paper is offered on x86_64 only.
 - Numix themes installed before Fedora 45 can be removed again.
+- Enterprise Linux no longer offers the NVIDIA GPU driver (use the 580xx entry), Enterprise Linux 9 no longer offers Photoflare and Warp, and Fedora 43 no longer offers the 580xx driver. Installed copies stay removable, as does Azure CLI on Enterprise Linux 10.
+- Google Cloud SDK installs on Enterprise Linux 10, and Warp stops when its key cannot be imported.
+- Disable Wayland is offered on Enterprise Linux 9 again.
+- README enables CRB on Enterprise Linux, without which Azure CLI does not install on Enterprise Linux 9.
 - A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
 - Element removes the old openSUSE signing key on RPM 6.

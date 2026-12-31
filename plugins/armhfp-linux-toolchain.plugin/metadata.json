@@ -5,6 +5,7 @@
 	"license": "GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions and LGPLv2+ and BSD",
 	"category": "Development Tools",
 	"distro": ["fedora"],
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

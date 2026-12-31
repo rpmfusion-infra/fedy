@@ -5,6 +5,7 @@
 	"license": "MIT",
 	"category": "Browsers",
 	"distro": ["fedora"],
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
