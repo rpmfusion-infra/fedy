@@ -82,20 +82,13 @@ export class Commands {
         cli.pluginRepository = new PluginRepository(this.fedy);
         this.plugins = new Map();
 
-        return Promise.all(Object.entries(cli.pluginRepository.plugins).map(([name, plugin]) => new Promise(resolve => {
-            const show = plugin.scripts && plugin.scripts.show;
-            const add = () => { this.plugins.set(name, plugin); resolve(); };
-
-            if (!plugin.scripts || !plugin.scripts.exec) {
-                resolve();
-            } else if (!show || !show.command) {
-                add();
-            } else {
-                this.fedy._runPluginCommand(plugin, show.command,
-                                            (pid, status) => (status === 0 ? add() : resolve()),
-                                            this.fedy._checkCommand);
-            }
-        }))).then(() => {
+        return Promise.all(Object.entries(cli.pluginRepository.plugins).map(([name, plugin]) =>
+            !plugin.scripts || !plugin.scripts.exec ? Promise.resolve()
+                : cli.pluginRepository.promiseOfShown(plugin).then(shown => {
+                    if (shown) {
+                        this.plugins.set(name, plugin);
+                    }
+                }))).then(() => {
             // What export and import work on: programs, never tweaks
             this.fedy._rows = new Map([...this.plugins].filter(([, plugin]) => plugin.scripts.exec.label === "Install")
                                                        .map(([name, plugin]) => [name, { plugin }]));
