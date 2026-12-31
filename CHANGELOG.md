@@ -3,6 +3,9 @@
 #### Changed
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
+#### Fixed
+- A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added
