@@ -14,6 +14,9 @@
 - A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
 - Element removes the old openSUSE signing key on RPM 6.
+- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
+- Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
+- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
 
 #### Security
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.

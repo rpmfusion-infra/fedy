@@ -12,7 +12,7 @@
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root dnf -y remove cvs rcs meld @development-libs @development-tools @gnome-software-development @rpm-development-tools breezy createrepo_c fedora-packager rpm-sign rpmdevtools vala libvala-devel vala-doc"
+			"command": "run-as-root dnf -y remove meld vala libvala-devel vala-doc"
 		},
 		"status": { "command": "rpm --quiet --query meld cvs rcs breezy createrepo_c fedora-packager rpm-sign rpmdevtools vala libvala-devel vala-doc" }
 	}

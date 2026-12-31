@@ -1,7 +1,7 @@
 {
 	"icon": "nvidia-settings",
 	"label": "CUDA Toolkit",
-	"description": "Install the NVIDIA CUDA Toolkit",
+	"description": "Install the NVIDIA CUDA Toolkit. Remove keeps the NVIDIA driver.",
 	"license": "Proprietary",
 	"category": "Development Tools",
 	"scripts": {

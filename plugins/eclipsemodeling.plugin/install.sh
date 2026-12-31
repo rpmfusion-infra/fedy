@@ -1,7 +1,5 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel
-
 PACKAGE="modeling"
 
 CACHEDIR="/var/cache/fedy/eclipse-$PACKAGE"

@@ -1,7 +1,5 @@
 #!/bin/bash
 
-dnf -y install java-1.8.0-openjdk java-1.8.0-openjdk-devel compat-libstdc++-296.i686 compat-libstdc++-33.i686 compat-libstdc++-33.x86_64 glibc.i686 ncurses-libs.i686
-
 CACHEDIR="/var/cache/fedy/clion";
 mkdir -p "$CACHEDIR"
 cd "$CACHEDIR"
@@ -16,7 +14,8 @@ mkdir "/opt/clion/"
 tar --no-same-owner -xzf "$FILE" -C "/opt/clion" --strip-components=1 || { rm -f "$FILE"; exit 1; }
 ln -sf "/opt/clion/bin/clion.sh" "/usr/bin/clion"
 
-xdg-icon-resource install --novendor --size 128 "/opt/clion/bin/clion.svg" "clion"
+# xdg-icon-resource takes no SVG
+install -Dm644 /opt/clion/bin/clion.svg /usr/share/icons/hicolor/scalable/apps/clion.svg
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 
 cat <<EOF | tee /usr/share/applications/clion.desktop
