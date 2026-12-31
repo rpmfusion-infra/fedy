@@ -1,7 +1,7 @@
 {
 	"icon": "rio",
 	"label": "Rio",
-	"description": "Hardware-accelerated terminal emulator for Wayland",
+	"description": "Hardware-accelerated terminal emulator for Wayland. Replaces Rio (X11)",
 	"license": "MIT",
 	"category": "Terminals",
 	"distro": ["fedora"],

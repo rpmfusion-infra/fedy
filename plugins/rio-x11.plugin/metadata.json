@@ -1,0 +1,20 @@
+{
+	"icon": "rio",
+	"label": "Rio (X11)",
+	"description": "Hardware-accelerated terminal emulator, X11 build. Replaces Rio",
+	"license": "MIT",
+	"category": "Terminals",
+	"distro": ["fedora"],
+	"arch": ["x86_64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query rio-x11" }
+	}
+}

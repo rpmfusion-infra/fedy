@@ -4,4 +4,10 @@
 [ "$(uname -m)" = x86_64 ] || exit 2
 
 dnf -y copr enable maltekiefer/fedora-extras || exit 1
-dnf -y install rio
+
+# The two builds conflict: installing one replaces the other
+if rpm --quiet --query rio-x11; then
+	dnf -y swap rio-x11 rio
+else
+	dnf -y install rio
+fi

@@ -1,3 +1,11 @@
+## Unreleased
+
+#### Added
+- Goose Desktop with Vulkan and Rio for X11, installed from the `maltekiefer/fedora-extras` COPR.
+
+#### Changed
+- The two builds of Goose and of Rio conflict: installing one replaces the other instead of failing.
+
 ## 7.2.1 (2026-12-31)
 
 #### Upgrade notes

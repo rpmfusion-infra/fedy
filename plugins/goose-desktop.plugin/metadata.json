@@ -1,7 +1,7 @@
 {
 	"icon": "goose-desktop",
 	"label": "Goose",
-	"description": "Desktop app of the goose AI agent",
+	"description": "Desktop app of the goose AI agent. Replaces Goose (Vulkan)",
 	"license": "Apache-2.0",
 	"category": "AI",
 	"distro": ["fedora"],
