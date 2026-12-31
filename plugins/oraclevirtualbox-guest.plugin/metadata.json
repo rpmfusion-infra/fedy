@@ -4,6 +4,7 @@
 	"description": "Tools to install guest additions in VirtualBox",
 	"license": "GPLv2",
 	"category": "Utilities",
+	"distro": ["fedora"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

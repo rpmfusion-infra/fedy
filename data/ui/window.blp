@@ -25,6 +25,9 @@ Adw.NavigationSplitView split {
         hscrollbar-policy: never;
 
         ListBox categories {
+          // Never without a selected row
+          selection-mode: browse;
+
           styles ["navigation-sidebar"]
         }
       };

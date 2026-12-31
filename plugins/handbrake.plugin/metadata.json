@@ -4,6 +4,7 @@
 	"description": "The open source video transcoder.",
 	"license": "GPLv2",
 	"category": "Multimedia",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

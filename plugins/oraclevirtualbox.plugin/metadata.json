@@ -4,6 +4,7 @@
 	"description": "VirtualBox is a virtual machine hypervisor.",
 	"license": "GPLv2",
 	"category": "Utilities",
+	"distro": ["fedora", "el9"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

@@ -15,9 +15,11 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xzf "$FILE" -C "/opt/" || exit 1
+# A directory left by an earlier attempt would swallow the new one
+rm -rf /opt/RubyMine /opt/RubyMine-*
+tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
 
-mv /opt/RubyMine* "/opt/RubyMine"
+mv /opt/RubyMine* "/opt/RubyMine" || exit 1
 ln -sf "/opt/RubyMine/bin/rubymine.sh" "/usr/bin/rubymine"
 
 xdg-icon-resource install --novendor --size 32 "/opt/RubyMine/bin/rubymine.png" "rubymine"

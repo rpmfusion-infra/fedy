@@ -15,7 +15,7 @@ fi
 
 rm -rf "/opt/jetbrains-toolbox"
 mkdir -p "/opt/jetbrains-toolbox"
-tar -xzf "$FILE" -C "/opt/jetbrains-toolbox" --strip-components=1 || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/jetbrains-toolbox" --strip-components=1 || { rm -f "$FILE"; exit 1; }
 
 ln -sf "/opt/jetbrains-toolbox/bin/jetbrains-toolbox" "/usr/bin/jetbrains-toolbox"
 

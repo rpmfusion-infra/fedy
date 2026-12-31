@@ -6,7 +6,10 @@ all: ui
 ui:
 	blueprint-compiler batch-compile data/ui/compiled data/ui data/ui/*.blp
 
-install-core: ui
+install-core:
+	# Files of older versions stay behind otherwise, some owned by a user
+	rm -rf $(DESTDIR)/usr/share/fedy/
+
 	install -dm755 $(DESTDIR)/usr/bin/
 	install -dm755 $(DESTDIR)/usr/share/fedy/
 
@@ -14,7 +17,8 @@ install-core: ui
 		[ "$$f" -ef "$(DESTDIR)" ] || cp -r --preserve=mode,timestamps $$f $(DESTDIR)/usr/share/fedy/ || exit 1; done
 
 	install -dm755 $(DESTDIR)/usr/share/fedy/data/ui/compiled
-	install -pm644 data/ui/compiled/*.ui $(DESTDIR)/usr/share/fedy/data/ui/compiled/
+	# Built here, so that root leaves no files in the source directory
+	blueprint-compiler batch-compile $(DESTDIR)/usr/share/fedy/data/ui/compiled data/ui data/ui/*.blp
 
 	for f in po/*.po; do dir=$(DESTDIR)/usr/share/locale/$$(basename $$f .po)/LC_MESSAGES; \
 		install -dm755 $$dir && msgfmt -o $$dir/fedy.mo $$f || exit 1; done

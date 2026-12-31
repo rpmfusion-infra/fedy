@@ -143,8 +143,8 @@ msgstr "Открыть главное меню"
 msgid "Keyboard shortcuts"
 msgstr "Комбинации клавиш"
 
-msgid "Close %s"
-msgstr "Закрыть %s"
+msgid "Close Fedy"
+msgstr "Закрыть Fedy"
 
 msgid "General"
 msgstr "Общие"

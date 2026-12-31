@@ -4,6 +4,7 @@
 	"description": "Install the broadcom b43-firmware",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

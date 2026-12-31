@@ -4,6 +4,7 @@
 	"description": "Install the legacy NVIDIA GPU driver for Fermi",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"distro": ["fedora", "el9"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

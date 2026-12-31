@@ -156,7 +156,7 @@ msgstr ""
 
 #: src/ui/window.js:328
 #, javascript-format
-msgid "Close %s"
+msgid "Close Fedy"
 msgstr ""
 
 #: po/data.js:3
