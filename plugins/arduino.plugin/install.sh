@@ -1,7 +1,5 @@
 #!/bin/bash
 
-dnf -y install java-*-openjdk-devel
-
 if [[ "$(uname -m)" = "x86_64" ]]; then
 	ARCH="64"
 else
@@ -22,7 +20,8 @@ if [[ ! -f "$FILE" ]]; then
 fi
 
 tar --no-same-owner -xf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
-rm -rf "/opt/arduino"
+# Keep a copy that is already there
+[[ ! -e /opt/arduino ]] || mv /opt/arduino "/opt/arduino.$(date +%s)" || exit 1
 mv "/opt/arduino-$VERSION" "/opt/arduino" || exit 1
 
 ln -sf "/opt/arduino/arduino" "/usr/bin/arduino"

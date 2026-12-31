@@ -241,3 +241,9 @@ msgstr "A verificar…"
 
 msgid "License: %s"
 msgstr "Licença: %s"
+
+msgid "User plugin"
+msgstr "Plugin do utilizador"
+
+msgid "Failed to save the settings."
+msgstr "Não foi possível guardar as definições."

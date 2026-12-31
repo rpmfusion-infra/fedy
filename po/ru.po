@@ -241,3 +241,9 @@ msgstr "Проверка…"
 
 msgid "License: %s"
 msgstr "Лицензия: %s"
+
+msgid "User plugin"
+msgstr "Пользовательский плагин"
+
+msgid "Failed to save the settings."
+msgstr "Не удалось сохранить настройки."

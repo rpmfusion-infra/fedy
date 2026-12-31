@@ -70,7 +70,7 @@ export const Window = {
                 const license = (Array.isArray(plugin.license) ? plugin.license.join(", ") : plugin.license) || "";
                 const row = new Adw.ActionRow({
                     title: GLib.markup_escape_text(plugin.label, -1),
-                    subtitle: GLib.markup_escape_text(plugin.description, -1),
+                    subtitle: GLib.markup_escape_text((plugin.user ? _("User plugin") + "\n" : "") + plugin.description, -1),
                     tooltip_text: license ? fill(_("License: %s"), license) : null
                 });
                 const image = new Gtk.Image();
@@ -81,7 +81,7 @@ export const Window = {
 
                 if (plugin.scripts) {
                     if (plugin.scripts.exec) {
-                        const spinner = new Gtk.Spinner();
+                        const spinner = new Adw.Bin(); // holds a Gtk.Spinner while a task runs
                         const button = this._createButton(plugin);
 
                         buttons.push(button);
@@ -234,7 +234,7 @@ export const Window = {
             }
         });
         // GTK would otherwise call it while GJS shuts down
-        sidebar.connect("unrealize", () => sidebar.set_header_func(null));
+        this._window.connect("unrealize", () => sidebar.set_header_func(null));
 
         // Narrow windows show icons instead of button texts
         this._split = split;
@@ -316,6 +316,7 @@ export const Window = {
                               searchbutton.set_active(searchbar.get_search_mode());
 
                               if (searchbar.get_search_mode()) {
+                                  this._split.set_show_content(true); // the entry is on the content page
                                   searchentry.grab_focus();
                               }
                           });

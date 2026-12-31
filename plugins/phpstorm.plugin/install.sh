@@ -13,14 +13,14 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-# A directory left by an earlier attempt would swallow the new one
-rm -rf /opt/PhpStorm /opt/PhpStorm-*
-tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
-
-mv /opt/PhpStorm* "/opt/PhpStorm" || exit 1
+# Unpack aside: only Fedy's own directory is replaced, and only by a complete download
+UNPACK=$(mktemp -d /opt/.phpstorm.XXXXXX) || exit 1
+tar --no-same-owner -xzf "$FILE" -C "$UNPACK" --strip-components=1 || { rm -rf "$UNPACK" "$FILE"; exit 1; }
+chmod 755 "$UNPACK"
+rm -rf "/opt/PhpStorm" && mv "$UNPACK" "/opt/PhpStorm" || exit 1
 ln -sf "/opt/PhpStorm/bin/phpstorm.sh" "/usr/bin/phpstorm"
 
-xdg-icon-resource install --novendor --size 256 "/opt/PhpStorm/bin/webide.png" "phpstorm"
+xdg-icon-resource install --novendor --size 256 "/opt/PhpStorm/bin/phpstorm.png" "phpstorm"
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 
 cat <<EOF | tee /usr/share/applications/phpstorm.desktop
