@@ -241,3 +241,9 @@ msgstr "Vérification…"
 
 msgid "License: %s"
 msgstr "Licence : %s"
+
+msgid "User plugin"
+msgstr "Greffon utilisateur"
+
+msgid "Failed to save the settings."
+msgstr "Impossible d’enregistrer les paramètres."

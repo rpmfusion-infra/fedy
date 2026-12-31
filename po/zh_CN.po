@@ -241,3 +241,9 @@ msgstr "正在检查…"
 
 msgid "License: %s"
 msgstr "许可证：%s"
+
+msgid "User plugin"
+msgstr "用户插件"
+
+msgid "Failed to save the settings."
+msgstr "无法保存设置。"

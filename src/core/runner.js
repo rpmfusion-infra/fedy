@@ -161,13 +161,14 @@ export const Runner = {
         return [ false, null, null ];
     },
 
+    // A refused or declined command reports -1, which no exit status is: "unknown", not "failed"
     _runPluginCommand(plugin, cmd, cb = () => {}, runner = () => {}) {
         let [ malicious, command, description ] = this._scanMaliciousCommand(plugin, cmd);
 
         // Terminal commands have no window to ask in
         if (malicious && !this._window) {
             printerr("✗ Not run without your confirmation in the window: " + plugin.label + ": " + command);
-            cb(null, 1);
+            cb(null, -1);
             return;
         }
 
@@ -185,7 +186,7 @@ export const Runner = {
                     runner.call(this, plugin.path, cmd, cb);
                     break;
                 default:
-                    cb(null, 1);
+                    cb(null, -1);
                     break;
                 }
             });
