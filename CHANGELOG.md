@@ -3,6 +3,12 @@
 #### Changed
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
+#### Security
+- NVIDIA's machine learning repository is used over HTTPS, Edge packages are signature checked, removing Docker CE removes the user from the docker group, and more spellings of destructive commands are detected.
+
+#### Fixed
+- Element removes the old openSUSE signing key on RPM 6.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added
