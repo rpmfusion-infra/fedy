@@ -1,4 +1,4 @@
-## Unreleased
+## 7.1.0 (2026-12-31)
 
 #### Changed
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
