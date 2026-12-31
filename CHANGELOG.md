@@ -1,7 +1,7 @@
 ## Unreleased
 
 #### Fixed
-- The NVIDIA beta driver entry is back and takes the driver from RPM Fusion's Rawhide repository; in earlier versions it installed the stable driver.
+- The NVIDIA beta driver entry is back and takes the driver from RPM Fusion's NVIDIA driver repository for Rawhide; in earlier versions it installed the stable driver.
 - Glide, a media player, is listed under Multimedia instead of Browsers.
 
 ## 7.1.0 (2026-12-31)
