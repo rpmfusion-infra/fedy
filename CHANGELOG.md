@@ -1,3 +1,9 @@
+## Unreleased
+
+#### Fixed
+- Removing Google Chrome no longer deletes the repository and settings files of Fedora's third-party repositories package.
+- Google Chrome installed on Fedora 45 now gets updates, also when third-party repositories are not enabled.
+
 ## 7.1.1 (2026-12-31)
 
 #### Fixed
