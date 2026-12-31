@@ -86,6 +86,9 @@ msgstr "provoquer une panique du noyau"
 msgid "freeze the system"
 msgstr "bloquer le système"
 
+msgid "harm the system"
+msgstr "endommager le système"
+
 msgid "Cancel"
 msgstr "Annuler"
 

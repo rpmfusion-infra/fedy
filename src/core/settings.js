@@ -1,6 +1,10 @@
 // Own file: the plugin configuration in the data directory is merged with the system one
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Adw from 'gi://Adw?version=1';
+
+// shortcut: legacy module, TextDecoder needs gjs 1.70 and EL 9 has 1.68
+const ByteArray = imports.byteArray;
 
 // Own names, so each one is readable whatever the current language is
 export const LANGUAGES = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["it", "Italiano"],
@@ -47,7 +51,9 @@ export const Settings = {
 
         try {
             GLib.mkdir_with_parents(dir, 0o700);
-            GLib.file_set_contents(dir + "/settings.json", JSON.stringify(this._settings));
+            // Unlike GLib.file_set_contents, keeps a symlink
+            Gio.File.new_for_path(dir + "/settings.json").replace_contents(
+                ByteArray.fromString(JSON.stringify(this._settings)), null, false, Gio.FileCreateFlags.NONE, null);
         } catch (e) {
             print("Failed to save the settings: " + e.message);
             return false;

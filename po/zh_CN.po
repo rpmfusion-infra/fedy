@@ -86,6 +86,9 @@ msgstr "导致内核崩溃"
 msgid "freeze the system"
 msgstr "使系统卡死"
 
+msgid "harm the system"
+msgstr "损害系统"
+
 msgid "Cancel"
 msgstr "取消"
 

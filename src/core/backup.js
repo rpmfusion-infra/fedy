@@ -92,6 +92,7 @@ export class Backup {
         }
     }
 
+    // False after a failure that was reported, so that the window stays for the message
     record(plugin, removed) {
         const path = this.app._readSettings().backup;
 
@@ -99,11 +100,15 @@ export class Backup {
             const name = GLib.path_get_basename(plugin.path).replace(/\.plugin$/, "");
             const kept = this._kept(path);
 
-            if (kept) {
-                const names = kept.filter(n => n !== name);
-
-                this._write(path, removed ? names : names.concat(name));
+            if (!kept) {
+                return false;
             }
+
+            const names = kept.filter(n => n !== name);
+
+            return this._write(path, removed ? names : names.concat(name));
         }
+
+        return true;
     }
 }

@@ -151,7 +151,8 @@ export const Runner = {
                         let malicious = reg.test(p);
 
                         if (malicious) {
-                            return [ true, p, item.description ];
+                            // A rule of the user may lack it, and gettext takes only a string
+                            return [ true, p, String(item.description || "harm the system") ];
                         }
                     }
                 }

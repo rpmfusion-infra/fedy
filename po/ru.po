@@ -86,6 +86,9 @@ msgstr "вызвать панику ядра"
 msgid "freeze the system"
 msgstr "подвесить систему"
 
+msgid "harm the system"
+msgstr "навредить системе"
+
 msgid "Cancel"
 msgstr "Отмена"
 
