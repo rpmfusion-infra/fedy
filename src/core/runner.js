@@ -161,6 +161,13 @@ export const Runner = {
     _runPluginCommand(plugin, cmd, cb = () => {}, runner = () => {}) {
         let [ malicious, command, description ] = this._scanMaliciousCommand(plugin, cmd);
 
+        // Terminal commands have no window to ask in
+        if (malicious && !this._window) {
+            printerr("✗ Not run without your confirmation in the window: " + plugin.label + ": " + command);
+            cb(null, 1);
+            return;
+        }
+
         if (malicious) {
             this._showDialog({
                 type: "question",
