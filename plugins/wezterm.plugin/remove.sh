@@ -2,4 +2,4 @@
 
 dnf -y remove wezterm || exit 1
 
-dnf -y copr remove wezfurlong/wezterm-nightly
+dnf -y copr remove wezfurlong/wezterm-nightly || :

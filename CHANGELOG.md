@@ -1,10 +1,18 @@
 ## Unreleased
 
 #### Changed
+- Docker CE and Sniffnet add only administrators (group wheel) to their group.
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
 #### Fixed
+- Crow Translate, Alacritty, pamixer, Waybar, the Papirus icons and Wike are installed from the distribution instead of dead or outdated COPRs.
+- Removing Edge, Google Chrome, Vivaldi and Google Earth Pro also removes the repository their package adds.
+- Remove no longer reports a failure when the COPR of a removed program was never enabled.
+- Removing the Surface kernel while it is running is refused before anything changes.
+- Touchpad tap asks for the password before changing anything, and Revert restores the previous tap-to-click setting.
+- Oracle JDK detects and removes only JDK 25 and 8, not other versions installed by hand.
+- CUDA NVIDIA machine learning no longer claims to install libraries.
 - A user plugin with a missing or wrong-typed field, or a flagged status command, no longer empties the window or hangs or fails the terminal commands.
 - A user plugin with the name of an included program is ignored.
 - `fedy --list` and `--add` hide the same programs as the window.
@@ -22,6 +30,8 @@
 #### Security
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
 - NVIDIA's machine learning repository is used over HTTPS, Edge packages are signature checked, removing Docker CE removes the user from the docker group, and more spellings of destructive commands are detected.
+- Existing Edge installs on Fedora and CUDA NVIDIA machine learning installs keep their old repository: Remove, then Install, to fix it. Removing the latter also uninstalls libcudnn and libnccl.
+- Teams for Linux imports only the Teams signing key. Earlier installs also trust an unrelated "BackupPilot Repo" key; delete it with `sudo rpmkeys --delete 77a763264d32e3975fd9fb549f6da9a97debf982`, or on Enterprise Linux with `sudo rpm -e gpg-pubkey-7debf982-\*`.
 
 ## 7.0.0 (2026-12-30)
 

@@ -1,7 +1,7 @@
 {
 	"icon": "sniffnet",
 	"label": "Sniffnet",
-	"description": "Network traffic monitor. Adds you to the sniffnet group, which may capture network traffic; log in again afterwards.",
+	"description": "Network traffic monitor. Adds administrators to the sniffnet group, which may capture network traffic; log in again afterwards.",
 	"license": "MIT OR Apache-2.0",
 	"category": "Security",
 	"distro": ["fedora"],

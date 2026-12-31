@@ -1,7 +1,7 @@
 {
 	"icon": "nvidia-settings",
 	"label": "CUDA NVIDIA machine learning",
-	"description": "Machine learning libraries for CUDA",
+	"description": "Adds NVIDIA's repository of CUDA machine learning libraries without installing any. Remove also uninstalls libcudnn and libnccl.",
 	"license": "Proprietary",
 	"category": "Development Tools",
 	"scripts": {
