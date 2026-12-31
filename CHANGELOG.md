@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Added
+- Goose with Vulkan, Rio built for X11, and the isolated and read-only editions of MongoDB Compass, from the fedora-extras COPR. Installing one build of Goose or Rio replaces the other.
+
 ## 7.1.0 (2026-12-31)
 
 #### Changed
