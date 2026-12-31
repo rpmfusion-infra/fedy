@@ -354,7 +354,9 @@ export class Commands {
         }
 
         if (args[0] === "off") {
-            this.fedy._saveSetting("backup", "");
+            if (!this.fedy._saveSetting("backup", "")) {
+                return Promise.resolve(1);
+            }
             print("✓ Automatic backup is off.");
             return Promise.resolve(0);
         }
@@ -371,7 +373,9 @@ export class Commands {
                 return 1;
             }
 
-            this.fedy._saveSetting("backup", path);
+            if (!this.fedy._saveSetting("backup", path)) {
+                return 1;
+            }
             print("✓ Automatic backup: " + path + "\nKeep a copy outside this computer to use it after a reinstall.");
             return 0;
         });
