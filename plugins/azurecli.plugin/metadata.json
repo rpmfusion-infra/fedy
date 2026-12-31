@@ -4,6 +4,7 @@
 	"description": "Microsoft Cloud computing control software.",
 	"license": "Proprietary",
 	"category": "Command Line",
+	"distro": ["fedora", "el9"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -4,6 +4,7 @@
 	"description": "Workaround for Intel throttling issues in Linux with Lenovo notebooks.",
 	"license": "MIT",
 	"category": "Tweaks",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

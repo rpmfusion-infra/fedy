@@ -4,6 +4,7 @@
 	"description": "Open Source Continuous File Synchronization.",
 	"license": ["MPLv2","GPLv2"],
 	"category": "File Sharing",
+	"distro": ["fedora", "el10"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

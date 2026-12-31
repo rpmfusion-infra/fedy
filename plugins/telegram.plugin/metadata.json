@@ -4,6 +4,7 @@
 	"description": "A messaging app with a focus on speed and security.",
 	"license": "GPLv2",
 	"category": "Communication",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
