@@ -1,3 +1,14 @@
+## Unreleased
+
+#### Fixed
+- A failed download or unpacking no longer leaves CLion, IntelliJ IDEA, PyCharm Professional, LightTable, Postman, JetBrains Toolbox, Eclipse or Android Studio half installed and shown as installed.
+- Installing Arduino no longer unpacks over a copy in a versioned directory such as /opt/arduino-1.8.19, which Remove then deleted.
+- Multimedia codecs no longer show as installed when the multimedia group could not be installed.
+- Installing one longterm kernel series no longer hides the other one and its Remove button.
+- Removing the ARM toolchain brings back Fedora's cross binutils on systems with very many packages too.
+- The Microsoft core fonts entry says that it installs a builder, which you have to start to get the fonts.
+- Yatta Eclipse Launcher gets a menu entry. If it is already installed, remove and install it again.
+
 ## 7.1.1 (2026-12-31)
 
 #### Fixed

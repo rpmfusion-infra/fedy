@@ -29,7 +29,7 @@ fi
 tar -tf "$FILE" >/dev/null || { rm -f "$FILE"; exit 1; }
 rm -rf $INSTALLDIR
 mkdir -p $INSTALLDIR
-tar --no-same-owner -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || { rm -f "$FILE"; exit 1; }
+tar --no-same-owner -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || { rm -rf $INSTALLDIR "$FILE"; exit 1; }
 
 ln -sf "$INSTALLDIR/eclipse" "/usr/bin/eclipse-$PACKAGE"
 

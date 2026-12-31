@@ -7,4 +7,5 @@ dnf copr enable lantw44/arm-linux-gnueabi-toolchain -y || exit 1
 before=$(rpm -qa --qf '%{NAME}\n')
 dnf do -y --allowerasing --action=remove binutils-arm-linux-gnu --action=install arm-linux-gnueabi-{binutils,gcc,glibc} || exit 1
 mkdir -p /var/lib/fedy
-echo "$before" | grep -vxF -e "$(rpm -qa --qf '%{NAME}\n')" >> /var/lib/fedy/arm-linux-toolchain.removed || true
+# a file, not an argument: the list can exceed the exec limit
+echo "$before" | grep -vxF -f <(rpm -qa --qf '%{NAME}\n') >> /var/lib/fedy/arm-linux-toolchain.removed || true
