@@ -38,8 +38,11 @@ export const Runner = {
         envp = GLib.environ_setenv(envp, "PATH", currdir + "/bin:" + path, true);
 
         // The chosen language is for Fedy, not for what the plugins run
-        envp = this._systemLanguage ? GLib.environ_setenv(envp, "LANGUAGE", this._systemLanguage, true)
-                                    : GLib.environ_unsetenv(envp, "LANGUAGE");
+        // Undefined: terminal commands never applied a language, so there is nothing to restore
+        if (this._systemLanguage !== undefined) {
+            envp = this._systemLanguage ? GLib.environ_setenv(envp, "LANGUAGE", this._systemLanguage, true)
+                                        : GLib.environ_unsetenv(envp, "LANGUAGE");
+        }
 
         let ok, pid;
 
@@ -160,6 +163,13 @@ export const Runner = {
 
     _runPluginCommand(plugin, cmd, cb = () => {}, runner = () => {}) {
         let [ malicious, command, description ] = this._scanMaliciousCommand(plugin, cmd);
+
+        // Terminal commands have no window to ask in
+        if (malicious && !this._window) {
+            printerr("✗ Not run without your confirmation in the window: " + plugin.label + ": " + command);
+            cb(null, 1);
+            return;
+        }
 
         if (malicious) {
             this._showDialog({
