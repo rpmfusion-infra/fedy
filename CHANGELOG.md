@@ -6,6 +6,8 @@
 #### Fixed
 - A user plugin with a missing or wrong-typed field, or a flagged status command, no longer empties the window or hangs or fails the terminal commands.
 - A user plugin with the name of an included program is ignored.
+- `fedy --list` and `--add` hide the same programs as the window.
+- Terminal commands keep the user's LANGUAGE for plugin commands, `fedy backup` fails when the setting cannot be saved, `-af` and `-rf` work again, and checkouts in a path with spaces and absolute script paths in `run-as-root -s` work.
 
 ## 7.0.0 (2026-12-30)
 

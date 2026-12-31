@@ -127,11 +127,14 @@ export class FedyCli {
                 const promiseOfPluginsWithStatuses = this.pluginRepository
                     .listByCategory(category)
                     .map(plugin => this.pluginRepository
-                        .promiseOfPluginStatus(plugin)
-                        .then(pluginStatus => [ plugin, pluginStatus ]));
+                        .promiseOfShown(plugin)
+                        .then(shown => shown && this.pluginRepository
+                            .promiseOfPluginStatus(plugin)
+                            .then(pluginStatus => [ plugin, pluginStatus ])));
 
                 return Promise
                     .all(promiseOfPluginsWithStatuses)
+                    .then(entries => entries.filter(Boolean))
                     .then(pluginsWithStatuses => this._buildCategoryReport(category, pluginsWithStatuses, oneline));
             });
     }
@@ -171,8 +174,18 @@ export class FedyCli {
     }
 
     _promiseOfActionReport(pluginAction) {
-        return this.pluginRepository
-            .promiseOfPluginStatus(pluginAction.plugin)
+        // A hidden program cannot be added; status and removal of an earlier install still work
+        const shown = FedyOption.ADD.match(pluginAction.option.name) && !pluginAction.isPluginUnknown()
+            ? this.pluginRepository.promiseOfShown(pluginAction.plugin) : Promise.resolve(true);
+
+        return shown
+            .then(visible => {
+                if (!visible) {
+                    pluginAction.plugin = { name: pluginAction.plugin.name };
+                }
+
+                return this.pluginRepository.promiseOfPluginStatus(pluginAction.plugin);
+            })
             .then(pluginStatus => {
                 if (!pluginAction.isPluginUnknown() && this._isAlreadyApplied(pluginAction, pluginStatus)) {
                     this._record(pluginAction);
