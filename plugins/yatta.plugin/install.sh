@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # installing java just to ensure it is available 
-dnf -y install java-*-openjdk-devel
+dnf -y install java-25-openjdk-devel
 
 # Switching to cache directory
 
