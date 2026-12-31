@@ -1,3 +1,9 @@
+## Unreleased
+
+#### Fixed
+- CUDA Toolkit installs the NVIDIA driver from RPM Fusion on Enterprise Linux 9 and 10 and Oracle Linux, instead of reporting a failed Install; this also keeps the 580xx driver installable on 9.
+- Oracle Linux running the UEK kernel no longer offers the NVIDIA legacy drivers, the Broadcom Wi-Fi driver and VirtualBox, whose modules cannot be built for it; installed ones stay removable.
+
 ## 7.1.1 (2026-12-31)
 
 #### Fixed
