@@ -8,6 +8,7 @@
 - A user plugin with the name of an included program is ignored.
 - `fedy --list` and `--add` hide the same programs as the window.
 - Terminal commands keep the user's LANGUAGE for plugin commands, `fedy backup` fails when the setting cannot be saved, `-af` and `-rf` work again, and checkouts in a path with spaces and absolute script paths in `run-as-root -s` work.
+- A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
 
 ## 7.0.0 (2026-12-30)
 
