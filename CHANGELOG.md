@@ -11,6 +11,11 @@
 - A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
 - Enterprise Linux and Oracle Linux no longer offer the remaining programs that cannot be installed there; Paper is offered on x86_64 only.
 - Numix themes installed before Fedora 45 can be removed again.
+- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
+- `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
+
+#### Security
+- Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
 
 ## 7.0.0 (2026-12-30)
 
