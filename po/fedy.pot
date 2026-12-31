@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 19:17+0100\n"
+"POT-Creation-Date: 2026-12-31 09:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "This file is not a Fedy program list."
 msgstr ""
 
-#: src/core/runner.js:167
+#: src/core/runner.js:178
 #, javascript-format
 msgid ""
 "The plugin %s is trying to run the command \n"
@@ -30,7 +30,7 @@ msgid ""
 "Run it anyway?"
 msgstr ""
 
-#: src/core/runner.js:171
+#: src/core/runner.js:182
 msgid "Run Anyway"
 msgstr ""
 
@@ -58,16 +58,24 @@ msgstr ""
 msgid "Not Available"
 msgstr ""
 
-#: src/ui/backup.js:129 src/ui/backup.js:140
+#: src/ui/backup.js:90 src/ui/window.js:73
+msgid "User plugin"
+msgstr ""
+
+#: src/ui/backup.js:130 src/ui/backup.js:158
 msgid "Automatic Backup"
 msgstr ""
 
-#: src/ui/backup.js:132
+#: src/ui/backup.js:133
 msgid "Keep a list of installed programs in a file"
 msgstr ""
 
-#: src/ui/backup.js:133
+#: src/ui/backup.js:134
 msgid "Store it outside this computer to use it after a reinstall"
+msgstr ""
+
+#: src/ui/backup.js:146
+msgid "Failed to save the settings."
 msgstr ""
 
 #: src/ui/dialogs.js:25 src/ui/dialogs.js:30
@@ -90,33 +98,33 @@ msgstr ""
 msgid "Contributors"
 msgstr ""
 
-#: src/ui/rows.js:70
+#: src/ui/rows.js:75
 msgid "Working…"
 msgstr ""
 
-#: src/ui/rows.js:97
+#: src/ui/rows.js:112
 msgid "Task Completed"
 msgstr ""
 
-#: src/ui/rows.js:97
+#: src/ui/rows.js:112
 msgid "Task Failed"
 msgstr ""
 
-#: src/ui/rows.js:99
+#: src/ui/rows.js:114
 #, javascript-format
 msgid "%s (%s) successfully completed."
 msgstr ""
 
-#: src/ui/rows.js:99
+#: src/ui/rows.js:114
 #, javascript-format
 msgid "%s (%s) failed."
 msgstr ""
 
-#: src/ui/rows.js:124
+#: src/ui/rows.js:139
 msgid "Finished!"
 msgstr ""
 
-#: src/ui/rows.js:126
+#: src/ui/rows.js:141
 msgid "Error!"
 msgstr ""
 
@@ -130,7 +138,7 @@ msgstr ""
 msgid "About %s"
 msgstr ""
 
-#: src/ui/window.js:191 data/ui/window.blp:80
+#: src/ui/window.js:191 data/ui/window.blp:83
 msgid "No Results Found"
 msgstr ""
 
@@ -142,7 +150,7 @@ msgstr ""
 msgid "No Programs Installed"
 msgstr ""
 
-#: src/ui/window.js:196 data/ui/shortcuts.blp:14 data/ui/window.blp:45
+#: src/ui/window.js:196 data/ui/shortcuts.blp:14 data/ui/window.blp:48
 msgid "Search"
 msgstr ""
 
@@ -152,11 +160,6 @@ msgstr ""
 
 #: src/ui/window.js:223 po/data.js:3
 msgid "Apps"
-msgstr ""
-
-#: src/ui/window.js:328
-#, javascript-format
-msgid "Close Fedy"
 msgstr ""
 
 #: po/data.js:3
@@ -271,7 +274,7 @@ msgstr ""
 msgid "freeze the system"
 msgstr ""
 
-#: data/ui/preferences.blp:5 data/ui/shortcuts.blp:39 data/ui/window.blp:96
+#: data/ui/preferences.blp:5 data/ui/shortcuts.blp:39 data/ui/window.blp:99
 msgid "Preferences"
 msgstr ""
 
@@ -323,18 +326,22 @@ msgstr ""
 msgid "Keyboard shortcuts"
 msgstr ""
 
+#: data/ui/shortcuts.blp:49
+msgid "Close Fedy"
+msgstr ""
+
 #: data/ui/window.blp:19
 msgid "Main Menu"
 msgstr ""
 
-#: data/ui/window.blp:94
+#: data/ui/window.blp:97
 msgid "Import Programs…"
 msgstr ""
 
-#: data/ui/window.blp:95
+#: data/ui/window.blp:98
 msgid "Export Programs…"
 msgstr ""
 
-#: data/ui/window.blp:97
+#: data/ui/window.blp:100
 msgid "Keyboard Shortcuts"
 msgstr ""

@@ -5,8 +5,9 @@
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
 #### Fixed
-- Parallel `make install` no longer loses plugins, a failed UI build keeps the installed version, the compiled UI files are readable under a restrictive umask, and a symlinked `/usr/share/fedy` is replaced instead of its target being emptied.
-- Programs installed from a terminal with a restrictive umask are no longer readable by root only.
+- A status command that is flagged and not run no longer counts as "not installed": nothing is installed, removed or dropped from the automatic backup.
+- The sidebar headings stay when a window is narrowed or widened, a narrow window shows the search field, and a finished task leaves no spinner behind.
+- Automatic Backup stays as it was and says so when the setting cannot be saved, and `fedy import` reads from a pipe.
 - A user plugin with a missing or wrong-typed field, or a flagged status command, no longer empties the window or hangs or fails the terminal commands.
 - A user plugin with the name of an included program is ignored.
 - `fedy --list` and `--add` hide the same programs as the window.
@@ -20,8 +21,11 @@
 - Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
 - Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
 - Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
+- Parallel `make install` no longer loses plugins, a failed UI build keeps the installed version, the compiled UI files are readable under a restrictive umask, and a symlinked `/usr/share/fedy` is replaced instead of its target being emptied.
+- Programs installed from a terminal with a restrictive umask are no longer readable by root only.
 
 #### Security
+- The window marks programs of user plugins as "User plugin", as their names can look like those of included programs.
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
 - NVIDIA's machine learning repository is used over HTTPS, Edge packages are signature checked, removing Docker CE removes the user from the docker group, and more spellings of destructive commands are detected.
 - `make install` and `make uninstall` remove the polkit policies and menu entries of older source installs.

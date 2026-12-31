@@ -42,12 +42,9 @@ export const Plugins = {
         let file = Gio.File.new_for_path(path);
 
         if (file.query_exists(null)) {
-            let size = file.query_info("standard::size",
-                                       Gio.FileQueryInfoFlags.NONE,
-                                       null).get_size();
-
             try {
-                let data = file.read(null).read_bytes(size, null).get_data();
+                // Not by the reported size, which is 0 for a pipe
+                let [, data] = file.load_contents(null);
                 let content = (data instanceof Uint8Array) ? ByteArray.toString(data) : data.toString();
                 parsed = JSON.parse(content);
             } catch (e) {
@@ -134,6 +131,9 @@ export const Plugins = {
                 } else if (systemLabels.includes(user[category][name].label)) {
                     print("Ignoring user plugin " + name + ": a system plugin has that label");
                     delete user[category][name];
+                } else {
+                    // Labels can look alike, so the window says where a plugin comes from
+                    user[category][name].user = true;
                 }
             }
         }
