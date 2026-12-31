@@ -22,6 +22,13 @@
 - Oracle Linux running the UEK kernel no longer offers the NVIDIA legacy drivers, the Broadcom Wi-Fi driver and VirtualBox, whose modules cannot be built for it; installed ones stay removable.
 - Removing Google Chrome no longer deletes the repository and settings files of Fedora's third-party repositories package.
 - Google Chrome installed on Fedora 45 now gets updates, also when third-party repositories are not enabled.
+- Export Programs and Automatic Backup start in the home folder instead of Fedy's own, where saving was refused on systems without a file chooser portal.
+- Automatic Backup stays off when the chosen file cannot be written.
+- When the automatic backup cannot be updated after the window was closed, Fedy shows the window with the error instead of quitting.
+- Declining "Run Anyway?" no longer reports that the install or removal failed.
+- A warning rule of your own without a description no longer hangs a program on "Working…" or leaves the window empty.
+- Saving a preference keeps a symlinked settings.json.
+- `make install` as root with a restrictive umask leaves the translations and the icon cache readable.
 
 #### Security
 - The confirmation warning also reads scripts that a plugin command names with quotes or an absolute path.

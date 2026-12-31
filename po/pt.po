@@ -86,6 +86,9 @@ msgstr "causar um pânico do kernel"
 msgid "freeze the system"
 msgstr "bloquear o sistema"
 
+msgid "harm the system"
+msgstr "danificar o sistema"
+
 msgid "Cancel"
 msgstr "Cancelar"
 

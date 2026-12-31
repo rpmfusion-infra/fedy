@@ -33,7 +33,7 @@ install-core:
 		[ "$$f" -ef "$(DESTDIR)" ] || cp -r --preserve=mode,timestamps $$f $(DESTDIR)/usr/share/fedy/ || exit 1; done
 
 	for f in po/*.po; do dir=$(DESTDIR)/usr/share/locale/$$(basename $$f .po)/LC_MESSAGES; \
-		install -dm755 $$dir && msgfmt -o $$dir/fedy.mo $$f || exit 1; done
+		install -dm755 $$dir && msgfmt -o $$dir/fedy.mo $$f && chmod 644 $$dir/fedy.mo || exit 1; done
 
 	install -Dpm 0755 fedy.exec $(DESTDIR)/usr/bin/fedy
 
@@ -45,7 +45,7 @@ install-core:
 
 	install -Dpm 0644 data/run-as-root.policy $(DESTDIR)/usr/share/polkit-1/actions/org.rpmfusion.pkexec.run-as-root.policy
 
-	@-if test -z $(DESTDIR); then gtk-update-icon-cache -f -t $(DESTDIR)/usr/share/icons/hicolor; fi
+	@-if test -z $(DESTDIR); then umask 022; gtk-update-icon-cache -f -t $(DESTDIR)/usr/share/icons/hicolor; fi
 
 
 install-plugins:
@@ -73,7 +73,7 @@ uninstall:
 
 	rm -f $(DESTDIR)/usr/share/polkit-1/actions/org.rpmfusion.pkexec.run-as-root.policy
 
-	@-if test -z $(DESTDIR); then gtk-update-icon-cache -f -t $(DESTDIR)/usr/share/icons/hicolor; fi
+	@-if test -z $(DESTDIR); then umask 022; gtk-update-icon-cache -f -t $(DESTDIR)/usr/share/icons/hicolor; fi
 
 
 check: ui

@@ -109,21 +109,25 @@ export const Rows = {
             this._runPluginCommand(plugin, action.command, (pid, status) => {
                 plugin.busy = false;
 
-                const notification = Gio.Notification.new(status === 0 ? _("Task Completed") : _("Task Failed"));
+                // -1: declined in the dialog, so nothing ran and nothing failed
+                if (status !== -1) {
+                    const notification = Gio.Notification.new(status === 0 ? _("Task Completed") : _("Task Failed"));
 
-                notification.set_body(fill(status === 0 ? _("%s (%s) successfully completed.") : _("%s (%s) failed."),
-                                           plugin.label, _(action.label)));
-                notification.set_icon(new Gio.ThemedIcon({ name: "fedy" }));
+                    notification.set_body(fill(status === 0 ? _("%s (%s) successfully completed.") : _("%s (%s) failed."),
+                                               plugin.label, _(action.label)));
+                    notification.set_icon(new Gio.ThemedIcon({ name: "fedy" }));
 
-                if (status !== 0) {
-                    notification.set_priority(Gio.NotificationPriority.HIGH);
+                    if (status !== 0) {
+                        notification.set_priority(Gio.NotificationPriority.HIGH);
+                    }
+
+                    // One notification per plugin, a newer result replaces the older one
+                    this.application.send_notification(plugin.category + "-" + plugin.label, notification);
                 }
 
-                // One notification per plugin, a newer result replaces the older one
-                this.application.send_notification(plugin.category + "-" + plugin.label, notification);
-
-                if (status === 0) {
-                    this.backup.record(plugin, action === plugin.scripts.undo);
+                // The window comes back, or closing it would take the error message along
+                if (status === 0 && !this.backup.record(plugin, action === plugin.scripts.undo)) {
+                    this._window.present();
                 }
 
                 if (!this._window.visible && !(this._queue && this._queue.length)) {
@@ -134,6 +138,11 @@ export const Rows = {
 
                 spinner.set_child(null);
                 showButton();
+
+                if (status === -1) {
+                    this._setButtonState(button, plugin);
+                    return;
+                }
 
                 if (status === 0) {
                     this._setButtonLabel(button, _("Finished!"), "emblem-ok-symbolic");
