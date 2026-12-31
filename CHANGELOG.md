@@ -3,7 +3,6 @@
 #### Changed
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
 - CUDA Toolkit is listed under Drivers, because it installs the NVIDIA driver: program import no longer preselects it.
-- The NVIDIA machine learning entry says that it only adds the repository.
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
 #### Fixed
