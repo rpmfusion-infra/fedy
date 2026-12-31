@@ -3,6 +3,12 @@
 #### Changed
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
+#### Security
+- Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
+
+#### Fixed
+- `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added

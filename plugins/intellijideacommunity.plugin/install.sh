@@ -16,7 +16,7 @@ fi
 
 rm -rf "/opt/intellij-idea-community"
 mkdir -p "/opt/intellij-idea-community"
-tar -xzf "$FILE" -C "/opt/intellij-idea-community" --strip-components=1 || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/intellij-idea-community" --strip-components=1 || exit 1
 
 ln -sf "/opt/intellij-idea-community/bin/idea.sh" "/usr/bin/ideaIC"
 ln -sf "/etc/pki/java/cacerts" "/opt/intellij-idea-community/jbr/lib/security/cacerts"

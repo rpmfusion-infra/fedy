@@ -23,7 +23,7 @@ fi
 
 tar -tf "$FILE" >/dev/null || exit 1
 rm -rf "/opt/android-studio"
-tar xf "$FILE" -C "/opt/" || exit 1
+tar --no-same-owner -xf "$FILE" -C "/opt/" || exit 1
 
 ln -sf "/opt/android-studio/bin/studio" "/usr/bin/android-studio"
 

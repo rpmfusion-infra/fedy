@@ -21,8 +21,9 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar -xf "$FILE" -C "/opt/" || exit 1
-mv "/opt/arduino-$VERSION" "/opt/arduino"
+tar --no-same-owner -xf "$FILE" -C "/opt/" || exit 1
+rm -rf "/opt/arduino"
+mv "/opt/arduino-$VERSION" "/opt/arduino" || exit 1
 
 ln -sf "/opt/arduino/arduino" "/usr/bin/arduino"
 /opt/arduino/install.sh

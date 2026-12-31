@@ -11,7 +11,7 @@ FILE=${URL##*/}
 
 wget -c "$URL" -O "$FILE"
 
-tar -xzf "$FILE" -C "/opt/"
+tar --no-same-owner -xzf "$FILE" -C "/opt/"
 
 ln -sf "/opt/smartgit/bin/smartgit.sh" "/usr/bin/smartgit"
 /opt/smartgit/bin/add-menuitem.sh

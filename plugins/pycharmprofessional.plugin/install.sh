@@ -15,7 +15,7 @@ fi
 
 rm -rf "/opt/pycharm-professional"
 mkdir -p "/opt/pycharm-professional"
-tar -xzf "$FILE" -C "/opt/pycharm-professional" --strip-components=1 || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/pycharm-professional" --strip-components=1 || exit 1
 
 ln -sf "/opt/pycharm-professional/bin/pycharm.sh" "/usr/bin/pycharm-professional"
 
