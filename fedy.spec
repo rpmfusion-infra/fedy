@@ -1,5 +1,5 @@
 Name:           fedy
-Version:        7.1.2
+Version:        7.2.0
 Release:        %autorelease
 Summary:        Install codecs and additional software
 
