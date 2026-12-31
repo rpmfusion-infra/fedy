@@ -4,7 +4,6 @@
 	"description": "Microsoft Cloud computing control software.",
 	"license": "Proprietary",
 	"category": "Command Line",
-	"distro": ["fedora", "el9"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
@@ -14,6 +13,7 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query azure-cli" }
+		"status": { "command": "rpm --quiet --query azure-cli" },
+		"show": { "command": "sh show.sh" }
 	}
 }

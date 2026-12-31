@@ -2,7 +2,7 @@
 
 # https://www.warp.dev/download
 
-rpm --import https://releases.warp.dev/linux/keys/warp.asc
+rpm --import https://releases.warp.dev/linux/keys/warp.asc || exit 1
 
 cat >/etc/yum.repos.d/warpdotdev.repo <<EOF
 [warpdotdev]

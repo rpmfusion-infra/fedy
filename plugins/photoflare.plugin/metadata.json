@@ -14,6 +14,7 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "test -x /opt/photoflare/AppRun" }
+		"status": { "command": "test -x /opt/photoflare/AppRun" },
+		"show": { "command": "sh show.sh" }
 	}
 }

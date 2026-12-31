@@ -13,6 +13,7 @@
 			"label": "Remove",
 			"command": "run-as-root -s uninstall.sh"
 		},
-		"status": { "command": "rpm --quiet --query warp-terminal" }
+		"status": { "command": "rpm --quiet --query warp-terminal" },
+		"show": { "command": "sh show.sh" }
 	}
 }
