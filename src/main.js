@@ -11,7 +11,7 @@ const gui = ARGV[0] === "gui" || ARGV[0] === "--gui";
 const options = !gui && (ARGV[0] || "").startsWith("-");
 // Each of the old options takes at most one value; a further word would be dropped without a message
 const stray = options &&
-    ARGV.find((arg, i) => !arg.startsWith("-") && !/^(--(add|remove|status)|-[a-z]*[ars])$/.test(ARGV[i - 1]));
+    ARGV.find((arg, i) => !arg.startsWith("-") && !/^(--(add|remove|status)|-[a-z]*[ars][a-z]*)$/.test(ARGV[i - 1]));
 
 if (stray) {
     print("✗ Unexpected argument \"" + stray + "\". See: fedy help");

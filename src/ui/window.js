@@ -233,6 +233,8 @@ export const Window = {
                 row.set_header(null);
             }
         });
+        // GTK would otherwise call it while GJS shuts down
+        sidebar.connect("unrealize", () => sidebar.set_header_func(null));
 
         // Narrow windows show icons instead of button texts
         this._split = split;
@@ -325,15 +327,14 @@ export const Window = {
     _shortcutsWindow() {
         const builder = this._loadUI("shortcuts");
 
-        builder.get_object("close").title = fill(_("Close %s"), APP_NAME);
-
         return builder.get_object("shortcuts");
     },
 
     // Build a new window in the new language, keeping size, category and the open Preferences
     _reloadUI() {
         const old = this._window;
-        const [width, height] = [old.get_width(), old.get_height()];
+        // The default size survives maximizing, the current size does not
+        const [width, height] = old.get_default_size();
         const category = this._selectedCategory();
 
         this._applyLanguage();

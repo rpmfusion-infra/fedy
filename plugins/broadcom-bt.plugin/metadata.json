@@ -4,6 +4,7 @@
 	"description": "Install the broadcom bluetooth firmware files",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -4,6 +4,7 @@
 	"description": "Music streaming. Installs a builder: start 'lpf spotify-client' from the applications to build Spotify.",
 	"license": "Proprietary",
 	"category": "Multimedia",
+	"distro": ["fedora", "el9"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

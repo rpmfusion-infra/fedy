@@ -4,6 +4,7 @@
 	"description": "DVB firmwares extracted from binary drivers",
 	"license": "Proprietary",
 	"category": "Drivers",
+	"distro": ["fedora", "el10"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

@@ -4,6 +4,7 @@
 	"description": "PipeWire Bluetooth aptX codec plugin",
 	"license": "MIT",
 	"category": "Drivers",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

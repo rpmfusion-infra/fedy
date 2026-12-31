@@ -4,6 +4,7 @@
 	"description": "The ultimate online game platform.",
 	"license": "Proprietary",
 	"category": "Games",
+	"distro": ["fedora", "el9"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

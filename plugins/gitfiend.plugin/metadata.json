@@ -4,6 +4,7 @@
 	"description": "A Git client designed for humans",
 	"license": "ISC",
 	"category": "Development Tools",
+	"distro": ["fedora", "el10"],
 	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {

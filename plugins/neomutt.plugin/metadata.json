@@ -4,6 +4,7 @@
 	"description": "NeoMutt is a command line mail reader (or MUA). It’s a fork of Mutt with added features",
 	"license": "GPLv2",
 	"category": "Command Line",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
