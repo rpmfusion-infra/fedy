@@ -15,7 +15,7 @@ fi
 
 rm -rf "/opt/intellij-idea-ultimate"
 mkdir -p "/opt/intellij-idea-ultimate"
-tar --no-same-owner -xzf "$FILE" -C "/opt/intellij-idea-ultimate" --strip-components=1 || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/intellij-idea-ultimate" --strip-components=1 || { rm -f "$FILE"; exit 1; }
 
 ln -sf "/opt/intellij-idea-ultimate/bin/idea.sh" "/usr/bin/ideaIU"
 ln -sf "/etc/pki/java/cacerts" "/opt/intellij-idea-ultimate/jbr/lib/security/cacerts"

@@ -19,7 +19,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar --no-same-owner -xzf "$FILE" -C "/opt/" || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
 ln -sf "/opt/Postman/Postman" "/usr/bin/postman"
 
 cp "/opt/Postman/app/resources/app/assets/icon.png" "/usr/share/icons/hicolor/128x128/apps/postman.png"

@@ -15,7 +15,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar --no-same-owner -xzf "$FILE" -C "/opt/" || exit 1
+tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
 
 mv /opt/WebStorm* "/opt/WebStorm" || exit 1
 ln -sf "/opt/WebStorm/bin/webstorm.sh" "/usr/bin/webstorm"

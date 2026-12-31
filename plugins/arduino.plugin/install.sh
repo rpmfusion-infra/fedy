@@ -21,7 +21,7 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar --no-same-owner -xf "$FILE" -C "/opt/" || exit 1
+tar --no-same-owner -xf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
 rm -rf "/opt/arduino"
 mv "/opt/arduino-$VERSION" "/opt/arduino" || exit 1
 
