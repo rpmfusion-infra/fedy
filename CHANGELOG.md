@@ -1,10 +1,10 @@
 ## Unreleased
 
 #### Upgrade notes
-- The entries removed below no longer appear in Fedy, so it cannot remove those programs anymore. Installed copies stay and keep updating from the COPR. To remove one, run `sudo dnf remove` with `anytype`, `brother-mfc-l3750cdw`, `brother-mfc-l3770cdw`, `chatgpt-desktop`, `claude-code`, `claude-desktop`, `epson-inkjet-printer-escpr2`, `hiddify`, `mongodb-compass`, `obsidian`, `veracrypt` or `veracrypt-console`.
+- The entries removed below no longer appear in Fedy, so it cannot remove those programs anymore. Installed copies stay and keep updating from the COPR. To remove one, run `sudo dnf remove` with `anytype`, `brother-mfc-l3750cdw`, `brother-mfc-l3770cdw`, `chatgpt-desktop`, `claude-code`, `claude-desktop`, `epson-inkjet-printer-escpr2`, `hiddify`, `mongodb-compass`, `obsidian`, `veracrypt`, `veracrypt-console`, `drawio` or `yaak`.
 
 #### Changed
-- Removed Anytype, the Brother MFC-L3750CDW and MFC-L3770CDW drivers, ChatGPT, Claude Code, Claude Desktop, the Epson ESC/P-R 2 driver, Hiddify, MongoDB Compass, Obsidian, VeraCrypt and VeraCrypt Console: their licenses are not allowed in Fedora COPR, where the packages came from.
+- Removed Anytype, the Brother MFC-L3750CDW and MFC-L3770CDW drivers, ChatGPT, Claude Code, Claude Desktop, the Epson ESC/P-R 2 driver, Hiddify, MongoDB Compass, Obsidian, VeraCrypt, VeraCrypt Console, draw.io and Yaak: their licenses are not allowed in Fedora COPR, where the packages came from.
 - Claude Desktop (community) is offered on Fedora again, under the name Claude Desktop.
 
 ## 7.1.2 (2026-12-31)
