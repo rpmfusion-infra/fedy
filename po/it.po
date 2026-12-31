@@ -241,3 +241,9 @@ msgstr "Controllo in corso…"
 
 msgid "License: %s"
 msgstr "Licenza: %s"
+
+msgid "User plugin"
+msgstr "Plugin utente"
+
+msgid "Failed to save the settings."
+msgstr "Impossibile salvare le impostazioni."
