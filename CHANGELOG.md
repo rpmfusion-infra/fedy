@@ -2,7 +2,6 @@
 
 #### Changed
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
-- Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 - Docker CE and Sniffnet add only administrators (group wheel) to their group.
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack. An installed community build stays listed on Fedora.
 - aarch64 no longer offers the ARM toolchains, Tor Browser, Tonfotos and the Surface kernel.
@@ -26,9 +25,7 @@
 - Arduino no longer installs any JDK and the Yatta launcher installs only Java 25.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
 - Element removes the old openSUSE signing key on RPM 6.
-- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
 - Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
-- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
 - Parallel `make install` no longer loses plugins, a failed UI build keeps the installed version, the compiled UI files are readable under a restrictive umask, and a symlinked `/usr/share/fedy` is replaced instead of its target being emptied.
 - Programs installed from a terminal with a restrictive umask are no longer readable by root only.
 - Crow Translate, Alacritty, pamixer, Waybar, the Papirus icons and Wike are installed from the distribution instead of dead or outdated COPRs.
@@ -38,7 +35,6 @@
 - Touchpad tap asks for the password before changing anything, and Revert restores the previous tap-to-click setting.
 - Oracle JDK detects and removes only JDK 25 and 8, not other versions installed by hand.
 - CUDA NVIDIA machine learning no longer claims to install libraries.
-- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
 - Enterprise Linux no longer offers the NVIDIA GPU driver (use the 580xx entry), Enterprise Linux 9 no longer offers Photoflare and Warp, and Fedora 43 no longer offers the 580xx driver. Installed copies stay removable, as does Azure CLI on Enterprise Linux 10.
 - Google Cloud SDK installs on Enterprise Linux 10, and Warp stops when its key cannot be imported.
 - Disable Wayland is offered on Enterprise Linux 9 again.
