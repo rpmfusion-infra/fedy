@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Fixed
+- Teams for Linux installs again: its signing key was missing from 7.1.0 and 7.1.1.
+
 ## 7.1.1 (2026-12-31)
 
 #### Fixed
