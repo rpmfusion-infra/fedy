@@ -15,7 +15,11 @@
 - A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
 - Enterprise Linux and Oracle Linux no longer offer the remaining programs that cannot be installed there; Paper is offered on x86_64 only.
 - Numix themes installed before Fedora 45 can be removed again.
-- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
+- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm, RubyMine and WebStorm.
+- Installing PhpStorm, RubyMine or Arduino no longer deletes copies installed by hand in /opt.
+- Removing Arduino or SmartGit installed by an earlier version also removes its menu entry and icons, and removing BitTorrent Sync keeps the `rslsync` of the resilio-sync package.
+- LightTable installs the GTK 2 and GConf libraries it needs, PhpStorm and WebStorm get their icons again, and RubyMine windows are matched to its menu entry.
+- Arduino no longer installs any JDK and the Yatta launcher installs only Java 25.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
 - Element removes the old openSUSE signing key on RPM 6.
 - Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
