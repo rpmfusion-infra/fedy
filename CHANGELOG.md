@@ -1,3 +1,11 @@
+## Unreleased
+
+#### Upgrade notes
+- Fedy can no longer remove Rambox. To remove an installed copy, run `sudo dnf remove Rambox`.
+
+#### Changed
+- Removed Rambox: it installed the discontinued Community Edition from 2022, which gets no security fixes.
+
 ## 7.2.0 (2026-12-31)
 
 #### Upgrade notes
