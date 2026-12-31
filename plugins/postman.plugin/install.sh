@@ -19,7 +19,11 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
+# Unpack aside: a failed download must not look installed
+UNPACK=$(mktemp -d /opt/.postman.XXXXXX) || exit 1
+tar --no-same-owner -xzf "$FILE" -C "$UNPACK" --strip-components=1 || { rm -rf "$UNPACK" "$FILE"; exit 1; }
+chmod 755 "$UNPACK"
+rm -rf "/opt/Postman" && mv "$UNPACK" "/opt/Postman" || exit 1
 ln -sf "/opt/Postman/Postman" "/usr/bin/postman"
 
 cp "/opt/Postman/app/resources/app/assets/icon.png" "/usr/share/icons/hicolor/128x128/apps/postman.png"

@@ -1,3 +1,3 @@
 #!/bin/bash
 
-rpm -q --qf '%{VERSION}\n' kernel-longterm | grep -q '^6\.18\.'
+rpm -q --qf '%{VERSION}\n' kernel-longterm-core | grep -q '^6\.18\.'
