@@ -1,7 +1,7 @@
 {
 	"icon": "preferences-desktop-font",
 	"label": "Microsoft TrueType core fonts",
-	"description": "Times New Roman, Arial, Comic Sans and other core Microsoft fonts.",
+	"description": "Times New Roman, Arial, Comic Sans and other core Microsoft fonts. Installs a builder: start 'lpf ms-core-fonts' from the applications to build them.",
 	"license": "Freeware",
 	"category": "Utilities",
 	"distro": ["fedora"],

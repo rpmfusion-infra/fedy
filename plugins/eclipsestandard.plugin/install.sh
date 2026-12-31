@@ -30,7 +30,7 @@ SUM=$(wget -qO - "https://download.eclipse.org${URL#https://ftp.fau.de/eclipse}.
 sha512sum -c - <<<"$SUM" || { rm -f "$FILE"; exit 1; }
 rm -rf $INSTALLDIR
 mkdir -p $INSTALLDIR
-tar --no-same-owner -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || { rm -f "$FILE"; exit 1; }
+tar --no-same-owner -zxf "$FILE" -C $INSTALLDIR --strip-components=1 || { rm -rf $INSTALLDIR "$FILE"; exit 1; }
 
 ln -sf "$INSTALLDIR/eclipse" "/usr/bin/eclipse-$PACKAGE"
 

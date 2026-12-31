@@ -12,7 +12,7 @@
 		},
 		"undo": {
 			"label": "Remove",
-			"command": "run-as-root rm --force /opt/yatta-eclipse-launcher.jar"
+			"command": "run-as-root rm --force /opt/yatta-eclipse-launcher.jar /usr/share/applications/yatta-eclipse-launcher.desktop /usr/share/icons/hicolor/scalable/apps/yatta-eclipse-launcher.svg"
 		},
 		"status": { "command": "test -f /opt/yatta-eclipse-launcher.jar" }
 	}

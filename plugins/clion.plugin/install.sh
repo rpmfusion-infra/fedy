@@ -10,8 +10,11 @@ FILE=${URL##*/}
 wget -c "$URL" -O "$FILE"
 [[ -f "$FILE" ]] || exit 1
 
-mkdir "/opt/clion/"
-tar --no-same-owner -xzf "$FILE" -C "/opt/clion" --strip-components=1 || { rm -f "$FILE"; exit 1; }
+# Unpack aside: a failed download must not look installed
+UNPACK=$(mktemp -d /opt/.clion.XXXXXX) || exit 1
+tar --no-same-owner -xzf "$FILE" -C "$UNPACK" --strip-components=1 || { rm -rf "$UNPACK" "$FILE"; exit 1; }
+chmod 755 "$UNPACK"
+rm -rf "/opt/clion" && mv "$UNPACK" "/opt/clion" || exit 1
 ln -sf "/opt/clion/bin/clion.sh" "/usr/bin/clion"
 
 # xdg-icon-resource takes no SVG

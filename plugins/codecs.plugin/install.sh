@@ -4,6 +4,9 @@ if [ -f /etc/os-release ] ; then
  . /etc/os-release
 fi
 
+# The group first: the codec library below is what status.sh takes as installed
+dnf -y install @multimedia --exclude=PackageKit-gstreamer-plugin,libva-intel-media-driver || exit 1
+
 rpm -q --quiet ffmpeg-free
 ffmpeg_free_test=$?
 
@@ -24,6 +27,4 @@ elif [ x$libavcodec_free_test == x0 ] ; then
   dnf -y swap libavcodec-free ffmpeg-libs --allowerasing
 else
   dnf -y install ffmpeg
-fi || exit 1
-
-dnf -y install @multimedia --exclude=PackageKit-gstreamer-plugin,libva-intel-media-driver
+fi

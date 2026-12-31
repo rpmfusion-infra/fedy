@@ -23,7 +23,11 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-mkdir -p "$DESTDIR" && tar --no-same-owner -xf "$FILE" -C "$DESTDIR" --strip 1 || { rm -f "$FILE"; exit 1; }
+# Unpack aside: a failed download must not look installed
+UNPACK=$(mktemp -d /opt/.lighttable.XXXXXX) || exit 1
+tar --no-same-owner -xzf "$FILE" -C "$UNPACK" --strip-components=1 || { rm -rf "$UNPACK" "$FILE"; exit 1; }
+chmod 755 "$UNPACK"
+rm -rf "$DESTDIR" && mv "$UNPACK" "$DESTDIR" || exit 1
 ln -sf "$DESTDIR/LightTable" "/usr/bin/LightTable"
 
 xdg-icon-resource install --novendor --size 256 "/opt/LightTable/resources/app/core/img/lticon.png" "lticon"
