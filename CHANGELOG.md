@@ -3,6 +3,10 @@
 #### Changed
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
 
+#### Fixed
+- Enterprise Linux and Oracle Linux no longer offer the remaining programs that cannot be installed there; Paper is offered on x86_64 only.
+- Numix themes installed before Fedora 45 can be removed again.
+
 ## 7.0.0 (2026-12-30)
 
 #### Added

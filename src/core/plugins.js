@@ -133,7 +133,7 @@ export const Plugins = {
         const [, output] = GLib.spawn_command_line_sync("uname -m");
         const machine = ByteArray.toString(output).trim();
         const family = [GLib.get_os_info("ID"), ...(GLib.get_os_info("ID_LIKE") || "").split(" ")];
-        const distro = family.includes("rhel") || family.includes("centos")
+        const distro = ["rhel", "centos", "ol"].some(id => family.includes(id))
             ? "el" + (GLib.get_os_info("VERSION_ID") || "").split(".")[0] : "fedora";
 
         for (let category in this._plugins) {

@@ -4,6 +4,7 @@
 	"description": "Everything you need to start developing software for GNOME.",
 	"license": "Various",
 	"category": "Development Tools",
+	"distro": ["fedora"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
