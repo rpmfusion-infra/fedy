@@ -174,21 +174,45 @@ el8_cuda_install() {
   fi
 }
 
+# An installed RPM Fusion driver (580xx) is kept: nvidia-open only drives Turing and newer cards
+rpmfusion_driver() {
+  [ -n "$(rpm -qa 'xorg-x11-drv-nvidia*')" ]
+}
+
+# DKMS needs the headers to build the module, which nvidia-open does not pull in
+nvidia_open() {
+  case $(uname -r) in
+    *uek*) devel=kernel-uek-devel-$(uname -r) ;;
+    *) devel=kernel-devel-matched ;;
+  esac
+  dnf install -y "$devel" nvidia-open || failed=1
+}
+
 el9_cuda_install() {
   curl -fsSLo /etc/yum.repos.d/cuda-rhel9.repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/${cuda_arch}/cuda-rhel9.repo || exit 1
-  dnf -y module disable nvidia-driver
-  # or the disabled module also hides RPM Fusion's packages of the same names
-  dnf config-manager --save --setopt='rpmfusion-nonfree*.module_hotfixes=1'
-  dnf install -y xorg-x11-drv-nvidia-cuda || failed=1
-  dnf mark user xorg-x11-drv-nvidia-cuda
+  if rpmfusion_driver; then
+    dnf -y module disable nvidia-driver
+    # or the disabled module also hides RPM Fusion's packages of the same names
+    dnf config-manager --save --setopt='rpmfusion-nonfree*.module_hotfixes=1'
+    dnf install -y xorg-x11-drv-nvidia-cuda || failed=1
+    dnf mark user xorg-x11-drv-nvidia-cuda
+  else
+    # earlier versions disabled the module
+    dnf -y module reset nvidia-driver
+    nvidia_open
+  fi
 }
 
 el10_cuda_install() {
+  # also drops the exclude= line of earlier installs
   curl -fsSLo /etc/yum.repos.d/cuda-rhel10.repo https://developer.download.nvidia.com/compute/cuda/repos/rhel10/${cuda_arch}/cuda-rhel10.repo || exit 1
-  # prefer rpmfusion packaged driver
-  echo "exclude=nvidia-driver*,nvidia-modprobe,nvidia-persistenced,nvidia-settings,nvidia-libXNVCtrl,nvidia-xconfig" >> /etc/yum.repos.d/cuda-rhel10.repo
-  dnf install -y xorg-x11-drv-nvidia-cuda || failed=1
-  dnf mark user xorg-x11-drv-nvidia-cuda
+  if rpmfusion_driver; then
+    echo "exclude=nvidia-driver*,nvidia-modprobe,nvidia-persistenced,nvidia-settings,nvidia-libXNVCtrl,nvidia-xconfig" >> /etc/yum.repos.d/cuda-rhel10.repo
+    dnf install -y xorg-x11-drv-nvidia-cuda || failed=1
+    dnf mark user xorg-x11-drv-nvidia-cuda
+  else
+    nvidia_open
+  fi
 }
 
 # Distro install

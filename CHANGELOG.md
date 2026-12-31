@@ -1,3 +1,13 @@
+## Unreleased
+
+#### Upgrade notes
+- On Enterprise Linux 9 and 10, CUDA Toolkit of earlier versions installed RPM Fusion's legacy 580xx driver, and Fedy keeps it. To switch a Turing or newer card to NVIDIA's driver, remove the `exclude=` line from /etc/yum.repos.d/cuda-rhel*.repo if there is one, run `sudo dnf module reset nvidia-driver` on 9, then `sudo dnf install --allowerasing nvidia-open`.
+- For a card older than Turing on Enterprise Linux 9 or 10, install the 580xx driver entry before CUDA Toolkit.
+- On Oracle Linux with the UEK kernel, the driver module of CUDA Toolkit may fail to build: that kernel was built with a newer compiler than the system default.
+
+#### Fixed
+- CUDA Toolkit on Enterprise Linux 9 and 10 installs NVIDIA's current open driver instead of the legacy 580xx driver, unless an RPM Fusion driver is already installed.
+
 ## 7.2.1 (2026-12-31)
 
 #### Upgrade notes
