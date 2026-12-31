@@ -18,6 +18,8 @@
 - Removing the ARM toolchain brings back Fedora's cross binutils on systems with very many packages too.
 - The Microsoft core fonts entry says that it installs a builder, which you have to start to get the fonts.
 - Yatta Eclipse Launcher gets a menu entry. If it is already installed, remove and install it again.
+- CUDA Toolkit installs the NVIDIA driver from RPM Fusion on Enterprise Linux 9 and 10 and Oracle Linux, instead of reporting a failed Install; this also keeps the 580xx driver installable on 9.
+- Oracle Linux running the UEK kernel no longer offers the NVIDIA legacy drivers, the Broadcom Wi-Fi driver and VirtualBox, whose modules cannot be built for it; installed ones stay removable.
 
 #### Security
 - The confirmation warning also reads scripts that a plugin command names with quotes or an absolute path.

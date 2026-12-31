@@ -15,6 +15,7 @@
 			"label": "Remove",
 			"command": "run-as-root -s remove.sh "
 		},
-		"status": { "command": "rpm --quiet --query xorg-x11-drv-nvidia-470xx" }
+		"status": { "command": "rpm --quiet --query xorg-x11-drv-nvidia-470xx" },
+		"show": { "command": "sh show.sh" }
 	}
 }
