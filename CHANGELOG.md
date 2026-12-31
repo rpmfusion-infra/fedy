@@ -1,3 +1,12 @@
+## Unreleased
+
+#### Fixed
+- A failed Remove of 1Password, Brave, Claude Desktop (community), Enpass, GitHub CLI, GitHub Desktop, Google Cloud SDK, Grok Build, Synology Drive, Tonfotos or Warp keeps the repository, so the program still gets updates.
+- Removing Resilio Sync installed from the resilio-sync package reports a failure instead of success; remove it with `dnf`.
+- Removing the Broadcom b43 firmware installs Fedora's free firmware (b43-openfwwf) again.
+- Removing Google Web Designer also removes its repository and defaults file.
+- Removing the archive formats also removes the 7-Zip package their installation added (7zip-standalone).
+
 ## 7.1.1 (2026-12-31)
 
 #### Fixed

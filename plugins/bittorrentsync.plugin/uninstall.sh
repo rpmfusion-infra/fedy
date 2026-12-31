@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# status is also true for the resilio-sync package, which only dnf removes
+[ -d /opt/rslsync ] || { echo "Remove the resilio-sync package with dnf." >&2; exit 1; }
+
 pkill rslsync
 
 rm -fr "/opt/rslsync"
