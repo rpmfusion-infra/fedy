@@ -36,22 +36,26 @@ export const Rows = {
         this._checking++;
         this._getPluginStatus(plugin, (action, status) => {
             this._checking--;
-            // Only programs: an applied tweak is not installed
-            plugin.installed = status === 0 && plugin.scripts.exec.label === "Install";
-            const icons = { Install: "folder-download-symbolic", Remove: "user-trash-symbolic",
-                            Revert: "edit-undo-symbolic", Cleanup: "edit-clear-symbolic" };
-
-            this._setButtonLabel(button, _(action.label), icons[action.label] || "emblem-system-symbolic");
-
-            if (status === 0) {
-                button.add_css_class("destructive-action");
-            } else {
-                button.add_css_class("suggested-action");
-            }
-
-            button.set_sensitive(!!action.command);
-            this._statusChanged();
+            this._showState(button, plugin, action, status);
         });
+    },
+
+    _showState(button, plugin, action, status) {
+        // Only programs: an applied tweak is not installed
+        plugin.installed = status === 0 && plugin.scripts.exec.label === "Install";
+        const icons = { Install: "folder-download-symbolic", Remove: "user-trash-symbolic",
+                        Revert: "edit-undo-symbolic", Cleanup: "edit-clear-symbolic" };
+
+        this._setButtonLabel(button, _(action.label), icons[action.label] || "emblem-system-symbolic");
+
+        if (status === 0) {
+            button.add_css_class("destructive-action");
+        } else {
+            button.add_css_class("suggested-action");
+        }
+
+        button.set_sensitive(!!action.command);
+        this._statusChanged();
     },
 
     // "wanted" is the label of the action to run, by default what the button shows
@@ -65,7 +69,8 @@ export const Rows = {
 
         const shownLabel = wanted || button.fedyLabel.get_label();
 
-        spinner.start();
+        // A new one each time: GTK keeps drawing or never resumes one that was hidden
+        spinner.set_child(new Gtk.Spinner({ spinning: true }));
 
         this._setButtonLabel(button, _("Working…"), "content-loading-symbolic");
         button.remove_css_class("suggested-action");
@@ -80,11 +85,21 @@ export const Rows = {
             button.set_visible(true);
         };
 
-        this._getPluginStatus(plugin, (action) => {
+        this._getPluginStatus(plugin, (action, status) => {
+            // The status command was not run, so neither is an action; asking again would repeat the question
+            if (status === -1) {
+                plugin.busy = false;
+                spinner.set_child(null);
+                showButton();
+                this._showState(button, plugin, action, status);
+
+                return;
+            }
+
             // The state changed since the button was drawn: redraw, do not run the other action
             if (_(action.label) !== shownLabel) {
                 plugin.busy = false;
-                spinner.stop();
+                spinner.set_child(null);
                 showButton();
                 this._setButtonState(button, plugin);
 
@@ -117,7 +132,7 @@ export const Rows = {
                     return;
                 }
 
-                spinner.stop();
+                spinner.set_child(null);
                 showButton();
 
                 if (status === 0) {

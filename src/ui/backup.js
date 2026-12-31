@@ -86,7 +86,8 @@ Object.assign(Backup.prototype, {
             for (const { name, plugin, button, spinner } of groups[key]) {
                 const row = new Adw.ActionRow({
                     title: GLib.markup_escape_text(plugin ? plugin.label : name, -1),
-                    subtitle: plugin ? GLib.markup_escape_text(_(plugin.category), -1) : ""
+                    subtitle: plugin ? GLib.markup_escape_text(
+                        _(plugin.category) + (plugin.user ? "\n" + _("User plugin") : ""), -1) : ""
                 });
 
                 if (key === "new") {
@@ -132,16 +133,34 @@ Object.assign(Backup.prototype, {
             (this.app._settings.backup || _("Keep a list of installed programs in a file")) + "\n" +
             _("Store it outside this computer to use it after a reinstall"), -1));
 
+        // On failure the old value and the switch come back
+        const save = path => {
+            const old = this.app._settings.backup;
+
+            if (this.app._saveSetting("backup", path)) {
+                return true;
+            }
+
+            this.app._settings.backup = old;
+            toggle.set_active(!!old);
+            this._report(_("Failed to save the settings."));
+            return false;
+        };
+
         toggle.connect("notify::active", () => {
             if (!toggle.active) {
-                this.app._saveSetting("backup", "");
-                describe();
+                // Nothing to end after a cancelled or failed switching on
+                if (this.app._settings.backup) {
+                    save("");
+                    describe();
+                }
             } else if (!this.app._settings.backup) {
                 this._chooser(_("Automatic Backup"), Gtk.FileChooserAction.SAVE, path => {
                     if (path && this._kept(path)) {
-                        this.app._saveSetting("backup", path);
-                        describe();
-                        this.update();
+                        if (save(path)) {
+                            describe();
+                            this.update();
+                        }
                     } else {
                         toggle.set_active(false);
                     }

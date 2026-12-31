@@ -10,7 +10,9 @@ fi
 
 dnf install docker-ce -y || exit 1
 
-# under pkexec USER is root
-[ -n "$PKEXEC_UID" ] && usermod -aG docker "$(id -nu "$PKEXEC_UID")"
+# under pkexec USER is root. The group amounts to root access, so only administrators join
+if [ -n "$PKEXEC_UID" ] && id -nG "$(id -nu "$PKEXEC_UID")" | tr ' ' '\n' | grep -qx wheel; then
+  usermod -aG docker "$(id -nu "$PKEXEC_UID")"
+fi
 systemctl enable docker
 systemctl start docker

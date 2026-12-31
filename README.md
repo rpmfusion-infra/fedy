@@ -77,6 +77,7 @@ On Enterprise Linux 9 and 10:
 ```sh
 # EPEL and RPM Fusion
 sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-$(rpm -E %rhel).noarch.rpm
+sudo crb enable  # Azure CLI needs packages from CRB
 sudo dnf install https://download1.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm https://download1.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-$(rpm -E %rhel).noarch.rpm
 
 # Fedy COPR

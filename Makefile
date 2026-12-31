@@ -1,5 +1,14 @@
 # Install Fedy
 
+# install-core deletes what install-plugins fills
+.NOTPARALLEL:
+
+A = $(DESTDIR)/usr/share/applications
+P = $(DESTDIR)/usr/share/polkit-1/actions
+# Installed by earlier versions; pkexec may pick the old policies over the current one
+OLD_FILES = $(A)/fedy.desktop $(A)/org.ozonos.fedy.desktop $(A)/org.folkswithhats.fedy.desktop \
+	$(P)/org.ozonos.pkexec.run-as-root.policy $(P)/org.folkswithhats.pkexec.run-as-root.policy
+
 all: ui
 
 # Needed once before ./fedy gui runs from this directory
@@ -7,18 +16,21 @@ ui:
 	blueprint-compiler batch-compile data/ui/compiled data/ui data/ui/*.blp
 
 install-core:
-	# Files of older versions stay behind otherwise, some owned by a user
-	rm -rf $(DESTDIR)/usr/share/fedy/
+	# Compiled first, so that a failure keeps the installed version, and outside
+	# the source directory, so that root leaves no files there. Without the
+	# removal, files of older versions stay behind, some owned by a user.
+	tmp=$$(mktemp -d) && trap 'rm -rf "$$tmp"' EXIT && \
+	blueprint-compiler batch-compile "$$tmp" data/ui data/ui/*.blp && \
+	rm -rf $(DESTDIR)/usr/share/fedy && \
+	install -dm755 $(DESTDIR)/usr/share/fedy/data/ui/compiled && \
+	install -pm644 "$$tmp"/*.ui $(DESTDIR)/usr/share/fedy/data/ui/compiled/
+	rm -f $(OLD_FILES)
 
 	install -dm755 $(DESTDIR)/usr/bin/
 	install -dm755 $(DESTDIR)/usr/share/fedy/
 
 	for f in *; do case $$f in plugins|po|data) continue;; esac; \
 		[ "$$f" -ef "$(DESTDIR)" ] || cp -r --preserve=mode,timestamps $$f $(DESTDIR)/usr/share/fedy/ || exit 1; done
-
-	install -dm755 $(DESTDIR)/usr/share/fedy/data/ui/compiled
-	# Built here, so that root leaves no files in the source directory
-	blueprint-compiler batch-compile $(DESTDIR)/usr/share/fedy/data/ui/compiled data/ui data/ui/*.blp
 
 	for f in po/*.po; do dir=$(DESTDIR)/usr/share/locale/$$(basename $$f .po)/LC_MESSAGES; \
 		install -dm755 $$dir && msgfmt -o $$dir/fedy.mo $$f || exit 1; done
@@ -46,7 +58,8 @@ install: install-core install-plugins
 
 
 uninstall:
-	rm -rf $(DESTDIR)/usr/share/fedy/
+	rm -rf $(DESTDIR)/usr/share/fedy
+	rm -f $(OLD_FILES)
 
 	rm -f $(DESTDIR)/usr/bin/fedy
 

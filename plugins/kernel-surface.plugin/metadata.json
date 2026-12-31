@@ -5,6 +5,7 @@
 	"license": "GPLv2",
 	"category": "Drivers",
 	"distro": ["fedora"],
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",

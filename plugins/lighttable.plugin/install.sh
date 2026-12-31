@@ -1,5 +1,7 @@
 #!/bin/bash
 
+dnf -y install gtk2 GConf2 || exit 1
+
 CACHEDIR="/var/cache/fedy/lighttable"
 DESTDIR="/opt/LightTable"
 

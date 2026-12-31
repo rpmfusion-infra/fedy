@@ -12,5 +12,7 @@ if [ -f /etc/yum.repos.d/packages.microsoft.com_yumrepos_edge.repo ] ; then
   rm -f /etc/yum.repos.d/packages.microsoft.com_yumrepos_edge.repo
 fi
 
+dnf remove microsoft-edge-stable -y || exit 1
 
-dnf remove microsoft-edge-stable -y
+# The Edge package writes this one itself and keeps it; other channels use it too
+rpm -qa 'microsoft-edge-*' | grep -q . || rm -f /etc/yum.repos.d/microsoft-edge.repo

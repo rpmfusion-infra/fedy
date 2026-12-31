@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# pkexec and sudo keep the caller's umask, which can leave installs readable by root only
+umask 022
+
 if [[ "$1" == "-s" || "$1" == "--script" ]]; then
 	SCRIPT="$2"
 	[[ $SCRIPT == /* ]] || SCRIPT="$(pwd)/$SCRIPT"

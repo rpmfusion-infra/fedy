@@ -2,29 +2,60 @@
 
 #### Changed
 - The NVIDIA beta driver entry is gone: its COPR has no driver, so it installed the stable one. After using it, run `sudo dnf copr disable kwizart/nvidia-driver-rawhide`; the driver itself stays.
-- CUDA Toolkit is listed under Drivers, because it installs the NVIDIA driver: program import no longer preselects it.
 - Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack.
+- Docker CE and Sniffnet add only administrators (group wheel) to their group.
+- Claude Desktop is listed once: Fedora offers the official build from the fedora-extras COPR, Enterprise Linux the community repack. An installed community build stays listed on Fedora.
+- aarch64 no longer offers the ARM toolchains, Tor Browser, Tonfotos and the Surface kernel.
+- CUDA Toolkit is listed under Drivers, because it installs the NVIDIA driver: program import no longer preselects it.
 
 #### Fixed
+- A status command that is flagged and not run no longer counts as "not installed": nothing is installed, removed or dropped from the automatic backup.
+- The sidebar headings stay when a window is narrowed or widened, a narrow window shows the search field, and a finished task leaves no spinner behind.
+- Automatic Backup stays as it was and says so when the setting cannot be saved, and `fedy import` reads from a pipe.
 - A user plugin with a missing or wrong-typed field, or a flagged status command, no longer empties the window or hangs or fails the terminal commands.
 - A user plugin with the name of an included program is ignored.
 - `fedy --list` and `--add` hide the same programs as the window.
 - Terminal commands keep the user's LANGUAGE for plugin commands, `fedy backup` fails when the setting cannot be saved, `-af` and `-rf` work again, and checkouts in a path with spaces and absolute script paths in `run-as-root -s` work.
 - A sidebar category can no longer be deselected, which broke the category shortcuts; a language change keeps the size of a maximized window's normal state; the shortcuts search finds Close; closing no longer logs errors from the sidebar.
-- The soft-float ARM toolchain installs next to Fedora's cross compiler again: it replaces `binutils-arm-linux-gnu`, and Remove restores it.
-- CUDA Toolkit installs on Fedora aarch64 and Oracle Linux, and Install reports a failed driver library or compiler step.
 - Enterprise Linux and Oracle Linux no longer offer the remaining programs that cannot be installed there; Paper is offered on x86_64 only.
 - Numix themes installed before Fedora 45 can be removed again.
-- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
+- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm, RubyMine and WebStorm.
+- Installing PhpStorm, RubyMine or Arduino no longer deletes copies installed by hand in /opt.
+- Removing Arduino or SmartGit installed by an earlier version also removes its menu entry and icons, and removing BitTorrent Sync keeps the `rslsync` of the resilio-sync package.
+- LightTable installs the GTK 2 and GConf libraries it needs, PhpStorm and WebStorm get their icons again, and RubyMine windows are matched to its menu entry.
+- Arduino no longer installs any JDK and the Yatta launcher installs only Java 25.
 - `make install` removes files of earlier versions and no longer leaves root-owned files in the source directory.
 - Element removes the old openSUSE signing key on RPM 6.
-- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the hard-float ARM toolchain no longer removes Fedora's cross compiler.
+- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the ARM toolchains no longer remove Fedora's cross compiler.
 - Remove reports a failed removal, removes the second codec library too, and no longer fails after a successful Epson removal on Enterprise Linux.
+- Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, installers skip the obsolete Java 8 packages, and the NVIDIA beta entry only removes a driver it installed.
+- Parallel `make install` no longer loses plugins, a failed UI build keeps the installed version, the compiled UI files are readable under a restrictive umask, and a symlinked `/usr/share/fedy` is replaced instead of its target being emptied.
+- Programs installed from a terminal with a restrictive umask are no longer readable by root only.
+- Crow Translate, Alacritty, pamixer, Waybar, the Papirus icons and Wike are installed from the distribution instead of dead or outdated COPRs.
+- Removing Edge, Google Chrome, Vivaldi and Google Earth Pro also removes the repository their package adds.
+- Remove no longer reports a failure when the COPR of a removed program was never enabled.
+- Removing the Surface kernel while it is running is refused before anything changes.
+- Touchpad tap asks for the password before changing anything, and Revert restores the previous tap-to-click setting.
+- Oracle JDK detects and removes only JDK 25 and 8, not other versions installed by hand.
+- CUDA NVIDIA machine learning no longer claims to install libraries.
+- A damaged download is deleted so that the next Install fetches it again, and a leftover directory no longer breaks PhpStorm and RubyMine.
+- Enterprise Linux no longer offers the NVIDIA GPU driver (use the 580xx entry), Enterprise Linux 9 no longer offers Photoflare and Warp, and Fedora 43 no longer offers the 580xx driver. Installed copies stay removable, as does Azure CLI on Enterprise Linux 10.
+- Google Cloud SDK installs on Enterprise Linux 10, and Warp stops when its key cannot be imported.
+- Disable Wayland is offered on Enterprise Linux 9 again.
+- README enables CRB on Enterprise Linux, without which Azure CLI does not install on Enterprise Linux 9.
+- The soft-float ARM toolchain installs next to Fedora's cross compiler again: it replaces `binutils-arm-linux-gnu`, and Remove restores it.
+- CUDA Toolkit installs on Fedora aarch64 and Oracle Linux, and Install reports a failed driver library or compiler step.
+- Removing the Microsoft fonts also removes the built font packages, BitTorrent Sync leaves no link behind, and the hard-float ARM toolchain no longer removes Fedora's cross compiler.
 - Removing the GNOME development tools keeps the shared build tools, b43-firmware keeps the free firmware, CLion gets its icon, and installers skip the obsolete Java 8 packages.
 
 #### Security
+- The window marks programs of user plugins as "User plugin", as their names can look like those of included programs.
 - Programs unpacked to /opt belong to root and not to the user recorded in the archive; reinstall them to correct existing ones.
 - NVIDIA's machine learning repository is used over HTTPS, Edge packages are signature checked, removing Docker CE removes the user from the docker group, and more spellings of destructive commands are detected.
+- `make install` and `make uninstall` remove the polkit policies and menu entries of older source installs.
+- Quoted globs such as `rm -rf "$HOME"/*` are detected as destructive.
+- Existing Edge installs on Fedora and CUDA NVIDIA machine learning installs keep their old repository: Remove, then Install, to fix it. Removing the latter also uninstalls libcudnn and libnccl.
+- Teams for Linux imports only the Teams signing key. Earlier installs also trust an unrelated "BackupPilot Repo" key; delete it with `sudo rpmkeys --delete 77a763264d32e3975fd9fb549f6da9a97debf982`, or on Enterprise Linux with `sudo rpm -e gpg-pubkey-7debf982-\*`.
 
 ## 7.0.0 (2026-12-30)
 

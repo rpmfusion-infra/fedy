@@ -13,12 +13,14 @@ if [[ ! -f "$FILE" ]]; then
 	exit 1
 fi
 
-tar --no-same-owner -xzf "$FILE" -C "/opt/" || { rm -f "$FILE"; exit 1; }
-
-mv /opt/WebStorm* "/opt/WebStorm" || exit 1
+# Unpack aside: only Fedy's own directory is replaced, and only by a complete download
+UNPACK=$(mktemp -d /opt/.webstorm.XXXXXX) || exit 1
+tar --no-same-owner -xzf "$FILE" -C "$UNPACK" --strip-components=1 || { rm -rf "$UNPACK" "$FILE"; exit 1; }
+chmod 755 "$UNPACK"
+rm -rf "/opt/WebStorm" && mv "$UNPACK" "/opt/WebStorm" || exit 1
 ln -sf "/opt/WebStorm/bin/webstorm.sh" "/usr/bin/webstorm"
 
-xdg-icon-resource install --novendor --size 128 "/opt/WebStorm/bin/webide.png" "webstorm"
+xdg-icon-resource install --novendor --size 128 "/opt/WebStorm/bin/webstorm.png" "webstorm"
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor
 
 cat <<EOF | tee /usr/share/applications/webstorm.desktop

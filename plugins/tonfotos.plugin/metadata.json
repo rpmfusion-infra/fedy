@@ -4,6 +4,7 @@
 	"description": "Tonfotos simplifies browsing of large photo collections by grouping shots by events, dates, people, locations, and so on.",
 	"license": "Other",
 	"category": "Multimedia",
+	"arch": ["x86_64"],
 	"scripts": {
 		"exec": {
 			"label": "Install",
