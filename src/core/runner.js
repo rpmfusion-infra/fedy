@@ -102,30 +102,37 @@ export const Runner = {
 
         parts.push(command);
 
-        let scripts = command.match(/\S+\.(?:sh|bash)\b/g);
+        let scripts = command.match(/[^\s"';]+\.(?:sh|bash)\b/g) || [];
 
-        if (Array.isArray(scripts)) {
-            for (let script of scripts) {
-                let file = Gio.File.new_for_path(plugin.path + "/" + script);
+        // The words as they are spawned find quoted names that contain spaces
+        try {
+            let [ , words ] = GLib.shell_parse_argv(command);
 
-                if (file.query_exists(null)) {
-                    let size = file.query_info("standard::size",
-                                               Gio.FileQueryInfoFlags.NONE,
-                                               null).get_size();
+            scripts = scripts.concat(words.filter(w => /\.(?:sh|bash)$/.test(w)));
+        } catch (e) {
+            // _executeCommand reports it
+        }
 
-                    try {
-                        let stream = file.read(null);
-                        let data = stream.read_bytes(size, null).get_data();
-                        let content = (data instanceof Uint8Array) ? ByteArray.toString(data) : data.toString();
+        for (let script of new Set(scripts)) {
+            let file = Gio.File.new_for_path(GLib.canonicalize_filename(script, plugin.path));
 
-                        stream.close(null);
+            if (file.query_exists(null)) {
+                let size = file.query_info("standard::size",
+                                           Gio.FileQueryInfoFlags.NONE,
+                                           null).get_size();
 
-                        let lines = content.split(/\n/);
+                try {
+                    let stream = file.read(null);
+                    let data = stream.read_bytes(size, null).get_data();
+                    let content = (data instanceof Uint8Array) ? ByteArray.toString(data) : data.toString();
 
-                        parts = parts.concat(lines);
-                    } catch (e) {
-                        continue;
-                    }
+                    stream.close(null);
+
+                    let lines = content.split(/\n/);
+
+                    parts = parts.concat(lines);
+                } catch (e) {
+                    continue;
                 }
             }
         }
@@ -151,7 +158,8 @@ export const Runner = {
                         let malicious = reg.test(p);
 
                         if (malicious) {
-                            return [ true, p, item.description ];
+                            // A rule of the user may lack it, and gettext takes only a string
+                            return [ true, p, String(item.description || "harm the system") ];
                         }
                     }
                 }

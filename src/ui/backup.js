@@ -1,4 +1,5 @@
 // Export, import and the preference of the automatic backup
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk?version=4.0';
 import Adw from 'gi://Adw?version=1';
@@ -21,6 +22,8 @@ Object.assign(Backup.prototype, {
 
         if (action === Gtk.FileChooserAction.SAVE) {
             chooser.set_current_name("fedy-programs.json");
+            // Without a portal GTK starts in the working directory, which is Fedy's read-only one
+            chooser.set_current_folder(Gio.File.new_for_path(GLib.get_home_dir()));
         }
 
         chooser.connect("response", (source, response) => {
@@ -156,7 +159,10 @@ Object.assign(Backup.prototype, {
                 }
             } else if (!this.app._settings.backup) {
                 this._chooser(_("Automatic Backup"), Gtk.FileChooserAction.SAVE, path => {
-                    if (path && this._kept(path)) {
+                    const kept = path && this._kept(path);
+
+                    // Written first: a path that cannot be written is not saved
+                    if (kept && this._write(path, kept)) {
                         if (save(path)) {
                             describe();
                             this.update();

@@ -274,6 +274,10 @@ msgstr ""
 msgid "freeze the system"
 msgstr ""
 
+#: po/data.js:5
+msgid "harm the system"
+msgstr ""
+
 #: data/ui/preferences.blp:5 data/ui/shortcuts.blp:39 data/ui/window.blp:99
 msgid "Preferences"
 msgstr ""

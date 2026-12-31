@@ -1,9 +1,0 @@
-#!/bin/bash
-
-if dnf5 --version &>/dev/null; then
-  dnf5 copr enable maltekiefer/fedora-extras -y
-else
-  dnf copr enable maltekiefer/fedora-extras -y
-fi
-
-dnf -y install claude-code
