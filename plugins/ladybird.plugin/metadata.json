@@ -1,0 +1,20 @@
+{
+	"icon": "ladybird",
+	"label": "Ladybird",
+	"description": "Independent web browser with its own engine, in alpha",
+	"license": "BSD-2-Clause",
+	"category": "Browsers",
+	"arch": ["x86_64", "aarch64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": { "command": "rpm --quiet --query ladybird" },
+		"show": { "command": "sh show.sh" }
+	}
+}
