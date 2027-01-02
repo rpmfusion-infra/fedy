@@ -1,0 +1,22 @@
+{
+	"icon": "coffer",
+	"label": "Coffer",
+	"description": "Scheduled, encrypted backups with restic",
+	"license": "MIT",
+	"category": "Utilities",
+	"distro": ["fedora"],
+	"arch": ["x86_64", "aarch64"],
+	"scripts": {
+		"exec": {
+			"label": "Install",
+			"command": "run-as-root -s install.sh"
+		},
+		"undo": {
+			"label": "Remove",
+			"command": "run-as-root -s remove.sh"
+		},
+		"status": {
+			"command": "rpm --quiet --query coffer"
+		}
+	}
+}
