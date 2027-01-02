@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Added
+- Coffer, scheduled and encrypted backups with restic, from the fedora-extras COPR.
+
 ## 7.2.1 (2026-12-31)
 
 #### Upgrade notes
