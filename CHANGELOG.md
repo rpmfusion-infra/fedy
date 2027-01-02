@@ -1,3 +1,8 @@
+## Unreleased
+
+#### Added
+- Ladybird, an independent web browser in alpha, from its own RPM repository (Fedora 44 and later).
+
 ## 7.2.1 (2026-12-31)
 
 #### Upgrade notes
