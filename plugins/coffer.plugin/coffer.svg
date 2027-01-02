@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/><stop offset="1" stop-color="#3584e4"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8dcff"/><stop offset="1" stop-color="#7fb4f2"/>
+    </linearGradient>
+  </defs>
+  <!-- raised base edge, as on Adwaita app icons -->
+  <path d="M10 60h108v42a16 16 0 0 1-16 16H26a16 16 0 0 1-16-16z" fill="#1a5fb4"/>
+  <path d="M10 56h108v40a16 16 0 0 1-16 16H26a16 16 0 0 1-16-16z" fill="url(#body)"/>
+  <path d="M10 56V48C10 26 30 12 64 12s54 14 54 36v8z" fill="url(#lid)"/>
+  <path d="M16 40c6-14 24-23 48-23s42 9 48 23c-10-10-27-15-48-15s-38 5-48 15z" fill="#99c1f1" opacity=".7"/>
+  <rect x="10" y="54" width="108" height="5" fill="#1c71d8"/>
+  <path d="M25 20.500h10V112h-9l-1-.1zM93 20.5h10V111.900l-1 .1h-9z" fill="#ffffff" opacity=".28"/>
+  <!-- lock plate with a restore arrow around the keyhole -->
+  <circle cx="64" cy="66" r="29" fill="#1a5fb4" opacity=".35"/>
+  <circle cx="64" cy="62" r="29" fill="#ffffff"/>
+  <path d="M47.5 62a16.500 16.500 0 1 0 4.8-11.700" fill="none" stroke="#1c71d8" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M45 43.500l1.5 14.5 14-2.500z" fill="#1c71d8" stroke="#1c71d8" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="64" cy="59.500" r="5.5" fill="#1a5fb4"/>
+  <path d="M61.500 61h5l2 11h-9z" fill="#1a5fb4"/>
+</svg>
